@@ -19,9 +19,8 @@
   .shot .bg { position: absolute; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); object-fit: cover; filter: blur(40px) brightness(.5); }
   .shot .fg, .shot .full { position: absolute; object-fit: cover; transform-origin: 50% 50%; }
   .shot .full { inset: 0; width: 100%; height: 100%; }
-  .grid { position: absolute; left: 40px; right: 40px; top: 300px; bottom: 300px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; }
-  .grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; box-shadow: 0 20px 40px -14px rgba(0,0,0,.7); transform-origin: 50% 50%; }
-  .grid img.tall { grid-row: span 2; }
+  .grid { position: absolute; inset: 0; }
+  .grid img { position: absolute; object-fit: fill; border-radius: 24px; border: 6px solid #fff; box-shadow: 0 20px 40px -14px rgba(0,0,0,.7); transform-origin: 50% 50%; }
 
   #topShade { left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(180deg, rgba(0,0,0,.7), transparent); z-index: 50; }
   #botShade { left: 0; right: 0; bottom: 0; height: 380px; background: linear-gradient(0deg, rgba(0,0,0,.65), transparent); z-index: 50; }
@@ -136,6 +135,18 @@ SHOTS.forEach((s, i) => {
   s.el = d; s.img = d.querySelector(".full"); s.fg = d.querySelector(".fg"); s.tiles = [...d.querySelectorAll(".grid img")];
 });
 function layout() {
+  // mosaic: tall photo left, two stacked right — every photo at its own aspect ratio (no cropping)
+  SHOTS.filter(s => s.tiles.length === 3).forEach(s => {
+    const [a0, a1, a2] = s.tiles.map(im => im.naturalWidth / im.naturalHeight), g = 20, W = 1000, MAXH = 1300;
+    const k = 1 / a1 + 1 / a2;
+    let L = (W - g + g / k) / (1 + 1 / (a0 * k)), H = L / a0, R = (H - g) / k;
+    const f = Math.min(1, MAXH / H); L *= f; H *= f; R = (H - g) / k;
+    const x0 = (1080 - (L + g + R)) / 2, y0 = (1920 - H) / 2 + 20;
+    const box = (im, x, y, w, h) => Object.assign(im.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+    box(s.tiles[0], x0, y0, L, H);
+    box(s.tiles[1], x0 + L + g, y0, R, R / a1);
+    box(s.tiles[2], x0 + L + g, y0 + R / a1 + g, R, R / a2);
+  });
   // hook photo as a framed card at the top; the title sits below it
   SHOTS.filter(s => s.fg).forEach(s => { const w = 820, h = w * s.fg.naturalHeight / s.fg.naturalWidth;
     Object.assign(s.fg.style, { left: (1080 - w) / 2 + "px", width: w + "px", height: h + "px", top: "230px",
