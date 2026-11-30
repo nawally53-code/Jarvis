@@ -43,8 +43,6 @@
   #chap .tx { font-weight: 900; font-size: 60px; letter-spacing: -0.03em; white-space: nowrap; }
   #chap .tx span { color: var(--red); }
 
-  #sticker { left: 60px; bottom: 150px; z-index: 65; background: #fff; color: var(--ink); font-weight: 900; font-size: 50px; padding: 18px 34px; border-radius: 22px; transform-origin: 0 50%; }
-  #sticker span { color: var(--red); }
 
   /* CTA */
   #cta { inset: 0; z-index: 80; background: radial-gradient(900px 800px at 50% 42%, rgba(239,0,0,.35), transparent 70%), var(--ink); }
@@ -75,7 +73,6 @@
     <div class="t3">+ Treinamento <b>DEVIA</b></div>
   </div>
   <div id="chap" class="abs"><div class="box"><span class="n"></span><span class="tx"></span></div></div>
-  <div id="sticker" class="abs">Coffee <span>break</span> ☕</div>
 
   <div id="cta" class="abs">
     <img id="ctaLogo" class="abs" src="assets/logo-caldas-branca.png" alt="Grupo Caldas Celulares">
@@ -88,7 +85,7 @@
 </div>
 <script>
 const FPS = 30;
-const CLIP_FRAMES = { desafios: 110, treinamento: 115, coffee: 77 };
+const CLIP_FRAMES = { desafios: 110, treinamento: 115 };
 const P = n => `assets/fotos/foto-${String(n).padStart(2, "0")}.jpg`;
 // chapters: [label number, text (html)]
 const CH = { 1: ["01", 'Destaques de <span>novembro</span>'], 2: ["02", 'Desafios de <span>dezembro</span>'], 3: ["03", 'Treinamento <span>DEVIA</span>'] };
@@ -103,7 +100,6 @@ const SHOTS = [
   { photo: P(10), dur: 2.4, ch: 3 },                           // DEVIA training
   { clip: "treinamento", dur: 3.6 },
   { photo: P(9), dur: 1.6 },
-  { clip: "coffee", dur: 2.4, sticker: true },
 ];
 const X = 0.35;                                               // crossfade/zoom transition
 let acc = 0; SHOTS.forEach(s => { s.start = acc; s.end = acc + s.dur; acc += s.dur; });
@@ -189,7 +185,7 @@ window.render = async function (t) {
 
   // chapter title: centred & big for ~1.1 s (media dimmed), then docks to the top-left
   { const cur = [...SHOTS].reverse().find(s => s.ch && t >= s.start - 0.05);
-    const coffee = SHOTS.find(s => s.sticker), chap = $("#chap"), on = cur && t < coffee.start - 0.15; vis(chap, !!on);
+    const chap = $("#chap"), on = cur && t < CTA_START - 0.15; vis(chap, !!on);
     let dim = 0;
     if (on) {
       const [n, tx] = CH[cur.ch];
@@ -203,10 +199,6 @@ window.render = async function (t) {
     }
     $("#dim").style.opacity = dim; }
 
-  // coffee break sticker
-  { const s = SHOTS.find(s => s.sticker), on = t > s.start && t < s.end + 0.1; vis($("#sticker"), on);
-    const x = easeOutBack(prog(t, s.start + 0.2, s.start + 0.55), 1.8), o = 1 - prog(t, s.end - 0.25, s.end);
-    set($("#sticker"), clamp(x * 1.4) * o, `rotate(-4deg) scale(${lerp(.4, 1, x)})`); }
 
   // CTA
   { const T = CTA_START, on = t >= T - 0.3; vis($("#cta"), on); $("#cta").style.opacity = easeInOut(prog(t, T - 0.3, T + 0.1));

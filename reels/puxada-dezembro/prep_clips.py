@@ -8,7 +8,6 @@ V = "assets/videos/"
 CLIPS = [
   ("desafios",    "apresentacao-time.mov", 0.2, 4.4, 1.15, (1080, 1920)),
   ("treinamento", "treinamento-devia.mov", 0.2, 5.0, 1.25, (1080, 1920)),
-  ("coffee",      "coffee-break.mov",      2.0, 5.6, 1.4,  (1080, 1920)),
 ]
 for cid, src, a, b, speed, (w, h) in CLIPS:
     out = f"assets/clips/{cid}"

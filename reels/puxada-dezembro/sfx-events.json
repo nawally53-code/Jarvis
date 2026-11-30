@@ -1,5 +1,5 @@
 {
- "duration": 31.2,
+ "duration": 28.8,
  "events": [
   {
    "type": "impact",
@@ -19,7 +19,7 @@
   },
   {
    "type": "impact",
-   "t": 26
+   "t": 23.6
   }
  ]
 }
