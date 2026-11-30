@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reel Puxada de Vendas de Dezembro — Grupo Caldas Celulares</title>
+<style>
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; font-style: italic; src: url(assets/fonts/InterDisplay-BlackItalic.otf); }
+  :root { --red: #EF0000; --neon: #FF2626; --ink: #0A0A0C; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: var(--ink); }
+  .abs { position: absolute; will-change: transform, opacity; }
+
+  .shot { inset: 0; overflow: hidden; background: #111; transform-origin: 50% 50%; }
+  .shot .bg { position: absolute; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); object-fit: cover; filter: blur(40px) brightness(.5); }
+  .shot .fg, .shot .full { position: absolute; object-fit: cover; transform-origin: 50% 50%; }
+  .shot .full { inset: 0; width: 100%; height: 100%; }
+  .grid { position: absolute; left: 40px; right: 40px; top: 300px; bottom: 300px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 20px; }
+  .grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; box-shadow: 0 20px 40px -14px rgba(0,0,0,.7); transform-origin: 50% 50%; }
+  .grid img.tall { grid-row: span 2; }
+
+  #topShade { left: 0; right: 0; top: 0; height: 330px; background: linear-gradient(180deg, rgba(0,0,0,.7), transparent); z-index: 50; }
+  #botShade { left: 0; right: 0; bottom: 0; height: 380px; background: linear-gradient(0deg, rgba(0,0,0,.65), transparent); z-index: 50; }
+  #dim { inset: 0; background: rgba(10,10,12,.62); z-index: 55; }
+  #topLogo { left: 50%; top: 60px; width: 400px; margin-left: -200px; z-index: 60; }
+
+  /* hook */
+  #hook { left: 0; right: 0; top: 1330px; text-align: center; z-index: 65; }
+  #hook .chip { display: inline-block; background: #fff; color: var(--red); font-weight: 900; font-size: 30px; letter-spacing: .16em; padding: 12px 28px; border-radius: 999px; }
+  #hook .t1 { font-weight: 900; font-size: 104px; letter-spacing: -0.05em; line-height: .92; margin-top: 24px; text-transform: uppercase; }
+  #hook .t2 { display: inline-block; font-weight: 900; font-style: italic; font-size: 112px; letter-spacing: -0.05em; line-height: 1; color: #fff; background: var(--red);
+    padding: 4px 34px 16px; border-radius: 22px; margin-top: 10px; transform: rotate(-3deg); box-shadow: 0 0 50px rgba(255,20,20,.6); }
+  #hook .t3 { font-weight: 800; font-size: 44px; margin-top: 26px; }
+  #hook .t3 b { color: #fff; background: var(--red); padding: 2px 14px; border-radius: 10px; }
+
+  /* chapter label: big centred title that docks to the top-left */
+  #chap { left: 0; top: 0; z-index: 70; transform-origin: 0 0; }
+  #chap .n { display: inline-block; font-weight: 900; font-style: italic; font-size: 60px; color: var(--neon); margin-right: 18px; }
+  #chap .box { display: inline-flex; align-items: center; background: #fff; color: var(--ink); border-radius: 26px; padding: 14px 34px 18px; box-shadow: 0 20px 50px -14px rgba(0,0,0,.7); }
+  #chap .tx { font-weight: 900; font-size: 60px; letter-spacing: -0.03em; white-space: nowrap; }
+  #chap .tx span { color: var(--red); }
+
+  #sticker { left: 60px; bottom: 150px; z-index: 65; background: #fff; color: var(--ink); font-weight: 900; font-size: 50px; padding: 18px 34px; border-radius: 22px; transform-origin: 0 50%; }
+  #sticker span { color: var(--red); }
+
+  /* CTA */
+  #cta { inset: 0; z-index: 80; background: radial-gradient(900px 800px at 50% 42%, rgba(239,0,0,.35), transparent 70%), var(--ink); }
+  #ctaLogo { left: 50%; top: 520px; width: 860px; margin-left: -430px; }
+  #ctaRule { left: 50%; top: 860px; width: 160px; height: 12px; margin-left: -80px; border-radius: 6px; background: var(--neon); }
+  #ctaMsg { left: 60px; right: 60px; top: 940px; text-align: center; font-weight: 900; font-size: 96px; line-height: 1.02; letter-spacing: -0.045em; }
+  #ctaMsg .l { display: block; }
+  #ctaMsg .r { color: var(--neon); }
+  #ctaSub { left: 0; right: 0; top: 1330px; text-align: center; font-weight: 800; font-size: 46px; }
+  #ctaSub span { color: var(--neon); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="shots"></div>
+  <div id="dim" class="abs"></div>
+  <div id="topShade" class="abs"></div><div id="botShade" class="abs"></div>
+  <img id="topLogo" class="abs" src="assets/logo-caldas-branca.png" alt="Grupo Caldas Celulares">
+
+  <div id="hook" class="abs">
+    <div class="chip">TIME CALDAS</div>
+    <div class="t1">Puxada de vendas</div>
+    <div class="t2">Dezembro</div>
+    <div class="t3">+ Treinamento <b>DEVIA</b></div>
+  </div>
+  <div id="chap" class="abs"><div class="box"><span class="n"></span><span class="tx"></span></div></div>
+  <div id="sticker" class="abs">Coffee <span>break</span> ☕</div>
+
+  <div id="cta" class="abs">
+    <img id="ctaLogo" class="abs" src="assets/logo-caldas-branca.png" alt="Grupo Caldas Celulares">
+    <div id="ctaRule" class="abs"></div>
+    <div id="ctaMsg" class="abs"><span class="l">Rumo a um</span><span class="l">dezembro de</span><span class="l r">muitas vendas!</span></div>
+    <div id="ctaSub" class="abs">Obrigado, <span>time Caldas!</span> ❤️</div>
+  </div>
+</div>
+<script>
+const FPS = 30;
+const CLIP_FRAMES = { desafios: 110, treinamento: 115, coffee: 77 };
+const P = n => `assets/fotos/foto-${String(n).padStart(2, "0")}.jpg`;
+// chapters: [label number, text (html)]
+const CH = { 1: ["01", 'Destaques de <span>novembro</span>'], 2: ["02", 'Desafios de <span>dezembro</span>'], 3: ["03", 'Treinamento <span>DEVIA</span>'] };
+const SHOTS = [
+  { photo: P(1), dur: 3.2, fit: true },                       // hook: team selfie
+  { photo: P(3), dur: 2.2, ch: 1 },                            // recognition
+  { photo: P(7), dur: 1.5 },
+  { photo: P(4), dur: 1.5 },
+  { grid: [P(5), P(6), P(8)], dur: 2.4 },
+  { photo: P(2), dur: 1.6 },
+  { clip: "desafios", dur: 3.6, ch: 2 },                       // challenges
+  { photo: P(10), dur: 2.4, ch: 3 },                           // DEVIA training
+  { clip: "treinamento", dur: 3.6 },
+  { photo: P(9), dur: 1.6 },
+  { clip: "coffee", dur: 2.4, sticker: true },
+];
+const X = 0.35;                                               // crossfade/zoom transition
+let acc = 0; SHOTS.forEach(s => { s.start = acc; s.end = acc + s.dur; acc += s.dur; });
+const CTA_START = acc, DUR = +(CTA_START + 4.6).toFixed(2);
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+const easeOutExpo = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOutBack = (x, s = 1.6) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+const lerp = (a, b, x) => a + (b - a) * x;
+const $ = s => document.querySelector(s);
+const set = (el, o, tf) => { el.style.opacity = o; if (tf !== undefined) el.style.transform = tf; };
+const vis = (el, on) => { el.style.visibility = on ? "visible" : "hidden"; };
+function showFrame(img, clip, n) {
+  n = Math.max(1, Math.min(CLIP_FRAMES[clip], n));
+  const src = `assets/clips/${clip}/f${String(n).padStart(4, "0")}.jpg`;
+  if (img.dataset.src === src) return Promise.resolve();
+  img.dataset.src = src; img.src = src; return img.decode().catch(() => {});
+}
+
+SHOTS.forEach((s, i) => {
+  const d = document.createElement("div"); d.className = "shot abs"; d.style.zIndex = 10 + i;
+  if (s.clip) d.innerHTML = `<img class="full">`;
+  else if (s.grid) d.innerHTML = `<img class="bg" src="${s.grid[0]}"><div class="grid"><img class="tall" src="${s.grid[0]}"><img src="${s.grid[1]}"><img src="${s.grid[2]}"></div>`;
+  else d.innerHTML = s.fit ? `<img class="bg" src="${s.photo}"><img class="fg" src="${s.photo}">` : `<img class="full" src="${s.photo}">`;
+  $("#shots").appendChild(d);
+  s.el = d; s.img = d.querySelector(".full"); s.fg = d.querySelector(".fg"); s.tiles = [...d.querySelectorAll(".grid img")];
+});
+function layout() {
+  // hook photo as a framed card at the top; the title sits below it
+  SHOTS.filter(s => s.fg).forEach(s => { const w = 820, h = w * s.fg.naturalHeight / s.fg.naturalWidth;
+    Object.assign(s.fg.style, { left: (1080 - w) / 2 + "px", width: w + "px", height: h + "px", top: "230px",
+      border: "10px solid #fff", borderRadius: "30px", boxShadow: "0 40px 80px -24px rgba(0,0,0,.85)" }); });
+}
+
+window.SFX_EVENTS = [
+  { type: "impact", t: 0.1 },
+  ...SHOTS.filter(s => s.ch).map(s => ({ type: "whoosh", t: s.start - 0.25 })),
+  { type: "impact", t: CTA_START },
+];
+
+window.render = async function (t) {
+  const waits = [];
+  SHOTS.forEach((s, i) => {
+    const on = t >= s.start - X && t < s.end + X && t < CTA_START + 0.4; vis(s.el, on); if (!on) return;
+    const a = easeInOut(prog(t, s.start - X / 2, s.start + X / 2)), b = easeInOut(prog(t, s.end - X / 2, s.end + X / 2));
+    const first = i === 0;
+    set(s.el, first ? 1 : a, `scale(${lerp(first ? 1 : 1.08, 1, a) * lerp(1, 1.06, b)})`);
+    const local = t - s.start;
+    if (s.clip) waits.push(showFrame(s.img, s.clip, Math.floor(Math.max(0, local) * FPS) + 1));
+    else if (s.img) s.img.style.transform = `scale(${lerp(1.0, 1.06, prog(t, s.start, s.end))})`;
+    else if (s.fg) s.fg.style.transform = `rotate(-2deg) scale(${lerp(.9, 1, easeOutBack(prog(t, 0, 0.5), 1.3)) * lerp(1, 1.03, prog(t, 0.5, s.end))})`;
+    s.tiles.forEach((im, k) => { const x = easeOutBack(prog(t, s.start + 0.1 + k * 0.2, s.start + 0.5 + k * 0.2), 1.4);
+      set(im, clamp(x * 1.4), `scale(${lerp(.6, 1, x)}) rotate(${lerp([-6, 5, -4][k], 0, x)}deg)`); });
+  });
+
+  const ctaOut = 1 - prog(t, CTA_START - 0.1, CTA_START + 0.2);
+  set($("#topLogo"), easeOutCubic(prog(t, 0, 0.4)) * ctaOut);
+  ["#topShade", "#botShade"].forEach(s => { $(s).style.opacity = ctaOut; });
+
+  // hook
+  { const end = SHOTS[0].end, out = easeInOut(prog(t, end - 0.35, end)); vis($("#hook"), t < end + 0.05);
+    const h = $("#hook"), c = easeOutBack(prog(t, 0.1, 0.4), 1.8);
+    set(h.querySelector(".chip"), clamp(c * 1.5) * (1 - out), `scale(${lerp(.5, 1, c)})`);
+    const t1 = easeOutExpo(prog(t, 0.3, 0.75)); set(h.querySelector(".t1"), t1 * (1 - out), `translateY(${lerp(60, 0, t1) - 80 * out}px)`);
+    const t2 = easeOutBack(prog(t, 0.6, 1.0), 1.8); set(h.querySelector(".t2"), clamp(t2 * 1.4) * (1 - out), `translateY(${-80 * out}px) rotate(-3deg) scale(${lerp(.4, 1, t2)})`);
+    const t3 = easeOutCubic(prog(t, 1.1, 1.5)); set(h.querySelector(".t3"), t3 * (1 - out), `translateY(${lerp(30, 0, t3) - 80 * out}px)`);
+    $("#botShade").style.height = t < end ? "700px" : "380px"; }
+
+  // chapter title: centred & big for ~1.1 s (media dimmed), then docks to the top-left
+  { const cur = [...SHOTS].reverse().find(s => s.ch && t >= s.start - 0.05);
+    const coffee = SHOTS.find(s => s.sticker), chap = $("#chap"), on = cur && t < coffee.start - 0.15; vis(chap, !!on);
+    let dim = 0;
+    if (on) {
+      const [n, tx] = CH[cur.ch];
+      if (chap.dataset.c !== String(cur.ch)) { chap.dataset.c = cur.ch; chap.querySelector(".n").textContent = n; chap.querySelector(".tx").innerHTML = tx; }
+      const w = chap.querySelector(".box").offsetWidth, h = chap.querySelector(".box").offsetHeight;
+      const pop = easeOutBack(prog(t, cur.start, cur.start + 0.4), 1.6), dock = easeInOut(prog(t, cur.start + 1.15, cur.start + 1.6));
+      const bigS = Math.min(1.25, 980 / w), cx = (1080 - w * bigS) / 2, cy = 900;
+      const x = lerp(cx, 50, dock), y = lerp(cy, 250, dock), sc = lerp(bigS, 0.62, dock) * lerp(.6, 1, pop);
+      set(chap, clamp(pop * 1.4), `translate(${x}px, ${y}px) scale(${sc})`);
+      dim = (1 - dock) * clamp(pop * 1.5) * 0.9;
+    }
+    $("#dim").style.opacity = dim; }
+
+  // coffee break sticker
+  { const s = SHOTS.find(s => s.sticker), on = t > s.start && t < s.end + 0.1; vis($("#sticker"), on);
+    const x = easeOutBack(prog(t, s.start + 0.2, s.start + 0.55), 1.8), o = 1 - prog(t, s.end - 0.25, s.end);
+    set($("#sticker"), clamp(x * 1.4) * o, `rotate(-4deg) scale(${lerp(.4, 1, x)})`); }
+
+  // CTA
+  { const T = CTA_START, on = t >= T - 0.3; vis($("#cta"), on); $("#cta").style.opacity = easeInOut(prog(t, T - 0.3, T + 0.1));
+    const lg = easeOutBack(prog(t, T + 0.1, T + 0.6), 1.2); set($("#ctaLogo"), clamp(lg * 1.3), `translateY(${lerp(-50, 0, lg)}px) scale(${lerp(.9, 1, lg)})`);
+    const r = easeOutExpo(prog(t, T + 0.5, T + 0.9)); set($("#ctaRule"), r, `scaleX(${r})`);
+    document.querySelectorAll("#ctaMsg .l").forEach((l, i) => { const x = easeOutCubic(prog(t, T + 0.7 + i * 0.18, T + 1.15 + i * 0.18)); set(l, x, `translateY(${lerp(40, 0, x)}px)`); });
+    const s = easeOutBack(prog(t, T + 1.6, T + 2.0), 1.6); set($("#ctaSub"), clamp(s * 1.4), `scale(${lerp(.7, 1, s)})`); }
+  await Promise.all(waits);
+};
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))])
+  .then(() => Promise.all([document.fonts.load('900 100px "ID"'), document.fonts.load('italic 900 100px "ID"')])).then(() => { layout(); return render(0); });
+</script>
+</body>
+</html>
