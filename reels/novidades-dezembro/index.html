@@ -235,6 +235,9 @@ const PH = {
   ],
 };
 const k = n => n.toLocaleString("pt-BR");
+// +R$ 500 on every device (applied to the "No Multi" price and to the final offer; Boost and trade-in unchanged)
+const ADD = 500;
+Object.values(PH).flat().forEach(p => { p.multi += ADD; p.fin += ADD; });
 Object.entries(PH).forEach(([id, list]) => {
   const big = list.length === 2, rowH = big ? 620 : 438, imgH = big ? 500 : 370;
   list.forEach((p, i) => {

@@ -16,5 +16,5 @@ Visual vermelho e dourado da campanha, refeito em HTML (sem as fotos de modelos 
 | 35,2–38,8 s | "A Claro tem tudo": planos 5G, streamings, Claro multi, smartphones e acessórios |
 | 38,8–43,8 s | Logo + slogan + "Venha até uma de nossas lojas e aproveite!" |
 
-Parcelas em 12x = valor da oferta final ÷ 12 (array `PH` no `index.html`).
+Parcelas em 12x = valor da oferta final ÷ 12 (array `PH` no `index.html`). Todos os aparelhos têm +R$ 500 (constante `ADD`) no valor no Multi e na oferta final.
 Fotos dos aparelhos: `python3 crop_phones.py` (recortes das artes em `assets/referencia/`).
