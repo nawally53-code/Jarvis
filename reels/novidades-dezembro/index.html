@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Reel Novidades de Dezembro — Onde tem celebração tem Claro — Grupo Caldas Celulares</title>
+<style>
+  @font-face { font-family: "ID"; font-weight: 600; src: url(assets/fonts/InterDisplay-SemiBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+  :root { --red: #E3141B; --deep: #8E0B10; --gold: #FFC93C; --gold2: #E9A925; --card: rgba(110,8,12,.55); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(1100px 900px at 30% 25%, #F0302F 0%, #C8121A 45%, #8E0B10 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .bok { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,120,.9), rgba(255,170,60,0) 70%); }
+  .star { position: absolute; }
+  .star path { fill: none; stroke: url(#gold); stroke-width: 9; stroke-linejoin: round; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+
+  #topLogo { left: 50%; top: 60px; width: 380px; margin-left: -190px; z-index: 60; }
+  #badge { right: 40px; bottom: 40px; z-index: 60; text-align: center; transform-origin: 100% 100%; }
+
+  /* "Onde tem celebração tem Claro" lockup (built in CSS) */
+  .lock { text-align: center; line-height: 1; }
+  .lock .a { font-weight: 800; font-size: 1em; }
+  .lock .pill { display: inline-block; margin: .14em 0; padding: .06em .45em .14em; border: .06em solid #FF6B5E; border-radius: 999px; font-weight: 800; font-size: 1.05em;
+    box-shadow: 0 0 .35em rgba(255,90,70,.8), inset 0 0 .25em rgba(255,90,70,.6); background: rgba(160,10,15,.35); }
+  .lock .claro { position: relative; display: inline-block; font-weight: 700; font-size: 1.9em; letter-spacing: -0.02em; margin-top: .05em; padding-right: .55em; }
+  .lock .claro i { position: absolute; background: #fff; border-radius: .05em; }
+  .lock .claro i.v { right: .5em; top: -.08em; width: .085em; height: .3em; }
+  .lock .claro i.d { right: .22em; top: -.02em; width: .085em; height: .32em; transform: rotate(40deg); }
+  .lock .claro i.h { right: 0; top: .5em; width: .32em; height: .085em; }
+
+  .scene { inset: 0; }
+  .in { opacity: 0; }
+  .kick { display: inline-block; background: #fff; color: var(--red); font-weight: 900; font-size: 30px; letter-spacing: .16em; padding: 12px 26px; border-radius: 999px; }
+  .h { font-weight: 900; font-size: 84px; line-height: 1.0; letter-spacing: -0.04em; }
+  .h em { font-style: normal; color: var(--gold); }
+  .sub { font-weight: 600; font-size: 38px; line-height: 1.2; color: #FFE7DF; }
+  .center { left: 60px; right: 60px; text-align: center; }
+  .card { background: var(--card); border: 3px solid rgba(255,120,100,.65); border-radius: 34px; box-shadow: 0 0 30px rgba(255,60,40,.35), inset 0 0 30px rgba(255,80,60,.18); }
+
+  /* hook */
+  #hookLock { left: 0; right: 0; top: 560px; font-size: 118px; }
+  #hookKick { left: 0; right: 0; top: 1240px; text-align: center; }
+  #hookSub { top: 1330px; font-weight: 900; font-size: 72px; letter-spacing: -0.03em; }
+
+  /* benefit grid */
+  .ben { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; left: 60px; right: 60px; }
+  .ben div { padding: 28px 24px; text-align: center; }
+  .ben b { display: block; font-weight: 900; font-size: 44px; color: var(--gold); }
+  .ben span { display: block; font-weight: 600; font-size: 30px; margin-top: 8px; line-height: 1.15; color: #FFE7DF; }
+  .ben .wide { grid-column: span 2; }
+
+  /* plans */
+  .plan { left: 60px; right: 60px; height: 330px; display: flex; overflow: hidden; }
+  .plan .gb { flex: 1.1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .plan .gb s { font-weight: 800; font-size: 46px; color: #FFB7AD; text-decoration-color: #fff; }
+  .plan .gb b { font-weight: 900; font-size: 140px; letter-spacing: -0.05em; line-height: .9; }
+  .plan .gb b small { font-size: 60px; }
+  .plan .gb .tag { font-weight: 800; font-size: 26px; letter-spacing: .1em; margin-bottom: 6px; color: #FFD9D2; }
+  .plan .wa { flex: .9; display: flex; flex-direction: column; justify-content: center; align-items: center; border-left: 2px solid rgba(255,140,120,.4); text-align: center; font-weight: 800; font-size: 34px; line-height: 1.1; }
+  .plan .wa i { display: block; width: 74px; height: 74px; border-radius: 50%; background: #25D366; margin-bottom: 12px; position: relative; }
+  .plan .wa i::after { content: "✆"; position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 44px; color: #fff; }
+  .plan .pr { flex: 1.2; background: var(--red); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .plan .pr .v { font-weight: 900; font-size: 120px; letter-spacing: -0.05em; line-height: 1; }
+  .plan .pr .v sup { font-size: 46px; vertical-align: 52px; }
+  .plan .pr .v small { font-size: 40px; letter-spacing: 0; }
+  .plan .pr .m { font-weight: 800; font-size: 30px; margin-top: 4px; }
+  .plan .pr .ap { margin-top: 12px; font-weight: 800; font-size: 26px; background: rgba(0,0,0,.25); padding: 6px 16px; border-radius: 12px; }
+
+  /* streaming chips */
+  .chips { left: 60px; right: 60px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+  .chips span { font-weight: 900; font-size: 44px; padding: 20px 32px; border-radius: 22px; box-shadow: 0 14px 30px -12px rgba(0,0,0,.6); }
+  .c-nf { background: #000; color: #E50914; } .c-hbo { background: #1B1B3A; color: #fff; } .c-dis { background: #0E3A72; color: #fff; }
+  .c-pr { background: #1A98FF; color: #fff; } .c-atv { background: #111; color: #fff; } .c-gp { background: #F23C2A; color: #fff; }
+
+  /* phones */
+  .ph { left: 50px; right: 50px; display: flex; align-items: center; gap: 26px; padding: 22px 28px; }
+  .ph img { border-radius: 18px; object-fit: cover; flex: none; box-shadow: 0 16px 30px -12px rgba(0,0,0,.6); }
+  .ph .info { flex: 1; min-width: 0; }
+  .ph .nm { font-weight: 900; font-size: 50px; letter-spacing: -0.03em; line-height: 1; }
+  .ph .nm small { font-size: 32px; color: #FFD9D2; margin-left: 8px; letter-spacing: 0; }
+  .ph .pl { display: inline-block; margin-top: 10px; font-weight: 800; font-size: 24px; background: rgba(255,255,255,.16); padding: 6px 14px; border-radius: 10px; }
+  .ph .br { margin-top: 10px; font-weight: 600; font-size: 26px; color: #FFE1DA; line-height: 1.3; }
+  .ph .br b { color: #fff; }
+  .ph .fin { margin-top: 12px; display: inline-flex; align-items: baseline; gap: 10px; background: #fff; color: var(--red); padding: 8px 22px 12px; border-radius: 18px; }
+  .ph .fin .x { font-weight: 900; font-size: 40px; }
+  .ph .fin .v { font-weight: 900; font-size: 74px; letter-spacing: -0.04em; line-height: 1; }
+  .ph .fin .t { font-weight: 800; font-size: 24px; color: #6b1013; }
+  .ph.big .nm { font-size: 58px; } .ph.big .fin .v { font-size: 92px; } .ph.big .br { font-size: 29px; }
+
+  /* "tudo" tiles */
+  .tiles { left: 60px; right: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .tiles div { padding: 34px 26px; text-align: center; min-height: 330px; display: flex; flex-direction: column; justify-content: center; }
+  .tiles .ic { font-size: 74px; line-height: 1; color: var(--gold); font-weight: 900; }
+  .tiles b { display: block; font-weight: 900; font-size: 46px; color: var(--gold); margin-top: 14px; line-height: 1.02; }
+  .tiles span { display: block; font-weight: 600; font-size: 28px; margin-top: 10px; line-height: 1.2; color: #FFE7DF; }
+
+  #ctaLogo { left: 50%; top: 380px; width: 820px; margin-left: -410px; }
+  #ctaLock { left: 0; right: 0; top: 700px; font-size: 80px; }
+  #ctaMsg { top: 1330px; font-weight: 900; font-size: 74px; line-height: 1.05; letter-spacing: -0.035em; }
+  #ctaMsg em { font-style: normal; color: var(--gold); }
+  .fine { left: 50px; right: 50px; text-align: center; font-weight: 600; font-size: 24px; color: #FFCFC6; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFE9A6"/><stop offset=".45" stop-color="#E9A925"/><stop offset="1" stop-color="#9C6410"/></linearGradient></defs></svg>
+  <div id="fx"></div>
+  <img id="topLogo" class="abs" src="assets/logo-caldas-mono.png" alt="Grupo Caldas Celulares">
+  <div id="badge" class="abs lock" style="font-size:24px"><div class="a">Onde tem</div><div class="pill">celebração</div><div><span class="a" style="font-size:.95em">tem</span></div><div class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></div></div>
+
+  <!-- 1 HOOK -->
+  <section class="scene abs" data-start="0" data-dur="3.2">
+    <div id="hookLock" class="abs lock in" data-d=".1" data-fx="pop"><div class="a">Onde tem</div><div class="pill">celebração</div><div class="a">tem</div><div class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></div></div>
+    <div id="hookKick" class="abs in" data-d=".9"><span class="kick">NOVIDADES DE DEZEMBRO</span></div>
+    <div id="hookSub" class="abs center in" data-d="1.2">Confira tudo que chegou ✨</div>
+  </section>
+
+  <!-- 2 AMAZON PRIME -->
+  <section class="scene abs" data-start="3.2" data-dur="4.2">
+    <div class="abs center in" style="top:250px" data-d=".05"><span class="kick">CLARO CONTROLE</span></div>
+    <div class="abs center h in" style="top:340px" data-d=".15">São <em>3 meses de Amazon Prime</em> por conta da Claro</div>
+    <div class="abs center sub in" style="top:620px" data-d=".35">Filmes, séries, música, games e benefícios para aproveitar ainda mais cada momento.</div>
+    <div class="abs ben" style="top:820px">
+      <div class="card in" data-d=".55" data-fx="pop"><b>Prime Video</b><span>Filmes e séries em 4K, até 3 telas</span></div>
+      <div class="card in" data-d=".7" data-fx="pop"><b>Amazon Music</b><span>Suas músicas favoritas</span></div>
+      <div class="card in" data-d=".85" data-fx="pop"><b>Prime Gaming</b><span>Jogos e experiência premium na Twitch</span></div>
+      <div class="card in" data-d="1.0" data-fx="pop"><b>Prime Reading</b><span>Milhares de ebooks e revistas</span></div>
+      <div class="card wide in" data-d="1.15" data-fx="pop"><b>Frete grátis</b><span>em milhões de produtos na Amazon</span></div>
+    </div>
+  </section>
+
+  <!-- 3 CLARO CONTROLE PLANS -->
+  <section class="scene abs" data-start="7.4" data-dur="4.6">
+    <div class="abs center h in" style="top:260px;font-size:76px" data-d=".05">E tem mais! <em>Muito mais internet</em> no Claro controle</div>
+    <div class="abs card plan in" style="top:560px" data-d=".35" data-fx="left">
+      <div class="gb"><div class="tag">CLARO CONTROLE</div><s>20GB</s><b>50<small>GB</small></b></div>
+      <div class="wa"><i></i>WhatsApp<br>ilimitado</div>
+      <div class="pr"><div class="v"><small>R$</small>59<sup>,90</sup></div><div class="m">/mês</div><div class="ap">+ Amazon Prime 3 meses</div></div>
+    </div>
+    <div class="abs card plan in" style="top:930px" data-d=".75" data-fx="right">
+      <div class="gb"><div class="tag">CLARO CONTROLE</div><s>25GB</s><b>55<small>GB</small></b></div>
+      <div class="wa"><i></i>WhatsApp<br>ilimitado</div>
+      <div class="pr"><div class="v"><small>R$</small>69<sup>,90</sup></div><div class="m">/mês</div><div class="ap">+ Amazon Prime 3 meses</div></div>
+    </div>
+    <div class="abs center sub in" style="top:1320px;font-size:34px" data-d="1.2">No melhor 5G do Brasil, mais entretenimento com mais GB!</div>
+  </section>
+
+  <!-- 4 CLARO PÓS: tv+ streamings -->
+  <section class="scene abs" data-start="12.0" data-dur="4.2">
+    <div class="abs center in" style="top:250px" data-d=".05"><span class="kick">CLARO PÓS</span></div>
+    <div class="abs center h in" style="top:340px" data-d=".15">E as novidades continuam no <em>Claro pós!</em></div>
+    <div class="abs center card in" style="top:620px;padding:40px 30px" data-d=".4" data-fx="pop">
+      <div style="font-weight:900;font-size:130px;letter-spacing:-.05em;color:var(--gold);line-height:1">+2 meses</div>
+      <div style="font-weight:800;font-size:54px;margin-top:6px">de Claro tv+ Streamings</div>
+      <div style="font-weight:800;font-size:38px;margin-top:10px;color:#FFD9D2">por conta da Claro</div>
+    </div>
+    <div class="abs chips" style="top:1080px">
+      <span class="c-nf in" data-d=".8" data-fx="pop">NETFLIX</span><span class="c-hbo in" data-d=".9" data-fx="pop">HBO Max</span>
+      <span class="c-dis in" data-d="1.0" data-fx="pop">Disney+</span><span class="c-pr in" data-d="1.1" data-fx="pop">Prime Video</span><span class="c-atv in" data-d="1.2" data-fx="pop">Apple TV</span>
+    </div>
+    <div class="abs center sub in" style="top:1380px;font-size:32px" data-d="1.5">Para resgatar, é só acessar o app Minha Claro e ativar cada streaming.</div>
+  </section>
+
+  <!-- 5 NUVEM -->
+  <section class="scene abs" data-start="16.2" data-dur="3.6">
+    <div class="abs center h in" style="top:280px;font-size:78px" data-d=".05">Com a nuvem, guarde os <em>melhores momentos do fim de ano</em></div>
+    <div class="abs center in" style="top:620px;font-weight:900;font-size:62px" data-d=".35">☁ iCloud+ &nbsp;·&nbsp; Google One</div>
+    <div class="abs ben" style="top:760px">
+      <div class="card wide in" data-d=".55" data-fx="pop"><b style="font-size:60px">Até 2 TB</b><span>de armazenamento</span></div>
+      <div class="card in" data-d=".75" data-fx="pop"><b>Google AI Plus</b><span>&nbsp;</span></div>
+      <div class="card in" data-d=".9" data-fx="pop"><b>Família</b><span>Compartilhamento familiar</span></div>
+    </div>
+    <div class="abs center in" style="top:1300px;font-weight:900;font-size:60px" data-d="1.2">E muito mais!</div>
+  </section>
+
+  <!-- 6 MOTOROLA -->
+  <section class="scene abs" data-start="19.8" data-dur="5.8">
+    <div class="abs center h in" style="top:230px;font-size:62px" data-d=".05">Smartphone novo da <em>Motorola</em></div>
+    <div id="moto" class="abs" style="left:0;right:0;top:340px"></div>
+  </section>
+
+  <!-- 7 SAMSUNG -->
+  <section class="scene abs" data-start="25.6" data-dur="4.8">
+    <div class="abs center h in" style="top:230px;font-size:62px" data-d=".05">Smartphone novo da <em>Samsung</em></div>
+    <div id="sams" class="abs" style="left:0;right:0;top:350px"></div>
+  </section>
+
+  <!-- 8 APPLE -->
+  <section class="scene abs" data-start="30.4" data-dur="4.8">
+    <div class="abs center h in" style="top:230px;font-size:62px" data-d=".05">Smartphone novo da <em>Apple</em></div>
+    <div id="appl" class="abs" style="left:0;right:0;top:350px"></div>
+  </section>
+
+  <!-- 9 TUDO -->
+  <section class="scene abs" data-start="35.2" data-dur="3.6">
+    <div class="abs center h in" style="top:270px;font-size:74px" data-d=".05">Para celebrar, a Claro tem <em>tudo o que você precisa!</em></div>
+    <div class="abs tiles" style="top:600px">
+      <div class="card in" data-d=".35" data-fx="pop"><div class="ic">5G</div><b>Planos 5G</b><span>com benefícios especiais</span></div>
+      <div class="card in" data-d=".5" data-fx="pop"><div class="ic">▶</div><b>Streamings</b><span>o melhor do entretenimento</span></div>
+      <div class="card in" data-d=".65" data-fx="pop"><div class="ic">♥</div><b>Claro multi</b><span>o presente perfeito para toda a família</span></div>
+      <div class="card in" data-d=".8" data-fx="pop"><div class="ic">★</div><b>Smartphones e acessórios</b><span>para presentear e surpreender</span></div>
+    </div>
+  </section>
+
+  <!-- 10 CTA -->
+  <section class="scene abs" data-start="38.8" data-dur="5.0">
+    <img id="ctaLogo" class="abs in" src="assets/logo-caldas-mono.png" alt="" data-d=".1" data-fx="pop">
+    <div id="ctaLock" class="abs lock in" data-d=".45" data-fx="pop"><div class="a">Onde tem</div><div class="pill">celebração</div><div class="a">tem</div><div class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></div></div>
+    <div id="ctaMsg" class="abs center in" data-d="1.0">Venha até uma de nossas lojas e <em>aproveite!</em></div>
+    <div class="abs fine in" style="top:1580px" data-d="1.4">Ofertas válidas para dezembro/2026 ou enquanto durarem os estoques. Consulte condições.</div>
+  </section>
+</div>
+<script>
+/* ---------- phone offers (all installments in 12x = final total ÷ 12) ---------- */
+const brl = v => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const PH = {
+  moto: [
+    { img: "g37", nm: "Moto G37", gb: "128GB", pl: "Oferta no Multi controle 20GB", multi: 1099, boost: 200, used: 71, usedM: "Moto G34 256GB", fin: 828 },
+    { img: "g67", nm: "Moto G67", gb: "256GB", pl: "Oferta no Multi 50GB", multi: 1240, boost: 200, used: 280, usedM: "Moto G55 256GB", fin: 660 },
+    { img: "edge70", nm: "Moto Edge 70 Pro", gb: "512GB", pl: "Oferta no Multi 200GB", multi: 2699, boost: 1200, used: 890, usedM: "Edge 50 Pro 256GB", fin: 609 },
+  ],
+  sams: [
+    { img: "a57", nm: "Galaxy A57", gb: "256GB", pl: "Oferta no Multi 50GB", multi: 2199, boost: 600, used: 473, usedM: "Galaxy A55 256GB", fin: 1126 },
+    { img: "s26fe", nm: "Galaxy S26 FE", gb: "256GB", pl: "Oferta no Multi 200GB", multi: 2999, boost: 1100, used: 1290, usedM: "Galaxy S24 256GB", fin: 609 },
+  ],
+  appl: [
+    { img: "ip15", nm: "iPhone 15", gb: "256GB", pl: "Oferta no Multi 200GB", multi: 3229, boost: 700, used: 1080, usedM: "iPhone 14 256GB", fin: 1449 },
+    { img: "ip18pro", nm: "iPhone 18 Pro", gb: "256GB", pl: "Oferta no Claro up Multi 200GB", multi: 6699, boost: 1000, used: 2024, usedM: "iPhone 15 Pro 256GB", fin: 3675 },
+  ],
+};
+const k = n => n.toLocaleString("pt-BR");
+Object.entries(PH).forEach(([id, list]) => {
+  const big = list.length === 2, rowH = big ? 620 : 438, imgH = big ? 500 : 370;
+  list.forEach((p, i) => {
+    const d = document.createElement("div");
+    d.className = "abs card ph in" + (big ? " big" : "");
+    d.dataset.d = String(0.3 + i * 0.35); d.dataset.fx = i % 2 ? "right" : "left";
+    d.style.top = i * (rowH + 18) + "px";
+    d.innerHTML = `<img src="assets/${p.img}.jpg" style="height:${imgH}px;width:${Math.round(imgH * 0.78)}px">
+      <div class="info"><div class="nm">${p.nm}<small>${p.gb}</small></div><div class="pl">${p.pl}</div>
+      <div class="br">No Multi <b>R$&nbsp;${k(p.multi)}</b><br>Boost <b>−R$&nbsp;${k(p.boost)}</b><br>Seu usado <b>−R$&nbsp;${k(p.used)}</b> <span style="font-size:.8em;white-space:nowrap">(${p.usedM})</span></div>
+      <div class="fin"><span class="x">12x R$</span><span class="v">${brl(p.fin / 12)}</span></div>
+      <div class="br" style="margin-top:6px">Oferta final <b>R$ ${k(p.fin)}</b> · Multi + Boost + Usado</div></div>`;
+    document.getElementById(id).appendChild(d);
+  });
+});
+
+/* ---------- background fx: gold stars + bokeh ---------- */
+const STAR = "M50 6 L62 37 L95 38 L69 58 L79 91 L50 72 L21 91 L31 58 L5 38 L38 37 Z";
+const fx = document.getElementById("fx");
+const stars = [[30, 1720, 120, -12], [940, 40, 100, 14], [700, 1730, 100, 8], [40, 50, 80, -20], [380, 1790, 70, 18]].map(([x, y, s, r], i) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  el.setAttribute("viewBox", "0 0 100 100"); el.setAttribute("class", "star"); el.innerHTML = `<path d="${STAR}"/>`;
+  Object.assign(el.style, { left: x + "px", top: y + "px", width: s + "px", height: s + "px" });
+  fx.appendChild(el); return { el, r, i };
+});
+const boks = Array.from({ length: 22 }, (_, i) => {
+  const b = document.createElement("div"); b.className = "bok";
+  const s = 20 + (i * 37) % 70; Object.assign(b.style, { width: s + "px", height: s + "px", left: (i * 211) % 1080 + "px", top: 1150 + (i * 97) % 700 + "px" });
+  fx.appendChild(b); return { el: b, i };
+});
+
+/* ---------- timeline ---------- */
+const scenes = [...document.querySelectorAll(".scene")].map(el => ({ el, a: +el.dataset.start, d: +el.dataset.dur, items: [...el.querySelectorAll(".in")] }));
+scenes.forEach(s => s.b = s.a + s.d);
+const DUR = scenes[scenes.length - 1].b, CTA_START = scenes[scenes.length - 1].a;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeOutBack = (x, s = 1.5) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+window.SFX_EVENTS = [
+  { type: "impact", t: 0.1 },
+  ...scenes.slice(1, -1).map(s => ({ type: "whoosh", t: s.a - 0.3 })),
+  { type: "chime", t: 7.4 + 0.45 }, { type: "chime", t: 7.4 + 0.85 },     // plan prices
+  { type: "impact", t: CTA_START },
+];
+
+window.render = function (t) {
+  stars.forEach(({ el, r, i }) => { el.style.transform = `rotate(${r + 6 * Math.sin(t * .8 + i)}deg) translateY(${10 * Math.sin(t * 1.1 + i * 2)}px)`; });
+  boks.forEach(({ el, i }) => { el.style.opacity = .25 + .35 * Math.max(0, Math.sin(t * 1.3 + i * 1.7)); el.style.transform = `translateY(${-20 * Math.sin(t * .5 + i)}px)`; });
+  const ctaOut = 1 - prog(t, CTA_START - .1, CTA_START + .2);
+  document.getElementById("topLogo").style.opacity = ctaOut;
+  document.getElementById("badge").style.opacity = ctaOut * prog(t, 3.0, 3.5);
+  scenes.forEach((s, si) => {
+    const last = si === scenes.length - 1, on = t >= s.a - .01 && t < (last ? 1e9 : s.b + .02);
+    s.el.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const out = last ? 0 : easeInOut(prog(t, s.b - .35, s.b));
+    s.el.style.opacity = 1 - out; s.el.style.transform = `translateY(${-90 * out}px)`;
+    s.items.forEach(el => {
+      const t0 = s.a + (+el.dataset.d || 0), fxn = el.dataset.fx || "up";
+      const x = fxn === "pop" ? easeOutBack(prog(t, t0, t0 + .45), 1.6) : easeOutCubic(prog(t, t0, t0 + .45));
+      el.style.opacity = clamp(x * 1.4);
+      const tf = { up: `translateY(${lerp(50, 0, x)}px)`, pop: `scale(${lerp(.6, 1, x)})`, left: `translateX(${lerp(-500, 0, x)}px)`, right: `translateX(${lerp(500, 0, x)}px)` }[fxn];
+      el.style.transform = tf;
+    });
+  });
+};
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))])
+  .then(() => document.fonts.load('900 100px "ID"')).then(() => render(0));
+</script>
+</body>
+</html>
