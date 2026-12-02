@@ -1,0 +1,21 @@
+{
+ "duration": 25.2,
+ "events": [
+  {
+   "type": "impact",
+   "t": 0.1
+  },
+  {
+   "type": "whoosh",
+   "t": 2.95
+  },
+  {
+   "type": "whoosh",
+   "t": 8.55
+  },
+  {
+   "type": "impact",
+   "t": 20
+  }
+ ]
+}
