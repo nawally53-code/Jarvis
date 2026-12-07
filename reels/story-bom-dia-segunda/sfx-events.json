@@ -2,28 +2,20 @@
  "duration": 8,
  "events": [
   {
-   "type": "pop2",
-   "t": 0.15
+   "type": "pop",
+   "t": 1
   },
   {
-   "type": "click",
-   "t": 1.6
+   "type": "pop",
+   "t": 2.1
   },
   {
-   "type": "click",
-   "t": 2.3
-  },
-  {
-   "type": "click",
-   "t": 3
-  },
-  {
-   "type": "click",
-   "t": 3.7
+   "type": "pop",
+   "t": 3.2
   },
   {
    "type": "chime",
-   "t": 4.65
+   "t": 4.55
   }
  ]
 }
