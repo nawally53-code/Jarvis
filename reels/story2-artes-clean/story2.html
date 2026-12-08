@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story 2 — artes clean</title>
+<style>
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(760px 760px at 50% 44%, #F4473F 0%, #D51C1F 45%, #A10E13 75%, #74080C 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .art { inset: 0; overflow: hidden; }
+  .art img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 55%; }
+  .shine { position: absolute; left: 90px; top: 1360px; width: 900px; height: 430px; border-radius: 44px; overflow: hidden; }
+  .shine i { position: absolute; top: -20%; width: 200px; height: 140%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.7), rgba(255,255,255,0)); transform: skewX(-18deg); }
+
+  /* intro chip */
+  #intro { left: 0; right: 0; top: 820px; text-align: center; z-index: 60; }
+  #intro .a { font-weight: 800; font-size: 46px; color: #FFD9D2; letter-spacing: .06em; }
+  #intro .b { font-weight: 900; font-size: 120px; letter-spacing: -0.05em; line-height: .95; margin-top: 12px; }
+  #intro .b span { color: #FFD45E; }
+
+  /* DOORS mode */
+  .doors { inset: 0; z-index: 40; perspective: 2200px; }
+  .door { position: absolute; top: 0; width: 540px; height: 1920px; background: linear-gradient(135deg, #FFE38A, #E9A925 55%, #B57A12); backface-visibility: hidden;
+    box-shadow: inset 0 0 0 14px rgba(255,255,255,.35), inset 0 0 80px rgba(120,60,0,.35); }
+  .door.l { left: 0; transform-origin: 0 50%; } .door.r { right: 0; transform-origin: 100% 50%; }
+  .door .num { position: absolute; top: 760px; font-weight: 900; font-size: 300px; letter-spacing: -0.05em; color: #7A3B00; line-height: 1; }
+  .door.l .num { right: 30px; } .door.r .num { left: 30px; }
+  .door .knob { position: absolute; top: 1050px; width: 60px; height: 60px; border-radius: 50%; background: #fff; box-shadow: inset 0 -8px 0 rgba(0,0,0,.18); }
+  .door.l .knob { right: 50px; } .door.r .knob { left: 50px; }
+  .ribbonV { position: absolute; left: 510px; top: 0; width: 60px; height: 1920px; background: #E3141B; z-index: 41; }
+  .bow { position: absolute; left: 330px; top: 600px; width: 420px; height: 260px; z-index: 42; }
+  .bow i { position: absolute; top: 0; width: 220px; height: 220px; border: 50px solid #E3141B; border-radius: 50% 50% 10% 50%; }
+  .bow i:nth-of-type(1) { left: -10px; transform: rotate(-30deg); } .bow i:nth-of-type(2) { right: -10px; transform: rotate(30deg) scaleX(-1); }
+  .bow b { position: absolute; left: 165px; top: 105px; width: 90px; height: 90px; border-radius: 18px; background: #B80F15; }
+  .lab { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; z-index: 43; }
+  .lab span { display: inline-block; background: #fff; color: #E3141B; font-weight: 900; font-size: 44px; padding: 14px 36px; border-radius: 999px; box-shadow: 0 20px 40px -14px rgba(0,0,0,.5); }
+
+  /* BAUBLE mode */
+  #bb { position: absolute; left: 540px; top: 0; width: 0; height: 0; z-index: 45; }
+  #bb .str { position: absolute; left: -2px; top: 0; width: 4px; background: rgba(255,235,190,.9); }
+  #bb .cap { position: absolute; left: -32px; width: 64px; height: 44px; border-radius: 8px; background: linear-gradient(90deg, #9C6410, #FFE9A6, #9C6410); }
+  #bb .ball { position: absolute; left: -130px; width: 260px; height: 260px; border-radius: 50%; display: grid; place-items: center;
+    box-shadow: 0 30px 50px -16px rgba(40,0,0,.6), inset -14px -18px 30px rgba(0,0,0,.2); }
+  #bb .ball span { font-weight: 900; font-size: 90px; color: #fff; text-shadow: 0 4px 12px rgba(0,0,0,.3); }
+
+  /* end card */
+  #end { inset: 0; z-index: 70; background: radial-gradient(760px 760px at 50% 44%, #F4473F 0%, #D51C1F 45%, #A10E13 75%, #74080C 100%); }
+  #end img { position: absolute; left: 50%; top: 420px; width: 640px; margin-left: -320px; }
+  #end .a { position: absolute; left: 60px; right: 60px; top: 720px; text-align: center; font-weight: 900; font-size: 92px; letter-spacing: -0.05em; line-height: .98; }
+  #end .a span { color: #FFD45E; }
+  #end .b { position: absolute; left: 0; right: 0; top: 1060px; text-align: center; font-weight: 800; font-size: 54px; }
+  #end .c { position: absolute; left: 60px; right: 60px; top: 1160px; text-align: center; font-weight: 600; font-size: 28px; color: #FFCFC6; }
+  .eb { position: absolute; top: 0; width: 0; }
+  .eb .s { position: absolute; left: -1.5px; top: 0; width: 3px; background: rgba(255,230,180,.8); }
+  .eb .o { position: absolute; border-radius: 50%; box-shadow: 0 14px 22px -8px rgba(40,0,0,.6), inset -6px -8px 14px rgba(0,0,0,.18); }
+  #wipe { top: -300px; width: 170px; height: 2520px; background: #fff; z-index: 65; box-shadow: 0 0 60px rgba(255,255,255,.6); }
+</style></head><body>
+<div id="stage">
+  <div id="arts"></div>
+  <div id="fx"></div>
+  <div id="intro" class="abs"><div class="a"></div><div class="b"></div></div>
+  <div id="wipe" class="abs"></div>
+  <div id="end" class="abs"><img src="assets/logo-caldas-mono.png" alt="">
+    <div class="a">Aproveite as nossas ofertas e <span>garanta o seu presente de Natal!</span> 🎁</div>
+    <div class="b">Venha até uma de nossas lojas</div><div class="c">Valores no plano indicado. Consulte condições.</div></div>
+</div>
+<script src="base.js"></script>
+<script>
+const MODE = new URLSearchParams(location.search).get("mode") || "portas";
+const KEYS = ["moto-g37", "moto-g67", "galaxy-a07"];
+const GOLD = "radial-gradient(circle at 32% 28%, #FFF6C9 0%, #FFD45E 25%, #E9A925 60%, #9C6410 100%)";
+const WHITE = "radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F4EEEA 45%, #CFC3BE 100%)";
+const REDB = "radial-gradient(circle at 32% 28%, #FF9A92 0%, #E3141B 45%, #7A070B 100%)";
+const BALLS = [GOLD, WHITE, REDB];
+
+// per-mode timeline: each art shown from a[i] to b[i]; END = start of the closing card
+const CFG = {
+  portas:   { intro: ["DEPOIS DA PORTA DO DIA 8…", 'Mais <span>presentes</span> pra você!'], introEnd: 1.6, start: 1.6, slot: 3.4, label: ["Presente Nº 1", "Presente Nº 2", "Presente Nº 3"] },
+  bolinhas: { intro: ["PENDURAMOS OS PRESENTES", 'Escolha a sua <span>bolinha!</span> 🎄'], introEnd: 1.6, start: 1.6, slot: 3.4 },
+  vitrine:  { intro: ["A SURPRESA DE HOJE:", 'Ofertas em <span>smartphones!</span>'], introEnd: 1.3, start: 1.3, slot: 3.0 },
+};
+const C = CFG[MODE];
+const SL = KEYS.map((k, i) => ({ k, a: C.start + i * C.slot, b: C.start + (i + 1) * C.slot }));
+const END = SL[SL.length - 1].b, DUR = +(END + 3.4).toFixed(1);
+$("#intro .a").textContent = C.intro[0]; $("#intro .b").innerHTML = C.intro[1];
+
+SL.forEach((s, i) => {
+  const d = document.createElement("div"); d.className = "art abs"; d.style.zIndex = 10 + i;
+  d.innerHTML = `<img src="assets/${s.k}.png"><div class="shine"><i></i></div>`;
+  $("#arts").appendChild(d); s.el = d; s.img = d.querySelector("img"); s.sh = d.querySelector(".shine i");
+  if (MODE === "portas") {
+    const g = document.createElement("div"); g.className = "doors abs"; g.style.zIndex = 30 + i;
+    g.innerHTML = `<div class="door l"><div class="knob"></div></div>
+      <div class="door r"><div class="knob"></div></div>
+      <div class="ribbonV"></div><div class="bow"><i></i><i></i><b></b></div><div class="lab"><span>${C.label[i]} 🎁</span></div>`;
+    $("#fx").appendChild(g); s.doors = g;
+  }
+});
+
+if (MODE === "bolinhas") {
+  $("#fx").insertAdjacentHTML("beforeend", `<div id="bb"><div class="str"></div><div class="cap"></div><div class="ball"><span></span></div></div>`);
+}
+// hanging baubles on the end card
+[[90, 260, 110, GOLD], [200, 140, 70, REDB], [880, 180, 80, WHITE], [990, 300, 110, GOLD]].forEach(([x, len, d, bg]) => {
+  $("#end").insertAdjacentHTML("beforeend", `<div class="eb" style="left:${x}px"><i class="s" style="height:${len}px"></i><i class="o" style="top:${len}px;left:${-d / 2}px;width:${d}px;height:${d}px;background:${bg}"></i></div>`);
+});
+
+const ev = [{ type: "pop2", t: .15 }];
+SL.forEach((s, i) => {
+  if (MODE === "portas") ev.push({ type: "click", t: s.a + .35 }, { type: "click", t: s.a + .55 }, { type: "whoosh", t: s.a + .75 }, { type: "chime", t: s.a + 1.1 });
+  if (MODE === "bolinhas") ev.push({ type: "whoosh", t: s.a }, { type: "pop", t: s.a + .55 }, { type: "pop2", t: s.a + 1.15 }, { type: "chime", t: s.a + 1.5 });
+  if (MODE === "vitrine") ev.push({ type: "whoosh", t: s.a - .25 }, { type: "chime", t: s.a + .9 });
+});
+ev.push({ type: "impact", t: END });
+window.SFX_EVENTS = ev;
+
+window.render = function (t) {
+  // intro text
+  { const x = easeOutBack(prog(t, .1, .5), 1.4), o = 1 - easeInOut(prog(t, C.introEnd - .35, C.introEnd));
+    $("#intro").style.opacity = clamp(x * 1.4) * o; $("#intro").style.transform = `scale(${lerp(.7, 1, x) * (1 + .05 * (1 - o))})`; $("#intro").style.visibility = t < C.introEnd + .05 ? "visible" : "hidden"; }
+
+  let wipeX = null;
+  SL.forEach((s, i) => {
+    const last = i === SL.length - 1;
+    // art visibility
+    let artOn, reveal = 1;
+    if (MODE === "vitrine") {
+      artOn = t >= s.a - .2 && t < s.b + .2;
+      if (t < s.a + .2) { const p = easeInOut(prog(t, s.a - .2, s.a + .2)), X = lerp(-500, 1580, p); s.el.style.clipPath = `polygon(0 0, ${X + 300}px 0, ${X - 300}px 1920px, 0 1920px)`; wipeX = X; }
+      else s.el.style.clipPath = "none";
+    } else if (MODE === "portas") {
+      artOn = t >= s.a && t < s.b + .4;
+      const out = last ? 0 : easeInOut(prog(t, s.b - .3, s.b + .1));
+      s.el.style.opacity = 1 - out;
+    } else { // bolinhas: art revealed by a circle growing from the ball
+      artOn = t >= s.a + 1.15 && t < s.b + .4;
+      const p = easeInOut(prog(t, s.a + 1.15, s.a + 1.7));
+      s.el.style.clipPath = `circle(${lerp(130, 2300, p)}px at 540px ${s.ballY || 700}px)`;
+      const out = last ? 0 : easeInOut(prog(t, s.b - .3, s.b + .05)); s.el.style.opacity = 1 - out;
+    }
+    s.el.style.visibility = artOn ? "visible" : "hidden";
+    if (artOn) {
+      s.img.style.transform = `scale(${lerp(1.05, 1, easeOutCubic(prog(t, s.a, s.a + 1.2))) * lerp(1, 1.025, prog(t, s.a, s.b))})`;
+      const sp = prog(t, s.a + 1.4, s.a + 2.1); s.sh.style.left = lerp(-250, 950, sp) + "px"; s.sh.style.opacity = sp > 0 && sp < 1 ? 1 : 0;
+    }
+    // doors
+    if (s.doors) {
+      const on = t >= s.a - .45 && t < s.a + 1.6; s.doors.style.visibility = on ? "visible" : "hidden";
+      if (on) {
+        const inn = easeOutCubic(prog(t, s.a - .45, s.a)); s.doors.style.opacity = i === 0 ? inn : 1;
+        s.doors.style.transform = i === 0 ? `scale(${lerp(1.08, 1, inn)})` : `translateY(${lerp(-1920, 0, easeOutCubic(prog(t, s.a - .45, s.a)))}px)`;
+        const knock = t > s.a + .3 && t < s.a + .65 ? 6 * Math.sin((t - s.a) * 50) : 0;
+        const op = easeInOut(prog(t, s.a + .7, s.a + 1.35));
+        s.doors.querySelector(".l").style.transform = `rotateY(${100 * op}deg)`; s.doors.querySelector(".r").style.transform = `rotateY(${-100 * op}deg)`;
+        const rib = 1 - prog(t, s.a + .62, s.a + .8);
+        ["ribbonV", "bow", "lab"].forEach(c => { const e = s.doors.querySelector("." + c); e.style.opacity = rib; });
+        s.doors.querySelector(".bow").style.transform = `translateY(${-300 * (1 - rib)}px) rotate(${knock * 2}deg) scale(${1 + .04 * Math.sin(t * 8)})`;
+        s.doors.querySelector(".lab").style.transform = `scale(${lerp(.6, 1, easeOutBack(prog(t, s.a, s.a + .35), 2))})`;
+      }
+    }
+  });
+  // bauble drop
+  if (MODE === "bolinhas") {
+    const cur = SL.find(s => t >= s.a - .05 && t < s.a + 1.75);
+    const bb = $("#bb"); bb.style.visibility = cur ? "visible" : "hidden";
+    if (cur) {
+      const i = SL.indexOf(cur), len = 520, drop = easeOutBack(prog(t, cur.a, cur.a + .55), 1.1);
+      const swing = (1 - prog(t, cur.a + .3, cur.a + 1.1)) * 5 * Math.sin((t - cur.a) * 9);
+      cur.ballY = len + 44 + 130;
+      bb.style.transform = `translateY(${lerp(-900, 0, drop)}px) rotate(${swing}deg)`;
+      bb.querySelector(".str").style.height = len + "px"; bb.querySelector(".cap").style.top = len + "px";
+      const ball = bb.querySelector(".ball"); ball.style.top = (len + 40) + "px"; ball.style.background = BALLS[i];
+      ball.querySelector("span").textContent = `${i + 1}`;
+      const grow = easeInOut(prog(t, cur.a + 1.15, cur.a + 1.6)); ball.style.transform = `scale(${1 + grow * .3})`; bb.style.opacity = 1 - prog(t, cur.a + 1.35, cur.a + 1.7);
+    }
+  }
+  // closing card (diagonal white wipe)
+  { const p = easeInOut(prog(t, END - .2, END + .2)), X = lerp(-500, 1580, p);
+    $("#end").style.visibility = t >= END - .2 ? "visible" : "hidden";
+    $("#end").style.clipPath = p < 1 ? `polygon(0 0, ${X + 300}px 0, ${X - 300}px 1920px, 0 1920px)` : "none";
+    if (p > 0 && p < 1) wipeX = X;
+    $$("#end img, #end .a, #end .b, #end .c").forEach((el, i) => { const x = easeOutCubic(prog(t, END + .2 + i * .15, END + .65 + i * .15)); el.style.opacity = x; el.style.translate = `0 ${lerp(40, 0, x)}px`; });
+    $$("#end .eb").forEach((e, i) => { const x = easeOutBack(prog(t, END + .3 + i * .1, END + .9 + i * .1), 1.2); e.style.transform = `translateY(${lerp(-500, 0, x)}px) rotate(${(1 - prog(t, END + .5, END + 2.5)) * 8 * Math.sin((t - END) * 6 + i)}deg)`; e.style.transformOrigin = "0 0"; });
+  }
+  const w = $("#wipe"); w.style.visibility = wipeX !== null ? "visible" : "hidden";
+  if (wipeX !== null) { w.style.left = (wipeX - 85) + "px"; w.style.transform = `skewX(${-Math.atan(600 / 1920) * 180 / Math.PI}deg)`; }
+};
+</script></body></html>
