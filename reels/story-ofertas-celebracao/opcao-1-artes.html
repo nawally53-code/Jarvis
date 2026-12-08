@@ -44,7 +44,7 @@ window.render = function (t) {
     const k = prog(t, a, b + WIPE);
     o.img.style.transform = `translateX(-50%) scale(${lerp(i === 0 ? 1.08 : 1.04, 1.0, easeOutCubic(prog(t, a, a + .8))) * lerp(1, 1.035, k)})`;
     const s = prog(t, a + .7, a + 1.5); o.sh.style.left = lerp(-200, 560, s) + "px"; o.sh.style.opacity = s > 0 && s < 1 ? 1 : 0;
-    const g = easeOutBack(prog(t, a + 1.1, a + 1.45), 1.8); o.tag.style.opacity = clamp(g * 1.4); o.tag.style.transform = `rotate(-4deg) scale(${lerp(.3, 1, g) * (1 + .03 * Math.sin(t * 6))})`;
+    const g = easeOutBack(prog(t, a + 1.1, a + 1.45), 1.8); o.tag.style.opacity = clamp(g * 1.4); o.tag.style.transform = `scale(${lerp(.3, 1, g) * (1 + .03 * Math.sin(t * 6))})`;
   });
   const p = easeInOut(prog(t, END - WIPE / 2, END + WIPE / 2)), X = lerp(-500, 1580, p);
   $("#end").style.visibility = t >= END - WIPE / 2 ? "visible" : "hidden";
