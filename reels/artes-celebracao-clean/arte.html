@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Arte clean — Onde tem celebração tem Claro</title>
+<style>
+  @font-face { font-family: "ID"; font-weight: 600; src: url(assets/fonts/InterDisplay-SemiBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(760px 760px at 50% 44%, #F4473F 0%, #D51C1F 45%, #A10E13 75%, #74080C 100%); }
+  .abs { position: absolute; }
+  .star { position: absolute; } .star path { fill: none; stroke: url(#gold); stroke-width: 7; stroke-linejoin: round; }
+  #logo { left: 50%; top: 70px; width: 380px; margin-left: -190px; }
+  #camp { left: 0; right: 0; top: 196px; text-align: center; }
+  #camp span { display: inline-block; font-weight: 800; font-size: 30px; letter-spacing: .02em; padding: 10px 26px; border-radius: 999px; border: 3px solid rgba(255,255,255,.8);
+    box-shadow: 0 0 18px rgba(255,140,120,.6); }
+  #camp b { color: #FFD45E; }
+  #brand { left: 0; right: 0; top: 300px; text-align: center; font-weight: 800; font-size: 34px; letter-spacing: .32em; color: #FFD9D2; }
+  #name { left: 0; right: 0; top: 345px; text-align: center; font-weight: 900; font-size: 128px; letter-spacing: -0.05em; line-height: 1; }
+  #halo { left: 140px; top: 520px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(255,240,220,.42), rgba(255,200,170,.12) 45%, transparent 70%); }
+  #floor { left: 240px; top: 1270px; width: 600px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); }
+  #phone { left: 50%; top: 520px; height: 760px; transform: translateX(-50%); filter: drop-shadow(0 30px 40px rgba(60,0,0,.45)); }
+  #plan { right: 120px; top: 560px; background: #fff; color: #D51C1F; border-radius: 26px; padding: 14px 24px 16px; text-align: center; transform: rotate(6deg);
+    box-shadow: 0 20px 40px -14px rgba(0,0,0,.5); }
+  #plan small { display: block; font-weight: 800; font-size: 22px; letter-spacing: .14em; color: #8E0B10; }
+  #plan b { display: block; font-weight: 900; font-size: 44px; letter-spacing: -0.02em; line-height: 1.05; }
+  #price { left: 90px; right: 90px; top: 1360px; background: #fff; color: #1a1a1c; border-radius: 44px; text-align: center; padding: 30px 30px 34px;
+    box-shadow: 0 40px 80px -30px rgba(40,0,0,.7); }
+  #price .x { font-weight: 900; font-size: 52px; color: #D51C1F; letter-spacing: -0.02em; }
+  #price .v { display: flex; justify-content: center; align-items: flex-start; color: #D51C1F; line-height: .9; margin-top: 2px; }
+  #price .v .rs { font-weight: 900; font-size: 58px; margin-top: 30px; margin-right: 8px; }
+  #price .v .int { font-weight: 900; font-size: 210px; letter-spacing: -0.06em; }
+  #price .v .ct { font-weight: 900; font-size: 78px; margin-top: 22px; letter-spacing: -0.02em; }
+  #price .sj { display: inline-block; margin-top: 10px; background: #D51C1F; color: #fff; font-weight: 800; font-size: 30px; padding: 6px 22px; border-radius: 999px; }
+  #price .tot { margin-top: 14px; font-weight: 700; font-size: 32px; color: #6b5d5c; }
+  #price .tot s { color: #a99; } #price .tot b { color: #1a1a1c; }
+  #fine { left: 0; right: 0; top: 1830px; text-align: center; font-weight: 600; font-size: 24px; color: #FFCFC6; }
+</style></head><body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".5" stop-color="#E9A925"/><stop offset="1" stop-color="#9C6410"/></linearGradient></defs></svg>
+  <div id="stars"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="Grupo Caldas Celulares">
+  <div id="camp" class="abs"><span>Onde tem <b>celebração</b> tem Claro</span></div>
+  <div id="brand" class="abs"></div>
+  <div id="name" class="abs"></div>
+  <div id="halo" class="abs"></div><div id="floor" class="abs"></div>
+  <img id="phone" class="abs" alt="">
+  <div id="plan" class="abs"><small>NO PLANO</small><b></b></div>
+  <div id="price" class="abs"><div class="x">12x de</div><div class="v"><span class="rs">R$</span><span class="int"></span><span class="ct"></span></div>
+    <span class="sj">sem juros</span><div class="tot"></div></div>
+  <div id="fine" class="abs">Valores no plano indicado. Consulte condições.</div>
+</div>
+<script>
+const D = {
+  "moto-g37":   { brand: "MOTOROLA", name: "Moto g37", plan: "Multi", inst: "74,92", price: "899", was: "1.799" },
+  "moto-g67":   { brand: "MOTOROLA", name: "Moto G67", plan: "Multi 200GB", inst: "83,25", price: "999", was: "2.299" },
+  "galaxy-a07": { brand: "SAMSUNG", name: "Galaxy A07 5G", plan: "Multi 50GB", inst: "58,25", price: "699", was: "1.399" },
+};
+const k = new URLSearchParams(location.search).get("k") || "moto-g37", o = D[k];
+document.getElementById("brand").textContent = o.brand;
+document.getElementById("name").textContent = o.name;
+if (o.name.length > 10) document.getElementById("name").style.fontSize = "110px";
+document.getElementById("phone").src = `assets/${k}.png`;
+document.querySelector("#plan b").textContent = o.plan;
+const [i, c] = o.inst.split(",");
+document.querySelector("#price .int").textContent = i; document.querySelector("#price .ct").textContent = "," + c;
+document.querySelector("#price .tot").innerHTML = `De <s>R$ ${o.was}</s> por <b>R$ ${o.price}</b>`;
+const STAR = "M50 6 L62 37 L95 38 L69 58 L79 91 L50 72 L21 91 L31 58 L5 38 L38 37 Z";
+[[60, 560, 90, -14], [900, 1050, 110, 12], [70, 1180, 70, 18]].forEach(([x, y, s, r]) => {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", "svg"); e.setAttribute("viewBox", "0 0 100 100"); e.setAttribute("class", "star");
+  e.innerHTML = `<path d="${STAR}"/>`; Object.assign(e.style, { left: x + "px", top: y + "px", width: s + "px", height: s + "px", transform: `rotate(${r}deg)` });
+  document.getElementById("stars").appendChild(e);
+});
+</script></body></html>
