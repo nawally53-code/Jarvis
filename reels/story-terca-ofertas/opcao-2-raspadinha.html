@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Ofertas — Opção 2 Raspadinha</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .grp { left: 0; right: 0; top: 0; height: 1920px; }
+  .grp .hd { position: absolute; left: 0; right: 0; top: 220px; text-align: center; }
+  .grp .hd b { display: inline-block; background: #fff; color: #E3141B; font-weight: 900; font-size: 34px; letter-spacing: .14em; padding: 12px 30px; border-radius: 999px; }
+  .grp .tt { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; font-weight: 900; font-size: 76px; letter-spacing: -0.04em; line-height: 1; }
+  .grp .tt span { color: #FFD45E; }
+  .row { position: absolute; left: 50px; right: 50px; height: 400px; background: #fff; color: #1a1a1c; border-radius: 36px; display: flex; align-items: center; gap: 24px; padding: 24px 30px;
+    box-shadow: 0 30px 60px -24px rgba(0,0,0,.6); }
+  .row img { height: 350px; flex: none; }
+  .row .in { flex: 1; min-width: 0; }
+  .row .nm { font-weight: 900; font-size: 58px; color: #E3141B; letter-spacing: -0.03em; line-height: 1; }
+  .row .nm small { font-size: 32px; color: #777; margin-left: 8px; letter-spacing: 0; }
+  .row .pl { display: inline-block; margin-top: 10px; background: #E3141B; color: #fff; font-weight: 800; font-size: 26px; padding: 6px 18px; border-radius: 999px; }
+  .tk { position: relative; margin-top: 18px; height: 150px; border-radius: 22px; background: #FFF4F2; border: 4px dashed #E3141B; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-left: 24px; }
+  .tk .v { font-weight: 900; font-size: 74px; color: #E3141B; letter-spacing: -0.04em; line-height: 1; }
+  .tk .v small { font-size: 36px; }
+  .tk .t { font-weight: 700; font-size: 24px; color: #6b1013; margin-top: 4px; }
+  .tk .t s { color: #a5807e; }
+  .tk canvas { position: absolute; inset: 0; }
+  .coin { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFF3B0, #E9A925 60%, #9C6410); border: 5px solid #B57A12; box-shadow: 0 10px 20px rgba(0,0,0,.4); z-index: 5; }
+  #end { left: 0; right: 0; top: 760px; text-align: center; }
+  #end .a { font-weight: 900; font-size: 104px; letter-spacing: -0.05em; line-height: .95; }
+  #end .a span { color: #FFD45E; }
+  #end .b { font-weight: 800; font-size: 56px; margin-top: 30px; }
+  #fine { left: 50px; right: 50px; bottom: 50px; text-align: center; font-weight: 600; font-size: 24px; color: #FFCFC6; }
+</style></head><body>
+<div id="stage">
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" data-t="0" data-fx="fade">
+  <div id="groups"></div>
+  <div id="coin" class="coin"></div>
+  <div id="end" class="abs"><div class="a">Raspou,<br><span>achou seu presente!</span></div><div class="b">Venha até uma de nossas lojas 🎁</div></div>
+  <div id="fine" class="abs" data-t=".3" data-fx="fade">Valores no plano indicado. Consulte condições.</div>
+</div>
+<script src="offers.js"></script><script src="base.js"></script><script src="snow.js"></script>
+<script>
+const GROUPS = [
+  { t0: .3, dur: 6.2, label: "PLANO CONTROLE 20GB", title: 'Raspe e descubra o <span>preço de Natal</span> 🎄', items: OFFERS.slice(0, 3) },
+  { t0: 6.5, dur: 4.8, label: "PLANO MULTI 50GB", title: 'E tem mais: <span>Motorola</span> com 256GB!', items: OFFERS.slice(3) },
+];
+const END = 11.3, DUR = 14.3;
+const scratches = [];
+GROUPS.forEach((g, gi) => {
+  const el = document.createElement("div"); el.className = "grp abs";
+  el.innerHTML = `<div class="hd"><b>${g.label}</b></div><div class="tt">${g.title}</div>`;
+  const n = g.items.length, top0 = n === 3 ? 470 : 560, gap = n === 3 ? 425 : 470;
+  g.items.forEach((o, i) => {
+    const r = document.createElement("div"); r.className = "row"; r.style.top = top0 + i * gap + "px";
+    r.innerHTML = `<img src="assets/${o.img}.png"><div class="in"><div class="nm">${o.nm}<small>${o.gb}</small></div><div class="pl">${o.plan}</div>
+      <div class="tk"><div class="v"><small>12x R$</small> ${o.inst}</div><div class="t">${o.was ? `de <s>R$ ${int(o.was)}</s> por ` : ""}Total R$ ${int(o.total)}</div><canvas width="560" height="150"></canvas></div></div>`;
+    el.appendChild(r);
+    const st = g.t0 + 1.0 + i * (n === 3 ? 1.5 : 1.6);
+    scratches.push({ row: r, cv: r.querySelector("canvas"), st, g });
+  });
+  $("#groups").appendChild(el); g.el = el;
+});
+// scratch path: zig-zag strokes across the ticket
+function scratchPath(p) { const pts = []; const rows = 5; for (let k = 0; k <= 200 * p; k++) { const u = k / 200 * rows, row = Math.floor(u), f = u - row; pts.push([row % 2 ? 560 * (1 - f) : 560 * f, 15 + row * 30]); } return pts; }
+function drawScratch(s, p) {
+  const c = s.cv.getContext("2d"); c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, 560, 150);
+  const g = c.createLinearGradient(0, 0, 560, 150); g.addColorStop(0, "#F7D774"); g.addColorStop(.5, "#E9A925"); g.addColorStop(1, "#C98A18");
+  c.fillStyle = g; c.fillRect(0, 0, 560, 150);
+  c.fillStyle = "rgba(120,70,0,.55)"; c.font = "900 38px ID"; c.textAlign = "center"; c.fillText("RASPE AQUI ✦", 280, 88);
+  if (p <= 0) return;
+  c.globalCompositeOperation = "destination-out"; c.lineWidth = 64; c.lineCap = "round"; c.lineJoin = "round";
+  const pts = scratchPath(p); c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke();
+  if (p >= 1) c.clearRect(0, 0, 560, 150);
+  return pts[pts.length - 1];
+}
+window.SFX_EVENTS = [
+  ...GROUPS.map(g => ({ type: "whoosh", t: g.t0 - .2 })),
+  ...scratches.map(s => ({ type: "marker", t: s.st })), ...scratches.map(s => ({ type: "chime", t: s.st + .9 })),
+  { type: "impact", t: END },
+];
+window.render = function (t) {
+  animIn(t); snow(t);
+  GROUPS.forEach((g, gi) => {
+    const on = t > g.t0 - .3 && t < g.t0 + g.dur + .1; g.el.style.visibility = on ? "visible" : "hidden";
+    const x = easeOutCubic(prog(t, g.t0 - .3, g.t0 + .2)), y = easeInOut(prog(t, g.t0 + g.dur - .3, g.t0 + g.dur));
+    g.el.style.opacity = x * (1 - y); g.el.style.transform = `translateY(${lerp(80, 0, x) - 80 * y}px)`;
+  });
+  let coin = null;
+  scratches.forEach((s, i) => {
+    const r = easeOutBack(prog(t, s.g.t0 + .2 + (i % 3) * .15, s.g.t0 + .6 + (i % 3) * .15), 1.3);
+    s.row.style.opacity = clamp(r * 1.4); s.row.style.transform = `translateX(${lerp(i % 2 ? 500 : -500, 0, r)}px)`;
+    const p = prog(t, s.st, s.st + .85);
+    const tip = drawScratch(s, p);
+    if (p > 0 && p < 1 && tip) { const rc = s.cv.getBoundingClientRect(); coin = [rc.left + tip[0] * rc.width / 560 - 45, rc.top + tip[1] * rc.height / 150 - 45]; }
+  });
+  const cn = $("#coin"); cn.style.visibility = coin ? "visible" : "hidden";
+  if (coin) cn.style.transform = `translate(${coin[0]}px, ${coin[1]}px) rotate(${t * 400}deg)`;
+  const e = easeOutBack(prog(t, END, END + .5), 1.5); $("#end").style.opacity = clamp(e * 1.4); $("#end").style.transform = `scale(${lerp(.7, 1, e)})`;
+};
+</script></body></html>
