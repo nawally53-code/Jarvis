@@ -1,0 +1,16 @@
+@font-face { font-family: "ID"; font-weight: 600; src: url(assets/fonts/InterDisplay-SemiBold.otf); }
+@font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+@font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+@font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(1100px 900px at 30% 20%, #F0302F 0%, #C8121A 50%, #8E0B10 100%); }
+.abs { position: absolute; will-change: transform, opacity; }
+#logo { left: 50%; top: 80px; width: 420px; margin-left: -210px; }
+.snow { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+/* "next story" call to action */
+#next { left: 0; right: 0; bottom: 120px; text-align: center; }
+#next .p { display: inline-flex; align-items: center; gap: 18px; background: #fff; color: #E3141B; font-weight: 900; font-size: 48px; padding: 20px 40px 24px; border-radius: 999px;
+  box-shadow: 0 20px 40px -14px rgba(0,0,0,.5); }
+#next .p i { font-style: normal; display: inline-block; }
