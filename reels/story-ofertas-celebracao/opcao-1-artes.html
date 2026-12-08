@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Ofertas — Opção 1 Artes animadas</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #stage { background: #8E0B10; }
+  .art { left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  .art img { position: absolute; left: 50%; top: 0; height: 1920px; transform-origin: 30% 70%; }
+  .shine { position: absolute; left: 563px; top: 1080px; width: 480px; height: 640px; border-radius: 40px; overflow: hidden; pointer-events: none; }
+  .shine i { position: absolute; top: -20%; width: 160px; height: 140%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); transform: skewX(-18deg); mix-blend-mode: screen; }
+  .tag { position: absolute; left: 40px; top: 1745px; background: #fff; color: #E3141B; font-weight: 900; font-size: 40px; padding: 12px 28px; border-radius: 999px; transform-origin: 0 50%;
+    box-shadow: 0 16px 30px -12px rgba(0,0,0,.5); }
+  #wipe { top: -300px; width: 170px; height: 2520px; background: #fff; z-index: 50; box-shadow: 0 0 60px rgba(255,255,255,.6); }
+  #end { inset: 0; z-index: 40; background: radial-gradient(1100px 900px at 30% 20%, #F0302F 0%, #C8121A 50%, #8E0B10 100%); }
+  #end .a { position: absolute; left: 60px; right: 60px; top: 700px; text-align: center; font-weight: 900; font-size: 110px; letter-spacing: -0.05em; line-height: .95; }
+  #end .a span { color: #FFD45E; }
+  #end .b { position: absolute; left: 0; right: 0; top: 1020px; text-align: center; font-weight: 800; font-size: 56px; }
+  #end .c { position: absolute; left: 60px; right: 60px; top: 1160px; text-align: center; font-weight: 600; font-size: 28px; color: #FFCFC6; }
+  #end img { position: absolute; left: 50%; top: 380px; width: 640px; margin-left: -320px; }
+</style></head><body>
+<div id="stage">
+  <div id="arts"></div>
+  <div id="wipe" class="abs"></div>
+  <div id="end" class="abs"><img src="assets/logo-caldas-mono.png" alt="">
+    <div class="a">Escolha o seu<br><span>presente de Natal!</span> 🎁</div><div class="b">Venha até uma de nossas lojas</div>
+    <div class="c">Valores no plano indicado. Consulte condições.</div></div>
+</div>
+<script src="offers.js"></script><script src="base.js"></script>
+<script>
+const SL = 3.2, END = OFFERS.length * SL, DUR = +(END + 3.2).toFixed(1), WIPE = .4;
+const TAGS = ["🎄 Oferta de Natal", "🎁 Presente perfeito", "⭐ Com 5G"];
+OFFERS.forEach((o, i) => {
+  const d = document.createElement("div"); d.className = "art abs"; d.style.zIndex = 10 + i;
+  d.innerHTML = `<img src="assets/artes/${o.art}.jpg"><div class="shine"><i></i></div><div class="tag">${TAGS[i]}</div>`;
+  $("#arts").appendChild(d); o.el = d; o.img = d.querySelector("img"); o.sh = d.querySelector(".shine i"); o.tag = d.querySelector(".tag");
+});
+window.SFX_EVENTS = [{ type: "pop2", t: .2 }, ...OFFERS.slice(1).map((o, i) => ({ type: "whoosh", t: (i + 1) * SL - .3 })), ...OFFERS.map((o, i) => ({ type: "chime", t: i * SL + 1.0 })), { type: "impact", t: END }];
+window.render = function (t) {
+  let wipeX = null;
+  OFFERS.forEach((o, i) => {
+    const a = i * SL, b = a + SL, on = t >= a - WIPE / 2 && t < b + WIPE / 2;
+    o.el.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    if (i > 0 && t < a + WIPE / 2) { const p = easeInOut(prog(t, a - WIPE / 2, a + WIPE / 2)), X = lerp(-500, 1580, p); o.el.style.clipPath = `polygon(0 0, ${X + 300}px 0, ${X - 300}px 1920px, 0 1920px)`; wipeX = X; }
+    else o.el.style.clipPath = "none";
+    const k = prog(t, a, b + WIPE);
+    o.img.style.transform = `translateX(-50%) scale(${lerp(i === 0 ? 1.08 : 1.04, 1.0, easeOutCubic(prog(t, a, a + .8))) * lerp(1, 1.035, k)})`;
+    const s = prog(t, a + .7, a + 1.5); o.sh.style.left = lerp(-200, 560, s) + "px"; o.sh.style.opacity = s > 0 && s < 1 ? 1 : 0;
+    const g = easeOutBack(prog(t, a + 1.1, a + 1.45), 1.8); o.tag.style.opacity = clamp(g * 1.4); o.tag.style.transform = `rotate(-4deg) scale(${lerp(.3, 1, g) * (1 + .03 * Math.sin(t * 6))})`;
+  });
+  const p = easeInOut(prog(t, END - WIPE / 2, END + WIPE / 2)), X = lerp(-500, 1580, p);
+  $("#end").style.visibility = t >= END - WIPE / 2 ? "visible" : "hidden";
+  $("#end").style.clipPath = p < 1 ? `polygon(0 0, ${X + 300}px 0, ${X - 300}px 1920px, 0 1920px)` : "none";
+  if (p > 0 && p < 1) wipeX = X;
+  const w = $("#wipe"); w.style.visibility = wipeX !== null ? "visible" : "hidden";
+  if (wipeX !== null) { w.style.left = (wipeX - 85) + "px"; w.style.transform = `skewX(${-Math.atan(600 / 1920) * 180 / Math.PI}deg)`; }
+  $$("#end .a, #end .b, #end .c, #end img").forEach((el, i) => { const x = easeOutCubic(prog(t, END + .2 + i * .15, END + .65 + i * .15)); el.style.opacity = x; el.style.translate = `0 ${lerp(40, 0, x)}px`; });
+};
+</script></body></html>
