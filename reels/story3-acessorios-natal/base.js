@@ -22,5 +22,6 @@ function animIn(t) {
     }[fx];
   });
 }
-window.ready = Promise.all([document.fonts.ready, ...[...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))])
-  .then(() => document.fonts.load('900 100px "ID"')).then(() => new Promise(r => setTimeout(r, 0))).then(() => window.render(0));
+window.ready = new Promise(r => document.readyState === "complete" ? r() : window.addEventListener("load", r))
+  .then(() => Promise.all([document.fonts.ready, document.fonts.load('900 100px "ID"')]))
+  .then(() => window.render(0));
