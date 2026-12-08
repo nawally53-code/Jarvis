@@ -7,3 +7,4 @@ Stories 1080×1920, 7 s, efeitos discretos, neve caindo; todos terminam com "Con
 - `story-opcao-3-carregando.mp4` — bateria carregando de 0 a 100% → "Ofertas de Natal carregadas! 🎄"
 
 Render: `PAGE=<arquivo>.html node render.js --events` → `python3 gen_sfx.py` → normalizar em `audio.wav` → `PAGE=<arquivo>.html node render.js story-<nome>.mp4`.
+- `story-opcao-2-calendario-boa-tarde.mp4` — mesma opção 2 com "Boa tarde!"
