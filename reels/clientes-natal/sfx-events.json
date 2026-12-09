@@ -1,21 +1,25 @@
 {
- "duration": 30.2,
+ "duration": 20.9,
  "events": [
   {
-   "type": "chime",
-   "t": 0.3
+   "type": "impact",
+   "t": 0.15
+  },
+  {
+   "type": "neon",
+   "t": 1.4
   },
   {
    "type": "whoosh",
-   "t": 2.6
-  },
-  {
-   "type": "chime",
-   "t": 24.2
+   "t": 2.85
   },
   {
    "type": "impact",
-   "t": 26.4
+   "t": 16.7
+  },
+  {
+   "type": "neon",
+   "t": 17.3
   }
  ]
 }
