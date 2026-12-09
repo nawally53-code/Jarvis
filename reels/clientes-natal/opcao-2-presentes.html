@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Clientes de Natal — Opção 2 Presentes entregues</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .shot { left: 70px; top: 300px; width: 940px; height: 1360px; border-radius: 40px; overflow: hidden; background: #222; z-index: 20;
+    box-shadow: 0 0 0 12px #FFD45E, 0 0 0 22px #fff, 0 40px 80px -24px rgba(40,0,0,.7); }
+  .shot .bg { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(30px) brightness(.6); }
+  .shot .fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .wrap { position: absolute; inset: 0; z-index: 3; }
+  .wrap .p { position: absolute; top: 0; width: 50%; height: 100%; background: repeating-linear-gradient(45deg, #E3141B 0 44px, #C10F15 44px 88px); }
+  .wrap .p.l { left: 0; } .wrap .p.r { right: 0; }
+  .wrap .rv { position: absolute; left: 440px; top: 0; width: 60px; height: 100%; background: #FFD45E; }
+  .wrap .rh { position: absolute; left: 0; top: 650px; width: 100%; height: 60px; background: #FFD45E; }
+  .bow { position: absolute; left: 330px; top: 520px; width: 280px; height: 180px; z-index: 4; }
+  .bow i { position: absolute; top: 0; width: 150px; height: 150px; border: 38px solid #FFD45E; border-radius: 50% 50% 10% 50%; }
+  .bow i:nth-of-type(1) { left: -6px; transform: rotate(-30deg); } .bow i:nth-of-type(2) { right: -6px; transform: rotate(30deg) scaleX(-1); }
+  .bow b { position: absolute; left: 110px; top: 70px; width: 60px; height: 60px; border-radius: 16px; background: #E9A925; }
+  #stamp { right: 70px; top: 1600px; z-index: 30; background: #fff; color: #E3141B; font-weight: 900; font-size: 40px; padding: 14px 30px; border-radius: 999px;
+    box-shadow: 0 20px 40px -14px rgba(40,0,0,.6); white-space: nowrap; }
+  #stamp b { font-variant-numeric: tabular-nums; }
+</style></head><body>
+<div id="stage">
+  <div id="snow"></div><div id="bb"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
+  <div id="hook" class="abs"><div class="k">🎅 ENTREGAS DE NATAL</div>
+    <div class="t"><span class="w">Olha</span><span class="w">quem</span><span class="w">já</span><span class="w">garantiu</span><span class="w">o</span><span class="w y">presente</span><span class="w y">de</span><span class="w y">Natal!</span></div></div>
+  <div id="shots"></div>
+  <div id="stamp" class="abs">🎁 Presente entregue nº <b>1</b></div>
+  <div id="end" class="abs"><img class="in" src="assets/logo-caldas-mono.png" alt="">
+    <div class="a in">Aproveite as nossas ofertas e <span>garanta o seu presente de Natal!</span> 🎁</div>
+    <div class="b in">Venha até uma de nossas lojas</div></div>
+</div>
+<script src="base.js"></script><script src="common.js"></script>
+<script>
+const HOOK = 2.6, START = 2.6, SL = 1.5, UNWRAP = [0, 4, 8, 12];   // gift-wrap reveal on some photos, quick cuts on the rest
+const END = START + PHOTOS.length * SL, DUR = +(END + 3.6).toFixed(1);
+const shots = PHOTOS.map((src, i) => {
+  const d = document.createElement("div"); d.className = "shot abs"; d.style.zIndex = 20 + i;
+  d.innerHTML = `<img class="bg" src="${src}"><img class="fg" src="${src}">` + (UNWRAP.includes(i) ? `<div class="wrap"><div class="p l"></div><div class="p r"></div><div class="rv"></div><div class="rh"></div></div><div class="bow"><i></i><i></i><b></b></div>` : "");
+  $("#shots").appendChild(d); return { d, a: START + i * SL, i, wrap: UNWRAP.includes(i) };
+});
+baubles($("#bb"), [[70, 140, 80, GOLD], [175, 70, 50, REDB], [1010, 160, 86, GOLD], [905, 80, 56, WHITE]]);
+const sn = makeSnow($("#snow"));
+window.SFX_EVENTS = [{ type: "pop2", t: .2 }, ...shots.map(s => s.wrap ? { type: "whoosh", t: s.a + .15 } : { type: "click", t: s.a }), ...shots.filter(s => s.wrap).map(s => ({ type: "chime", t: s.a + .5 })), { type: "impact", t: END }];
+window.render = function (t) {
+  snowAt(sn, t); swingBaubles(t); hookAndEnd(t, HOOK, END);
+  shots.forEach(s => {
+    const last = s.i === shots.length - 1, on = t >= s.a - .25 && t < (last ? END + .3 : s.a + SL + .2);
+    s.d.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const x = easeOutBack(prog(t, s.a - .25, s.a + .1), 1.2), dir = s.i % 2 ? 1 : -1;
+    s.d.style.transform = `translateY(${lerp(140, 0, x)}px) rotate(${lerp(dir * 5, dir * 1.2, x)}deg) scale(${lerp(.9, 1, x) * lerp(1, 1.02, prog(t, s.a, s.a + SL))})`;
+    s.d.style.opacity = clamp(x * 1.6);
+    if (s.wrap) { const u = easeInOut(prog(t, s.a + .15, s.a + .6));
+      s.d.querySelector(".p.l").style.transform = `translateX(${-110 * u}%)`; s.d.querySelector(".p.r").style.transform = `translateX(${110 * u}%)`;
+      ["rv", "rh"].forEach(c => { s.d.querySelector("." + c).style.opacity = 1 - prog(t, s.a + .1, s.a + .25); });
+      const bw = s.d.querySelector(".bow"); bw.style.transform = `translateY(${-900 * easeInOut(prog(t, s.a + .05, s.a + .45))}px) rotate(${-30 * u}deg)`; bw.style.opacity = 1 - prog(t, s.a + .3, s.a + .45);
+      s.d.querySelector(".wrap").style.visibility = u < 1 ? "visible" : "hidden"; }
+  });
+  const cur = clamp(Math.floor((t - START) / SL), 0, PHOTOS.length - 1);
+  $("#stamp b").textContent = cur + 1;
+  const st = $("#stamp"), on = t > START && t < END; st.style.visibility = on ? "visible" : "hidden";
+  const bump = easeOutBack(prog(t, START + cur * SL + .1, START + cur * SL + .35), 2.2); st.style.transform = `rotate(-3deg) scale(${lerp(.85, 1, bump)})`;
+  $("#logo").style.opacity = t < END ? 1 : 0;
+};
+</script></body></html>
