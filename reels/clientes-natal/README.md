@@ -11,7 +11,7 @@ Ambas fecham com "Aproveite as nossas ofertas e garanta o seu presente de Natal!
 - `clientes-natal-opcao-4-luxo.mp4` (~30 s) — vinho e dourado: fotos dentro de um arco com contorno dourado, brilhos dourados flutuando, contador "01/15 Presentes entregues" e mosaico final com todos os clientes.
 
 ## Versão "Onde tem celebração tem Claro" (menos infantil, mesma estética vermelha)
-Gancho "O Natal já chegou nas nossas lojas!" + selo da campanha; selo fixo no rodapé; sem emojis/legendas/papel de presente.
+Gancho "O Natal já chegou nas nossas lojas, veja quem já está aproveitando" + selo da campanha; selo fixo no rodapé; sem emojis/legendas/papel de presente.
 - `clientes-natal-celebracao-uma.mp4` (~29 s) — uma foto por vez, grande, com moldura branca.
 - `clientes-natal-celebracao-colagem.mp4` (~21 s) — colagens com 1 foto grande + 2 menores por tela.
 Render: `PAGE="opcao-5-celebracao.html?mode=uma|colagem" ...`
