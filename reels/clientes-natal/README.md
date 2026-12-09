@@ -15,3 +15,5 @@ Gancho "O Natal já chegou nas nossas lojas, veja quem já está aproveitando" +
 - `clientes-natal-celebracao-uma.mp4` (~29 s) — uma foto por vez, grande, com moldura branca.
 - `clientes-natal-celebracao-colagem.mp4` (~21 s) — colagens com 1 foto grande + 2 menores por tela.
 Render: `PAGE="opcao-5-celebracao.html?mode=uma|colagem" ...`
+Outros layouts (mesmo gancho, rodapé e final): `mode=grade` (2×2 por tela), `mode=leque` (3 fotos em leque),
+`mode=parede` (parede que vai se enchendo com os 15 clientes), `mode=carrossel` (sem colagem: carrossel deslizando, foto central em destaque).

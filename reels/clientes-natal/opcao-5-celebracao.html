@@ -68,11 +68,35 @@ else {
     screens.push({ items, dur: 2.7 });
   }
 }
+if (MODE === "grade") {            // 2x2 grid per screen
+  screens = [];
+  const B = [[60, 290, 470, 655], [550, 290, 470, 655], [60, 965, 470, 655], [550, 965, 470, 655]];
+  for (let i = 0; i < PHOTOS.length; i += 4) screens.push({ items: PHOTOS.slice(i, i + 4).map((src, k) => ({ src, box: B[k], fit: "cover" })), dur: 2.6 });
+}
+if (MODE === "leque") {            // three prints fanned out, centre one in front
+  screens = [];
+  for (let i = 0; i < PHOTOS.length; i += 3) {
+    const g = PHOTOS.slice(i, i + 3), items = [];
+    if (g[1]) items.push({ src: g[1], box: [40, 420, 520, 900], fit: "cover", rot: -9, z: 1 });
+    if (g[2]) items.push({ src: g[2], box: [520, 420, 520, 900], fit: "cover", rot: 9, z: 1 });
+    items.push({ src: g[0], box: [230, 330, 620, 1100], fit: "cover", rot: 0, z: 2 });
+    screens.push({ items, dur: 2.6 });
+  }
+}
+if (MODE === "parede") {           // one wall that fills up with every customer
+  const C = 3, W = 300, H = 262, G = 14, X0 = (1080 - (C * W + (C - 1) * G)) / 2, Y0 = 300;
+  screens = [{ items: PHOTOS.map((src, i) => ({ src, box: [X0 + (i % C) * (W + G), Y0 + Math.floor(i / C) * (H + G), W, H], fit: "cover" })), dur: 9.5, stag: .42, small: true }];
+}
+if (MODE === "carrossel") {        // no collage: a sliding filmstrip, centre photo enlarged
+  screens = [{ items: PHOTOS.map(src => ({ src, box: [230, 330, 620, 1100], fit: "cover" })), dur: PHOTOS.length * 1.35 + .4, carousel: true }];
+}
 let acc = START; screens.forEach(s => { s.a = acc; acc += s.dur; s.b = acc; });
 const END = acc, DUR = +(END + 4.2).toFixed(1);
 screens.forEach((s, si) => s.items.forEach((it, k) => {
   const [x, y, w, h] = it.box, d = document.createElement("div"); d.className = "shot abs"; d.style.zIndex = 20 + si;
   Object.assign(d.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+  if (it.z) d.style.zIndex = 20 + si * 3 + it.z;
+  if (s.small) d.style.borderRadius = "18px", d.style.boxShadow = "0 0 0 5px rgba(255,255,255,.95), 0 20px 40px -18px rgba(40,0,0,.7)";
   d.innerHTML = `<img class="bg" src="${it.src}"><img class="fg" src="${it.src}" style="object-fit:${it.fit};object-position:50% 32%">`;
   $("#shots").appendChild(d); it.el = d; it.fg = d.querySelector(".fg"); it.k = k;
 }));
@@ -88,11 +112,27 @@ window.render = function (t) {
   // photos
   screens.forEach((s, si) => {
     const last = si === screens.length - 1, on = t >= s.a - .4 && t < (last ? END + .3 : s.b + .02);
+    if (s.carousel) {
+      const SPc = 1.35, step = 700;
+      const k = (t - s.a) / SPc, base = Math.floor(k), f = k - base, pos = clamp(base + easeInOut(clamp((f - .62) / .38)), 0, s.items.length - 1);
+      const fade = last ? 1 - prog(t, END - .2, END + .2) : 1;
+      s.items.forEach((it, i) => {
+        const dx = (i - pos) * step, dist = Math.abs(i - pos), vis = on && dist < 2.2;
+        it.el.style.visibility = vis ? "visible" : "hidden"; if (!vis) return;
+        const inn = easeOutCubic(prog(t, s.a - .4, s.a + .1));
+        it.el.style.zIndex = 40 - Math.round(dist * 10);
+        it.el.style.opacity = clamp(1.25 - dist * .55) * inn * fade;
+        it.el.style.transform = `translateX(${dx + lerp(500, 0, inn)}px) scale(${1 - Math.min(dist, 1) * .22}) rotate(${clamp(i - pos, -1, 1) * 4}deg)`;
+        it.fg.style.transform = `scale(${1.04 - .04 * Math.min(dist, 1)})`;
+      });
+      return;
+    }
     s.items.forEach(it => {
       it.el.style.visibility = on ? "visible" : "hidden"; if (!on) return;
-      const t0 = s.a - .4 + it.k * .12, x = easeOutCubic(prog(t, t0, t0 + .45)), out = last ? prog(t, END - .2, END + .2) : easeInOut(prog(t, s.b - .3, s.b));
+      const t0 = s.a - .4 + it.k * (s.stag || .12), x = easeOutCubic(prog(t, t0, t0 + .45)), out = last ? prog(t, END - .2, END + .2) : easeInOut(prog(t, s.b - .3, s.b));
       it.el.style.opacity = clamp(x * 1.5) * (1 - out);
-      it.el.style.transform = `translateY(${lerp(80, 0, x) - 60 * out}px) scale(${lerp(.96, 1, x)})`;
+      const r = it.rot || 0;
+      it.el.style.transform = s.small ? `scale(${lerp(.4, 1, easeOutBack(clamp(x), 1.4)) * (1 - .04 * out)})` : `translateY(${lerp(80, 0, x) - 60 * out}px) rotate(${lerp(r * 1.8, r, x)}deg) scale(${lerp(.96, 1, x)})`;
       it.fg.style.transform = `scale(${lerp(1, 1.05, prog(t, s.a - .4, s.b))})`;
     });
   });
