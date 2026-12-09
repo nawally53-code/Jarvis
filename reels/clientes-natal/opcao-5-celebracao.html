@@ -20,11 +20,11 @@
   .lockline .claro i { position: absolute; background: #fff; border-radius: 2px; }
   .lockline .claro i.v { right: 27px; top: -3px; width: 5px; height: 16px; } .lockline .claro i.d { right: 12px; top: 0; width: 5px; height: 17px; transform: rotate(40deg); } .lockline .claro i.h { right: 0; top: 27px; width: 17px; height: 5px; }
 
-  #hk { left: 50px; right: 50px; top: 400px; text-align: center; z-index: 30; }
-  #hk .t { font-weight: 900; font-size: 112px; letter-spacing: -0.05em; line-height: .95; }
+  #hk { left: 50px; right: 50px; top: 620px; text-align: center; z-index: 30; }
+  #hk .t { font-weight: 900; font-size: 126px; letter-spacing: -0.05em; line-height: .95; }
   #hk .t .w { display: inline-block; margin: 0 .1em; }
   #hk .t .y { color: #FFD45E; }
-  #hk .t2 { font-weight: 900; font-size: 76px; letter-spacing: -0.04em; line-height: 1; color: #FFD45E; margin-top: 22px; }
+  #hk .t2 { display: inline-block; font-weight: 900; font-size: 88px; letter-spacing: -0.04em; line-height: 1.02; color: #FFD45E; margin-top: 60px; transform-origin: 50% 50%; }
   #hk .t2 .w { display: inline-block; margin: 0 .1em; }
   #hk .lock { font-size: 84px; margin-top: 60px; }
   #foot { left: 0; right: 0; top: 1720px; text-align: center; z-index: 30; }
@@ -41,8 +41,7 @@
   <div id="snow"></div><div id="bb"></div>
   <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
   <div id="hk" class="abs">
-    <div class="t"><span class="w">O</span><span class="w">Natal</span><span class="w">já</span><span class="w">chegou</span><span class="w">nas</span><span class="w">nossas</span><span class="w">lojas,</span></div><div class="t2"><span class="w">veja</span><span class="w">quem</span><span class="w">já</span><span class="w">está</span><span class="w">aproveitando</span></div>
-    <div class="lock"><div class="la">Onde tem</div><div class="pill">celebração</div><div class="la">tem</div><div class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></div></div>
+    <div class="t"><span class="w">O</span><span class="w">Natal</span><span class="w">já</span><span class="w">chegou</span><span class="w">nas</span><span class="w">nossas</span><span class="w">lojas,</span></div><div class="t2">veja quem já está<br>aproveitando ↓</div>
   </div>
   <div id="shots"></div>
   <div id="foot" class="abs"><span class="lockline">Onde tem <span class="pill">celebração</span> tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></span></div>
@@ -54,7 +53,7 @@
 <script src="base.js"></script><script src="common.js"></script>
 <script>
 const MODE = new URLSearchParams(location.search).get("mode") || "uma";
-const HOOK = 3.6, START = 3.6;
+const HOOK = 3.4, START = 3.4;
 // screens: "uma" = one photo per screen; "colagem" = 1 large + 2 small per screen
 const BOX = { big: [90, 280, 900, 1340] };
 let screens = [];
@@ -79,14 +78,13 @@ screens.forEach((s, si) => s.items.forEach((it, k) => {
 }));
 baubles($("#bb"), [[70, 150, 80, GOLD], [175, 70, 50, REDB], [1010, 170, 86, GOLD], [905, 80, 56, WHITE]]);
 const sn = makeSnow($("#snow"));
-window.SFX_EVENTS = [{ type: "impact", t: .15 }, { type: "neon", t: 1.65 }, { type: "whoosh", t: START - .35 }, { type: "impact", t: END }, { type: "neon", t: END + .6 }];
+window.SFX_EVENTS = [{ type: "impact", t: .15 }, { type: "pop2", t: 1.6 }, { type: "whoosh", t: START - .35 }, { type: "impact", t: END }, { type: "neon", t: END + .6 }];
 window.render = function (t) {
   snowAt(sn, t); swingBaubles(t);
   // hook
   { const out = easeInOut(prog(t, HOOK - .4, HOOK)), h = $("#hk"); h.style.visibility = t < HOOK + .05 ? "visible" : "hidden";
     $$("#hk .w").forEach((w, i) => { const y = easeOutCubic(prog(t, .2 + i * .1, .6 + i * .1)); w.style.opacity = y * (1 - out); w.style.translate = `0 ${lerp(40, 0, y) - 40 * out}px`; });
-    const l = easeOutBack(prog(t, 1.6, 2.1), 1.3); const lk = $("#hk .lock"); lk.style.opacity = clamp(l * 1.4) * (1 - out); lk.style.transform = `scale(${lerp(.75, 1, l)})`;
-    lk.querySelector(".pill").style.opacity = t < 2.15 ? [1, .3, 1, .4, 1][Math.floor(clamp((t - 1.6) / .55) * 4.99)] : 1; }
+    const v = easeOutBack(prog(t, 1.55, 2.0), 1.6), t2 = $("#hk .t2"); t2.style.opacity = clamp(v * 1.4) * (1 - out); t2.style.transform = `translateY(${-40 * out}px) scale(${lerp(.6, 1, v)})`; }
   // photos
   screens.forEach((s, si) => {
     const last = si === screens.length - 1, on = t >= s.a - .4 && t < (last ? END + .3 : s.b + .02);
