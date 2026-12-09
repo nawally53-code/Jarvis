@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Clientes de Natal — Opção 3 Cartão de Natal (clean)</title>
+<style>
+  @font-face { font-family: "PF"; font-weight: 400; src: url(assets/fonts/playfair-display-latin-400-normal.woff2); }
+  @font-face { font-family: "PF"; font-weight: 400; font-style: italic; src: url(assets/fonts/playfair-display-latin-400-italic.woff2); }
+  @font-face { font-family: "PF"; font-weight: 700; font-style: italic; src: url(assets/fonts/playfair-display-latin-700-italic.woff2); }
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #2A1012; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(900px 1100px at 50% 40%, #FFFDF9 0%, #F7F0E8 60%, #EFE4D8 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  :root { --red: #9E1016; --gold: #B8893A; }
+  #frame { z-index: 70; inset: 34px; border: 2px solid var(--gold); border-radius: 6px; }
+  #frame2 { z-index: 70; inset: 46px; border: 1px solid rgba(184,137,58,.5); border-radius: 4px; }
+  #logo { left: 50%; top: 96px; width: 340px; margin-left: -170px; }
+  .orn { position: absolute; top: 0; width: 0; }
+  .orn .s { position: absolute; left: -1px; top: 0; width: 2px; background: var(--gold); }
+  .orn .o { position: absolute; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.9), rgba(255,255,255,0) 45%); }
+  .orn .o.f { background: radial-gradient(circle at 32% 28%, #E9566B 0%, #9E1016 55%, #6A080C 100%); border-color: #C9A35A; }
+  .orn .c { position: absolute; width: 18px; height: 12px; left: -9px; border-radius: 3px; background: var(--gold); }
+  #hook { left: 90px; right: 90px; top: 640px; text-align: center; }
+  #hook .k { font-weight: 800; font-size: 26px; letter-spacing: .42em; color: var(--gold); }
+  #hook .line { width: 120px; height: 2px; background: var(--gold); margin: 30px auto; }
+  #hook .t { font-family: "PF"; font-style: italic; font-weight: 400; font-size: 104px; line-height: 1.04; letter-spacing: -0.01em; }
+  #hook .t b { font-weight: 700; color: var(--red); }
+  #hook .s { font-weight: 700; font-size: 34px; color: #6E5A55; margin-top: 34px; letter-spacing: .02em; }
+  .card { left: 130px; top: 300px; width: 820px; height: 1180px; padding: 22px; background: #fff; border-radius: 6px; box-shadow: 0 50px 90px -40px rgba(80,30,20,.45), 0 0 0 1px rgba(184,137,58,.35); }
+  .card .ph { position: absolute; inset: 22px; overflow: hidden; border-radius: 2px; }
+  .card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; transform-origin: 50% 40%; }
+  #cap { left: 0; right: 0; top: 1540px; text-align: center; }
+  #cap .n { font-family: "PF"; font-style: italic; font-size: 64px; color: var(--red); }
+  #cap .l { font-weight: 800; font-size: 24px; letter-spacing: .4em; color: var(--gold); margin-top: 6px; }
+  #dots { left: 0; right: 0; top: 1720px; display: flex; justify-content: center; gap: 12px; }
+  #dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--gold); }
+  #end { inset: 0; background: radial-gradient(900px 1100px at 50% 40%, #FFFDF9 0%, #F7F0E8 60%, #EFE4D8 100%); }
+  #end .lg { position: absolute; left: 50%; top: 460px; width: 520px; margin-left: -260px; }
+  #end .t { position: absolute; left: 90px; right: 90px; top: 760px; text-align: center; font-family: "PF"; font-style: italic; font-size: 86px; line-height: 1.08; }
+  #end .t b { color: var(--red); font-weight: 700; }
+  #end .ln { position: absolute; left: 50%; top: 1150px; width: 120px; height: 2px; margin-left: -60px; background: var(--gold); }
+  #end .s { position: absolute; left: 0; right: 0; top: 1200px; text-align: center; font-weight: 800; font-size: 30px; letter-spacing: .3em; color: var(--gold); }
+</style></head><body>
+<div id="stage">
+  <div id="frame" class="abs"></div><div id="frame2" class="abs"></div>
+  <div id="orns"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas.png" alt="Grupo Caldas Celulares">
+  <div id="hook" class="abs"><div class="k">NATAL 2026</div><div class="line"></div>
+    <div class="t">Clientes que já <b>celebram</b> o Natal com a gente</div><div class="s">Onde tem celebração tem Claro</div></div>
+  <div id="cards"></div>
+  <div id="cap" class="abs"><div class="n"></div><div class="l">NATAL 2026</div></div>
+  <div id="dots" class="abs"></div>
+  <div id="end" class="abs"><img class="lg" src="assets/logo-caldas.png" alt="">
+    <div class="t">Aproveite as nossas ofertas e <b>garanta o seu presente de Natal</b></div>
+    <div class="ln"></div><div class="s">VENHA ATÉ UMA DE NOSSAS LOJAS</div></div>
+</div>
+<script src="base.js"></script><script src="common.js"></script>
+<script>
+const HOOK = 3.0, START = 3.0, SL = 1.45, X = .5;
+const END = START + PHOTOS.length * SL, DUR = +(END + 3.8).toFixed(1);
+const CAPS = ["Presente garantido", "Natal conectado", "Celebração em família", "Esse é o meu novo", "Feliz Natal!"];
+const cards = PHOTOS.map((src, i) => { const d = document.createElement("div"); d.className = "card abs"; d.style.zIndex = 10 + i;
+  d.innerHTML = `<div class="ph"><img src="${src}"></div>`; $("#cards").appendChild(d); $("#dots").appendChild(document.createElement("i")); return { d, img: d.querySelector("img"), a: START + i * SL, i }; });
+// thin gold ornaments hanging from the frame
+[[150, 120, 70, 0], [250, 60, 44, 1], [930, 140, 76, 1], [830, 70, 46, 0]].forEach(([x, len, d, f]) => $("#orns").insertAdjacentHTML("beforeend",
+  `<div class="orn" style="left:${x}px;top:46px"><i class="s" style="height:${len}px"></i><i class="c" style="top:${len - 2}px"></i><i class="o ${f ? "f" : ""}" style="top:${len + 8}px;left:${-d / 2}px;width:${d}px;height:${d}px"></i></div>`));
+window.SFX_EVENTS = [{ type: "chime", t: .3 }, { type: "whoosh", t: START - .4 }, { type: "impact", t: END }];
+window.render = function (t) {
+  $$(".orn").forEach((o, i) => { o.style.transform = `rotate(${2 * Math.sin(t * 1.4 + i)}deg)`; o.style.transformOrigin = "0 0"; });
+  { const out = easeInOut(prog(t, HOOK - .4, HOOK)), h = $("#hook"); h.style.visibility = t < HOOK + .05 ? "visible" : "hidden";
+    $$("#hook > *").forEach((el, i) => { const x = easeOutCubic(prog(t, .2 + i * .25, .9 + i * .25)); el.style.opacity = x * (1 - out); el.style.translate = `0 ${lerp(30, 0, x) - 30 * out}px`; });
+    $("#hook .line").style.transform = `scaleX(${easeOutExpo(prog(t, .45, 1.1))})`; }
+  cards.forEach(c => {
+    const last = c.i === cards.length - 1, on = t >= c.a - X && t < (last ? END + .4 : c.a + SL + .05);
+    c.d.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const x = easeInOut(prog(t, c.a - X, c.a)), dir = c.i % 2 ? 1 : -1;
+    c.d.style.opacity = c.i === 0 ? easeOutCubic(prog(t, c.a - X, c.a)) : x;
+    c.d.style.transform = `translateY(${lerp(40, 0, x)}px) rotate(${lerp(dir * 1.5, 0, x)}deg)`;
+    c.img.style.transform = `scale(${lerp(1.0, 1.06, prog(t, c.a - X, c.a + SL))})`;
+    if (last) c.d.style.opacity = x * (1 - prog(t, END - .2, END + .2));
+  });
+  const cur = clamp(Math.floor((t - START + .2) / SL), 0, PHOTOS.length - 1), capOn = t > START - .3 && t < END;
+  const cp = $("#cap"); cp.style.visibility = capOn ? "visible" : "hidden";
+  if (cp.dataset.c !== String(cur)) { cp.dataset.c = cur; cp.querySelector(".n").textContent = CAPS[cur % CAPS.length]; }
+  const cx = easeOutCubic(prog(t, START + cur * SL - .2, START + cur * SL + .25)); cp.style.opacity = cx * (1 - prog(t, END - .3, END)); cp.querySelector(".n").style.translate = `0 ${lerp(16, 0, cx)}px`;
+  $$("#dots i").forEach((d, i) => { d.style.background = i <= cur && capOn ? "#B8893A" : "transparent"; }); $("#dots").style.opacity = capOn ? 1 : 0;
+  { const e = easeOutCubic(prog(t, END - .1, END + .4)); $("#end").style.visibility = t >= END - .1 ? "visible" : "hidden"; $("#end").style.opacity = e;
+    $$("#end > *").forEach((el, i) => { const y = easeOutCubic(prog(t, END + .2 + i * .2, END + .8 + i * .2)); el.style.opacity = y; el.style.translate = `0 ${lerp(30, 0, y)}px`; });
+    $("#end .ln").style.transform = `scaleX(${easeOutExpo(prog(t, END + .7, END + 1.3))})`; }
+  $("#logo").style.opacity = t < END ? 1 : 0;
+};
+</script></body></html>

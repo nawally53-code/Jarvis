@@ -1,89 +1,21 @@
 {
- "duration": 28.7,
+ "duration": 30.2,
  "events": [
   {
-   "type": "pop2",
-   "t": 0.2
+   "type": "chime",
+   "t": 0.3
   },
   {
    "type": "whoosh",
-   "t": 2.75
-  },
-  {
-   "type": "click",
-   "t": 4.1
-  },
-  {
-   "type": "click",
-   "t": 5.6
-  },
-  {
-   "type": "click",
-   "t": 7.1
-  },
-  {
-   "type": "whoosh",
-   "t": 8.75
-  },
-  {
-   "type": "click",
-   "t": 10.1
-  },
-  {
-   "type": "click",
-   "t": 11.6
-  },
-  {
-   "type": "click",
-   "t": 13.1
-  },
-  {
-   "type": "whoosh",
-   "t": 14.75
-  },
-  {
-   "type": "click",
-   "t": 16.1
-  },
-  {
-   "type": "click",
-   "t": 17.6
-  },
-  {
-   "type": "click",
-   "t": 19.1
-  },
-  {
-   "type": "whoosh",
-   "t": 20.75
-  },
-  {
-   "type": "click",
-   "t": 22.1
-  },
-  {
-   "type": "click",
-   "t": 23.6
+   "t": 2.6
   },
   {
    "type": "chime",
-   "t": 3.1
-  },
-  {
-   "type": "chime",
-   "t": 9.1
-  },
-  {
-   "type": "chime",
-   "t": 15.1
-  },
-  {
-   "type": "chime",
-   "t": 21.1
+   "t": 24.2
   },
   {
    "type": "impact",
-   "t": 25.1
+   "t": 26.4
   }
  ]
 }
