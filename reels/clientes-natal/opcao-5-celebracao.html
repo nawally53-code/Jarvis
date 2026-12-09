@@ -113,6 +113,9 @@ window.render = function (t) {
   screens.forEach((s, si) => {
     const last = si === screens.length - 1, on = t >= s.a - .4 && t < (last ? END + .3 : s.b + .02);
     if (s.carousel) {
+      // size each card to its photo's own proportions (nothing cropped), centred on the same axis
+      if (!s.sized) { s.sized = true; s.items.forEach(it => { const r = it.fg.naturalWidth / it.fg.naturalHeight; let h = 1100, w = h * r; if (w > 800) { w = 800; h = w / r; }
+        Object.assign(it.el.style, { width: w + "px", height: h + "px", left: (540 - w / 2) + "px", top: (330 + (1100 - h) / 2) + "px" }); it.fg.style.objectFit = "contain"; }); }
       const SPc = 1.35, step = 700;
       const k = (t - s.a) / SPc, base = Math.floor(k), f = k - base, pos = clamp(base + easeInOut(clamp((f - .62) / .38)), 0, s.items.length - 1);
       const fade = last ? 1 - prog(t, END - .2, END + .2) : 1;
