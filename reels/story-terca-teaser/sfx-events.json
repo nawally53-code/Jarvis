@@ -1,0 +1,25 @@
+{
+ "duration": 7,
+ "events": [
+  {
+   "type": "pop2",
+   "t": 0.15
+  },
+  {
+   "type": "click",
+   "t": 1.6
+  },
+  {
+   "type": "whoosh",
+   "t": 2
+  },
+  {
+   "type": "chime",
+   "t": 2.4
+  },
+  {
+   "type": "pop2",
+   "t": 4.55
+  }
+ ]
+}

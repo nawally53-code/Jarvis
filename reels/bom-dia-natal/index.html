@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Bom dia — Natal</title>
+<style>
+  @font-face { font-family: "GV"; src: url(assets/fonts/great-vibes-latin-400-normal.woff2); }
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: #2a0508; }
+  .abs { position: absolute; will-change: transform, opacity; }
+  #bg { inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; transform-origin: 50% 60%; }
+  #grade { inset: 0; }
+  #grain { inset: 0; opacity: .1; mix-blend-mode: overlay; }
+  .bk { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,214,140,.85), rgba(255,180,90,0) 70%); }
+  #bd { white-space: nowrap; font-family: "GV"; font-size: 300px; line-height: 1; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.35); transform-origin: 0 50%; }
+  #sub { left: 0; right: 0; text-align: center; font-weight: 700; font-size: 40px; letter-spacing: .02em; text-shadow: 0 3px 16px rgba(0,0,0,.45); }
+  #sub b { color: #FFD45E; font-weight: 800; }
+  #logo { left: 50%; width: 360px; margin-left: -180px; filter: drop-shadow(0 4px 14px rgba(0,0,0,.4)); }
+  .eb { position: absolute; top: 0; width: 0; transform-origin: 0 0; }
+  .eb .s { position: absolute; left: -1.5px; top: 0; width: 3px; background: rgba(255,230,180,.85); }
+  .eb .c { position: absolute; border-radius: 4px; background: linear-gradient(90deg, #9C6410, #FFE9A6, #9C6410); }
+  .eb .o { position: absolute; border-radius: 50%; box-shadow: 0 14px 22px -8px rgba(20,0,0,.6), inset -6px -8px 14px rgba(0,0,0,.18); }
+  /* animated gift */
+  #gift { left: 290px; top: 1060px; width: 500px; height: 520px; }
+  #gift .box { position: absolute; left: 30px; top: 180px; width: 440px; height: 340px; border-radius: 18px; background: linear-gradient(160deg, #E3141B, #8E0B10); box-shadow: 0 40px 60px -20px rgba(0,0,0,.6); }
+  #gift .box::before { content: ""; position: absolute; left: 190px; top: 0; width: 60px; height: 100%; background: linear-gradient(90deg, #B8893A, #FFE9A6, #B8893A); }
+  #gift .lid { position: absolute; left: 0; top: 80px; width: 500px; height: 110px; border-radius: 16px; background: linear-gradient(160deg, #F0302F, #A10E13); transform-origin: 0% 100%; }
+  #gift .lid::before { content: ""; position: absolute; left: 220px; top: 0; width: 60px; height: 100%; background: linear-gradient(90deg, #B8893A, #FFE9A6, #B8893A); }
+  #gift .bow { position: absolute; left: 150px; top: -40px; width: 200px; height: 130px; }
+  #gift .bow i { position: absolute; top: 0; width: 120px; height: 120px; border: 26px solid #E9B85A; border-radius: 50% 50% 10% 50%; }
+  #gift .bow i:nth-of-type(1) { left: -14px; transform: rotate(-30deg); } #gift .bow i:nth-of-type(2) { right: -14px; transform: rotate(30deg) scaleX(-1); }
+  #glow { left: 140px; top: 800px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(255,226,150,.85), rgba(255,200,100,.25) 40%, transparent 70%); }
+  #spark { left: 540px; top: 1250px; width: 0; height: 0; }
+  #spark i { position: absolute; left: -5px; top: -24px; width: 10px; height: 48px; border-radius: 5px; background: #FFE29A; }
+</style></head><body>
+<div id="stage">
+  <img id="bg" class="abs" alt="">
+  <div id="grade" class="abs"></div>
+  <div id="fx"></div>
+  <div id="glow" class="abs"></div><div id="spark" class="abs"></div>
+  <div id="gift" class="abs"><div class="box"></div><div class="lid"><div class="bow"><i></i><i></i></div></div></div>
+  <div id="bd" class="abs">Bom dia!</div>
+  <div id="sub" class="abs"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="Grupo Caldas Celulares">
+  <svg id="grain" class="abs" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+<script src="base.js"></script>
+<script>
+const MODE = new URLSearchParams(location.search).get("mode") || "noel";
+const C = {
+  noel:     { bg: "assets/bg/noel.png", grade: "linear-gradient(180deg, rgba(20,0,0,.45), rgba(20,0,0,0) 45%, rgba(20,0,0,.15) 75%, rgba(20,0,0,.55))",
+              bd: [120, 760, -14, 230], sub: "", subTop: 0, logoTop: 1760 },
+  cafe:     { bg: "assets/bg/cafe.png", grade: "linear-gradient(180deg, rgba(20,6,0,.5), rgba(20,6,0,.05) 40%, rgba(20,6,0,0) 70%, rgba(20,6,0,.45))",
+              bd: [150, 330, -8, 270], sub: 'Que seu dia seja de <b>celebração</b>', subTop: 680, logoTop: 1770 },
+  loja:     { bg: "assets/bg/loja.jpg", grade: "radial-gradient(800px 900px at 50% 45%, rgba(0,0,0,0), rgba(20,0,0,.55))",
+              bd: [110, 700, -8, 250], sub: 'Onde tem <b>celebração</b> tem Claro', subTop: 1040, logoTop: 1700, baubles: true },
+  presente: { bg: "assets/bg/loja.jpg", grade: "radial-gradient(800px 900px at 50% 45%, rgba(40,0,0,.1), rgba(20,0,0,.7))",
+              bd: [110, 470, -8, 240], sub: 'Onde tem <b>celebração</b> tem Claro', subTop: 800, logoTop: 1760, gift: true, baubles: true },
+}[MODE];
+$("#bg").src = C.bg; $("#grade").style.background = C.grade;
+$("#bd").style.left = C.bd[0] + "px"; $("#bd").style.top = C.bd[1] + "px"; $("#bd").style.fontSize = C.bd[3] + "px";
+$("#sub").innerHTML = C.sub; $("#sub").style.top = C.subTop + "px"; $("#logo").style.top = C.logoTop + "px";
+["#gift", "#glow", "#spark"].forEach(s => { $(s).style.display = C.gift ? "block" : "none"; });
+for (let i = 0; i < 18; i++) $("#spark").appendChild(document.createElement("i"));
+const GOLD = "radial-gradient(circle at 32% 28%, #FFF6C9 0%, #FFD45E 25%, #E9A925 60%, #9C6410 100%)";
+const WHITE = "radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F4EEEA 45%, #CFC3BE 100%)";
+const REDB = "radial-gradient(circle at 32% 28%, #FF9A92 0%, #E3141B 45%, #7A070B 100%)";
+if (C.baubles) [[80, 260, 120, GOLD], [200, 120, 70, REDB], [1000, 300, 130, GOLD], [880, 150, 80, WHITE]].forEach(([x, len, d, bg]) =>
+  $("#fx").insertAdjacentHTML("beforeend", `<div class="eb" style="left:${x}px"><i class="s" style="height:${len}px"></i><i class="c" style="top:${len - 4}px;left:${-d * .17}px;width:${d * .34}px;height:${d * .22}px"></i><i class="o" style="top:${len + d * .14}px;left:${-d / 2}px;width:${d}px;height:${d}px;background:${bg}"></i></div>`));
+const bks = Array.from({ length: 34 }, (_, i) => { const b = document.createElement("i"); b.className = "bk"; const s = 30 + (i * 23) % 110; Object.assign(b.style, { width: s + "px", height: s + "px" }); $("#fx").appendChild(b); return { b, x: (i * 233) % 1080, y: (i * 401) % 1920, ph: i * 1.9 }; });
+const T0 = C.gift ? 1.6 : 0.5;     // when "Bom dia!" starts being written
+const DUR = C.gift ? 7.0 : 6.0;
+window.SFX_EVENTS = C.gift ? [{ type: "pop", t: .3 }, { type: "whoosh", t: 1.2 }, { type: "chime", t: 1.4 }, { type: "marker", t: T0 }] : [{ type: "chime", t: .3 }, { type: "marker", t: T0 }];
+window.render = function (t) {
+  $("#bg").style.transform = `scale(${1.06 - .05 * prog(t, 0, DUR)})`;
+  bks.forEach(k => { k.b.style.transform = `translate(${k.x + 15 * Math.sin(t * .6 + k.ph)}px, ${k.y - ((t * 25 + k.ph * 40) % 1920)}px)`; k.b.style.opacity = .3 + .5 * Math.max(0, Math.sin(t * 1.2 + k.ph)); });
+  $$(".eb").forEach((e, i) => { e.style.transform = `rotate(${3 * Math.sin(t * 1.5 + i)}deg)`; });
+  // handwriting reveal: wipe left → right while the text settles
+  const w = easeInOut(prog(t, T0, T0 + 1.6)), bd = $("#bd");
+  bd.style.clipPath = `inset(-20% ${lerp(102, -5, w)}% -20% -5%)`;
+  bd.style.transform = `rotate(${C.bd[2]}deg) translateY(${lerp(14, 0, w)}px)`;
+  const s = easeOutCubic(prog(t, T0 + 1.3, T0 + 1.9)); $("#sub").style.opacity = s; $("#sub").style.translate = `0 ${lerp(20, 0, s)}px`;
+  const l = easeOutCubic(prog(t, T0 + 1.6, T0 + 2.2)); $("#logo").style.opacity = l;
+  if (C.gift) {
+    const g = easeOutBack(prog(t, .1, .55), 1.5); $("#gift").style.opacity = clamp(g * 1.4);
+    $("#gift").style.transform = `scale(${lerp(.4, 1, g)}) rotate(${t > .6 && t < 1.2 ? 4 * Math.sin(t * 40) : 0}deg)`;
+    const lid = easeOutBack(prog(t, 1.2, 1.6), 1.4); $("#gift .lid").style.transform = `translate(${-190 * lid}px, ${60 * lid}px) rotate(${-55 * lid}deg)`;
+    $("#glow").style.opacity = easeOutCubic(prog(t, 1.25, 1.7)) * (.85 + .15 * Math.sin(t * 3));
+    const sp = prog(t, 1.3, 2.1); $$("#spark i").forEach((e, i) => { const d = lerp(30, 520, easeOutCubic(sp)); e.style.opacity = sp > 0 && sp < 1 ? 1 - sp : 0; e.style.transform = `rotate(${i * 20}deg) translateY(${-d}px)`; });
+  }
+};
+</script></body></html>

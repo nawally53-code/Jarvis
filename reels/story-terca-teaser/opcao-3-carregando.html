@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Terça — Opção 3 Carregando</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #k { left: 0; right: 0; top: 300px; text-align: center; font-weight: 900; font-size: 150px; letter-spacing: -0.05em; line-height: 1; }
+  #k2 { left: 40px; right: 40px; top: 470px; text-align: center; font-weight: 800; font-size: 50px; white-space: nowrap; letter-spacing: -0.02em; }
+  #k2 span { color: #FFD45E; }
+  #bat { left: 190px; top: 680px; width: 640px; height: 300px; border: 16px solid #fff; border-radius: 50px; padding: 18px; }
+  #bat::after { content: ""; position: absolute; right: -52px; top: 86px; width: 30px; height: 96px; border-radius: 0 16px 16px 0; background: #fff; }
+  #fill { height: 100%; border-radius: 26px; background: linear-gradient(90deg, #FFD45E, #fff); transform-origin: 0 50%; }
+  #bolt { left: 450px; top: 760px; font-size: 140px; line-height: 1; }
+  #pct { left: 0; right: 0; top: 1040px; text-align: center; font-weight: 900; font-size: 140px; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  #lbl { left: 0; right: 0; top: 1200px; text-align: center; font-weight: 800; font-size: 52px; color: #FFD9D2; }
+  #done { left: 60px; right: 60px; top: 1240px; text-align: center; font-weight: 900; font-size: 96px; letter-spacing: -0.04em; line-height: 1; color: #FFD45E; text-shadow: 0 0 40px rgba(255,210,90,.5); }
+  #done small { display: block; color: #fff; font-size: 52px; font-weight: 800; margin-top: 18px; letter-spacing: -0.02em; text-shadow: none; }
+</style></head><body>
+<div id="stage">
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" data-t="0" data-fx="fade">
+  <div id="k" class="abs" data-t=".1" data-fx="pop">Bom dia!</div>
+  <div id="k2" class="abs" data-t=".5">Recarregando as <span>energias</span> pra terça ⚡</div>
+  <div id="bat" class="abs" data-t=".7" data-fx="pop"><div id="fill"></div></div>
+  <div id="bolt" class="abs" data-t="1.0" data-fx="pop">⚡</div>
+  <div id="pct" class="abs" data-t=".9">0%</div>
+  <div id="lbl" class="abs" data-t="1.0" data-out="3.05">Carregando ofertas de Natal...</div>
+  <div id="done" class="abs" data-t="3.4" data-fx="pop">Ofertas de Natal<br>carregadas! 🎄<small>Smartphones com preços especiais</small></div>
+  <div id="next" class="abs" data-t="4.4" data-fx="pop"><span class="p">Confira no próximo story <i>➜</i></span></div>
+</div>
+<script src="base.js"></script><script src="snow.js"></script>
+<script>
+const DUR = 7;
+window.SFX_EVENTS = [{ type: "pop2", t: .15 }, { type: "ticks", t: 1.0, dur: 2.1 }, { type: "chime", t: 3.15 }, { type: "pop2", t: 4.45 }];
+window.render = function (t) {
+  animIn(t); snow(t);
+  const p = easeInOut(prog(t, 1.0, 3.1));
+  $("#fill").style.transform = `scaleX(${p})`;
+  $("#pct").textContent = Math.round(p * 100) + "%";
+  $("#pct").style.color = p >= 1 ? "#FFD45E" : "#fff";
+  $("#bolt").style.rotate = `${6 * Math.sin(t * 8)}deg`;
+  // after full charge the % moves up a bit to make room
+  $("#pct").style.translate = `0 ${-30 * easeInOut(prog(t, 3.1, 3.4))}px`;
+};
+</script></body></html>

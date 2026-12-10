@@ -1,0 +1,25 @@
+{
+ "duration": 28.2,
+ "events": [
+  {
+   "type": "impact",
+   "t": 0.15
+  },
+  {
+   "type": "pop2",
+   "t": 1.6
+  },
+  {
+   "type": "whoosh",
+   "t": 3.05
+  },
+  {
+   "type": "impact",
+   "t": 24.049999999999997
+  },
+  {
+   "type": "neon",
+   "t": 24.65
+  }
+ ]
+}

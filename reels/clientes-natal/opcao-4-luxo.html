@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Clientes de Natal — Opção 4 Vinho e dourado (premium)</title>
+<style>
+  @font-face { font-family: "PF"; font-weight: 400; font-style: italic; src: url(assets/fonts/playfair-display-latin-400-italic.woff2); }
+  @font-face { font-family: "PF"; font-weight: 500; font-style: italic; src: url(assets/fonts/playfair-display-latin-500-italic.woff2); }
+  @font-face { font-family: "PF"; font-weight: 700; src: url(assets/fonts/playfair-display-latin-700-normal.woff2); }
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #F8EBDD; -webkit-font-smoothing: antialiased; }
+  :root { --gold: #D9B36A; --gold2: #F3DDA6; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(900px 1000px at 50% 42%, #5A0D14 0%, #33060B 55%, #160205 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .spark { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle, #FFE9B0, rgba(255,220,150,0) 70%); }
+  #logo { left: 50%; top: 90px; width: 340px; margin-left: -170px; }
+  #hook { left: 80px; right: 80px; top: 620px; text-align: center; }
+  #hook .k { font-weight: 800; font-size: 26px; letter-spacing: .5em; color: var(--gold); }
+  #hook .t { font-family: "PF"; font-style: italic; font-weight: 400; font-size: 112px; line-height: 1.02; margin-top: 34px; }
+  #hook .t b { font-weight: 500; color: var(--gold2); }
+  #hook .r { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 40px; font-weight: 700; font-size: 30px; letter-spacing: .14em; color: var(--gold); }
+  #hook .r i { width: 80px; height: 1px; background: var(--gold); }
+  .arch { left: 170px; top: 330px; width: 740px; height: 1100px; border-radius: 370px 370px 18px 18px; overflow: hidden; background: #2a0508; }
+  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; transform-origin: 50% 40%; }
+  #archLine { left: 150px; top: 310px; width: 780px; height: 1140px; border-radius: 390px 390px 26px 26px; border: 2px solid var(--gold); z-index: 40; }
+  #cnt { left: 0; right: 0; top: 1500px; text-align: center; z-index: 40; }
+  #cnt .n { font-family: "PF"; font-weight: 700; font-size: 70px; color: var(--gold2); font-variant-numeric: lining-nums; }
+  #cnt .n small { font-size: 34px; color: var(--gold); }
+  #cnt .l { font-weight: 800; font-size: 24px; letter-spacing: .44em; color: var(--gold); margin-top: 4px; }
+  #grid { left: 90px; right: 90px; top: 330px; height: 1150px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; z-index: 30; }
+  #grid div { border-radius: 70px 70px 8px 8px; overflow: hidden; box-shadow: 0 0 0 2px var(--gold); }
+  #grid img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  #end { inset: 0; z-index: 60; background: radial-gradient(900px 1000px at 50% 42%, #5A0D14 0%, #33060B 55%, #160205 100%); }
+  #end .lg { position: absolute; left: 50%; top: 470px; width: 520px; margin-left: -260px; }
+  #end .t { position: absolute; left: 80px; right: 80px; top: 760px; text-align: center; font-family: "PF"; font-style: italic; font-size: 88px; line-height: 1.06; }
+  #end .t b { color: var(--gold2); font-weight: 500; }
+  #end .r { position: absolute; left: 0; right: 0; top: 1170px; display: flex; align-items: center; justify-content: center; gap: 22px; font-weight: 800; font-size: 28px; letter-spacing: .26em; color: var(--gold); }
+  #end .r i { width: 70px; height: 1px; background: var(--gold); }
+</style></head><body>
+<div id="stage">
+  <div id="sparks"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="Grupo Caldas Celulares">
+  <div id="hook" class="abs"><div class="k">NATAL 2026</div>
+    <div class="t">Momentos que <b>celebram</b> o Natal</div>
+    <div class="r"><i></i>CLIENTES CALDAS<i></i></div></div>
+  <div id="arches"></div><div id="archLine" class="abs"></div>
+  <div id="cnt" class="abs"><div class="n"></div><div class="l">PRESENTES ENTREGUES</div></div>
+  <div id="grid" class="abs"></div>
+  <div id="end" class="abs"><img class="lg" src="assets/logo-caldas-mono.png" alt="">
+    <div class="t">Aproveite as nossas ofertas e <b>garanta o seu presente de Natal</b></div>
+    <div class="r"><i></i>VENHA ATÉ UMA DE NOSSAS LOJAS<i></i></div></div>
+</div>
+<script src="base.js"></script><script src="common.js"></script>
+<script>
+const HOOK = 3.0, START = 3.0, SL = 1.4;
+const GRID = START + PHOTOS.length * SL, END = GRID + 2.4, DUR = +(END + 3.8).toFixed(1);
+const arches = PHOTOS.map((src, i) => { const d = document.createElement("div"); d.className = "arch abs"; d.style.zIndex = 10 + i; d.innerHTML = `<img src="${src}">`; $("#arches").appendChild(d); return { d, img: d.querySelector("img"), a: START + i * SL, i }; });
+PHOTOS.forEach(src => $("#grid").insertAdjacentHTML("beforeend", `<div><img src="${src}"></div>`));
+const sparks = Array.from({ length: 26 }, (_, i) => { const e = document.createElement("i"); e.className = "spark"; const s = 10 + (i * 13) % 34; Object.assign(e.style, { width: s + "px", height: s + "px" }); $("#sparks").appendChild(e); return { e, x: (i * 211) % 1080, y: (i * 389) % 1920, ph: i * 1.7 }; });
+window.SFX_EVENTS = [{ type: "chime", t: .3 }, { type: "whoosh", t: START - .4 }, { type: "chime", t: GRID + .2 }, { type: "impact", t: END }];
+window.render = function (t) {
+  sparks.forEach(s => { s.e.style.transform = `translate(${s.x + 20 * Math.sin(t * .5 + s.ph)}px, ${s.y - ((t * 20 + s.ph * 30) % 1920)}px)`; s.e.style.opacity = .25 + .55 * Math.max(0, Math.sin(t * 1.5 + s.ph)); });
+  { const out = easeInOut(prog(t, HOOK - .4, HOOK)), h = $("#hook"); h.style.visibility = t < HOOK + .05 ? "visible" : "hidden";
+    $$("#hook > *").forEach((el, i) => { const x = easeOutCubic(prog(t, .2 + i * .3, 1.0 + i * .3)); el.style.opacity = x * (1 - out); el.style.translate = `0 ${lerp(30, 0, x) - 30 * out}px`; }); }
+  // arch: each photo rises inside the arch (mask wipe from the bottom)
+  arches.forEach(c => {
+    const on = t >= c.a - .5 && t < c.a + SL + .05 && t < GRID + .5; c.d.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const x = easeInOut(prog(t, c.a - .5, c.a));
+    c.d.style.clipPath = c.i === 0 ? "none" : `inset(${lerp(100, 0, x)}% 0 0 0 round 370px 370px 18px 18px)`;
+    c.d.style.opacity = c.i === 0 ? easeOutCubic(prog(t, c.a - .5, c.a)) : 1;
+    c.img.style.transform = `scale(${lerp(1.12, 1.02, easeOutCubic(prog(t, c.a - .5, c.a + SL)))})`;
+  });
+  const archOut = easeInOut(prog(t, GRID - .2, GRID + .3));
+  $("#archLine").style.opacity = easeOutCubic(prog(t, START - .5, START)) * (1 - archOut);
+  $("#arches").style.opacity = 1 - archOut;
+  const cur = clamp(Math.floor((t - START + .25) / SL), 0, PHOTOS.length - 1);
+  const cn = $("#cnt"); cn.style.opacity = easeOutCubic(prog(t, START - .3, START + .2)) * (1 - prog(t, GRID - .2, GRID + .1));
+  cn.querySelector(".n").innerHTML = `${String(cur + 1).padStart(2, "0")} <small>/ ${PHOTOS.length}</small>`;
+  // finale: mosaic of all customers in small arches
+  const g = $("#grid"); g.style.visibility = t >= GRID - .1 && t < END + .3 ? "visible" : "hidden";
+  [...g.children].forEach((d, i) => { const x = easeOutBack(prog(t, GRID + i * .05, GRID + .45 + i * .05), 1.3); d.style.opacity = clamp(x * 1.4); d.style.transform = `scale(${lerp(.6, 1, x)})`; });
+  { const e = easeOutCubic(prog(t, END - .2, END + .3)); $("#end").style.visibility = t >= END - .2 ? "visible" : "hidden"; $("#end").style.opacity = e;
+    $$("#end > *").forEach((el, i) => { const y = easeOutCubic(prog(t, END + .2 + i * .2, END + .8 + i * .2)); el.style.opacity = y; el.style.translate = `0 ${lerp(30, 0, y)}px`; }); }
+  $("#logo").style.opacity = t < END ? 1 : 0;
+};
+</script></body></html>

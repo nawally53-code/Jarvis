@@ -1,0 +1,57 @@
+{
+ "duration": 12,
+ "events": [
+  {
+   "type": "whoosh",
+   "t": 0.2
+  },
+  {
+   "type": "pop",
+   "t": 0.7
+  },
+  {
+   "type": "pop",
+   "t": 1.0499999999999998
+  },
+  {
+   "type": "pop",
+   "t": 1.4
+  },
+  {
+   "type": "chime",
+   "t": 1.8
+  },
+  {
+   "type": "chime",
+   "t": 2.25
+  },
+  {
+   "type": "chime",
+   "t": 2.7
+  },
+  {
+   "type": "whoosh",
+   "t": 6.2
+  },
+  {
+   "type": "pop",
+   "t": 6.7
+  },
+  {
+   "type": "pop",
+   "t": 7.05
+  },
+  {
+   "type": "chime",
+   "t": 7.800000000000001
+  },
+  {
+   "type": "chime",
+   "t": 8.25
+  },
+  {
+   "type": "impact",
+   "t": 10.4
+  }
+ ]
+}
