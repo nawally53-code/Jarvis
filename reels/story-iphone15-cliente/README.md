@@ -12,7 +12,7 @@ presente de Natal!". Sem música, 4 efeitos discretos.
 
 ## Versão elegante (`elegante.html`)
 Fundo vinho com luzes desfocadas (bokeh), detalhes dourados, selo "Onde tem celebração tem Claro" no topo como nas artes
-da campanha, textos em letra cursiva escrita à mão ("Ofertas de Natal", "Presente garantido!", "presente de Natal").
+da campanha, textos em letra cursiva escrita à mão ("Ofertas de Natal", "Presente garantido!", "Presente de Natal").
 
     PAGE=elegante.html node render.js --events && python3 gen_sfx.py
     ffmpeg -y -i sfx.wav -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 48000 audio.wav
