@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Cliente iPhone 15 (Natal)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .snow { opacity: .35 !important; }
+  .lock { text-align: center; line-height: 1; color: #fff; }
+  .lock .la { font-weight: 800; font-size: 1em; letter-spacing: -0.01em; }
+  .lock .pill { display: inline-block; margin: .12em 0; padding: .05em .5em .14em; border: .055em solid #FF8A7A; border-radius: 999px; font-weight: 800; font-size: 1.06em;
+    box-shadow: 0 0 .35em rgba(255,110,90,.75), inset 0 0 .22em rgba(255,110,90,.55); background: rgba(150,8,14,.35); }
+  .lock .claro { position: relative; display: inline-block; font-weight: 700; font-size: 1.85em; letter-spacing: -0.02em; padding-right: .55em; margin-top: .02em; }
+  .lock .claro i { position: absolute; background: #fff; border-radius: .05em; }
+  .lock .claro i.v { right: .5em; top: -.08em; width: .085em; height: .3em; }
+  .lock .claro i.d { right: .22em; top: -.02em; width: .085em; height: .32em; transform: rotate(40deg); }
+  .lock .claro i.h { right: 0; top: .5em; width: .32em; height: .085em; }
+  .lockline { display: inline-flex; align-items: center; gap: 14px; font-weight: 800; font-size: 40px; color: #fff; white-space: nowrap; }
+  .lockline .pill { padding: 4px 22px 8px; border: 3px solid #FF8A7A; border-radius: 999px; box-shadow: 0 0 14px rgba(255,110,90,.7), inset 0 0 10px rgba(255,110,90,.5); background: rgba(150,8,14,.35); }
+  .lockline .claro { position: relative; font-weight: 700; font-size: 54px; padding-right: 30px; }
+  .lockline .claro i { position: absolute; background: #fff; border-radius: 2px; }
+  .lockline .claro i.v { right: 27px; top: -3px; width: 5px; height: 16px; } .lockline .claro i.d { right: 12px; top: 0; width: 5px; height: 17px; transform: rotate(40deg); } .lockline .claro i.h { right: 0; top: 27px; width: 17px; height: 5px; }
+
+  #hook { top: 620px; }
+  #hook .t { font-size: 112px; }
+  #hd { left: 0; right: 0; top: 215px; text-align: center; z-index: 25; }
+  #hd small { display: block; font-weight: 800; font-size: 30px; letter-spacing: .3em; color: #FFD9D2; }
+  #hd b { display: block; font-weight: 900; font-size: 96px; letter-spacing: -0.04em; line-height: 1; margin-top: 6px; }
+  #hd b span { color: #FFD45E; }
+  #card { left: 200px; top: 390px; width: 680px; height: 1209px; border-radius: 48px; overflow: hidden; background: #2a0508; z-index: 20;
+    box-shadow: 0 0 0 10px #fff, 0 40px 80px -24px rgba(40,0,0,.7); }
+  #card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tag { position: absolute; display: inline-flex; align-items: center; gap: 14px; background: #fff; color: #1a1a1c; font-weight: 800; font-size: 38px; padding: 18px 30px 18px 20px; border-radius: 999px;
+    white-space: nowrap; box-shadow: 0 20px 40px -14px rgba(40,0,0,.6); z-index: 26; }
+  .tag i { width: 22px; height: 22px; border-radius: 50%; background: #E3141B; display: block; flex: none; }
+  #foot { left: 0; right: 0; top: 1700px; text-align: center; z-index: 30; }
+  #end .lg { position: absolute; left: 50%; top: 260px; width: 560px; margin-left: -280px; }
+  #end .lock { position: absolute; left: 0; right: 0; top: 520px; font-size: 98px; }
+  #end .a { top: 1150px !important; font-size: 70px !important; }
+  #end .b { top: 1420px !important; font-size: 46px !important; }
+</style></head><body>
+<div id="stage">
+  <div id="snow"></div><div id="bb"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
+  <div id="hook" class="abs"><div class="k">IPHONE 15</div>
+    <div class="t"><span class="w">Cliente</span> <span class="w">aproveitando</span> <span class="w">a</span> <span class="w y">oferta</span> <span class="w y">de</span> <span class="w y">Natal</span></div></div>
+  <div id="hd" class="abs"><small>APPLE</small><b>iPhone <span>15</span></b></div>
+  <div id="card" class="abs"><img></div>
+  <div id="tag" class="tag" style="left:70px;top:1380px"><i></i>Presente de Natal garantido</div>
+  <div id="foot" class="abs"><span class="lockline">Onde tem <span class="pill">celebração</span> tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></span></div>
+  <div id="end" class="abs"><img class="lg in" src="assets/logo-caldas-mono.png" alt="">
+    <div class="lock in"><div class="la">Onde tem</div><div class="pill">celebração</div><div class="la">tem</div><div class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></div></div>
+    <div class="a in">Aproveite as nossas ofertas e <span>garanta o seu presente de Natal!</span></div>
+    <div class="b in">Venha até uma de nossas lojas</div></div>
+</div>
+<script src="base.js"></script><script src="common.js"></script>
+<script>
+const HOOK = 2.9, CLIP_AT = 2.7, FRAMES = 430, FPS = 30;
+const END = CLIP_AT + FRAMES / FPS - .2, DUR = END + 4.4;
+const REVEAL = CLIP_AT + 6.9; // iPhone appears in the box
+baubles($("#bb"), [[70, 210, 96, GOLD], [165, 120, 60, REDB], [250, 80, 60, WHITE], [1010, 260, 100, GOLD], [915, 140, 66, WHITE], [830, 70, 50, REDB]]);
+const sn = makeSnow($("#snow"));
+const img = $("#card img");
+function showFrame(n) {
+  n = Math.max(1, Math.min(FRAMES, n)); const src = `assets/clip/f${String(n).padStart(4, "0")}.jpg`;
+  if (img.dataset.src === src) return Promise.resolve(); img.dataset.src = src; img.src = src; return img.decode().catch(() => {});
+}
+window.SFX_EVENTS = [{ type: "pop2", t: .2 }, { type: "whoosh", t: CLIP_AT - .3 }, { type: "chime", t: REVEAL + .1 }, { type: "impact", t: END }];
+window.render = async function (t) {
+  snowAt(sn, t); swingBaubles(t);
+  hookAndEnd(t, HOOK, END);
+  const on = t >= CLIP_AT - .35 && t < END + .1;
+  const inn = easeOutCubic(prog(t, CLIP_AT - .35, CLIP_AT + .1));
+  ["#card", "#hd"].forEach((s, i) => { const el = $(s); el.style.visibility = on ? "visible" : "hidden";
+    el.style.opacity = inn; el.style.transform = `translateY(${lerp(i ? -60 : 140, 0, inn)}px)`; });
+  const x = easeOutBack(prog(t, REVEAL, REVEAL + .45), 1.5), xo = 1 - prog(t, END - .4, END);
+  $("#tag").style.visibility = t >= REVEAL && t < END ? "visible" : "hidden";
+  $("#tag").style.opacity = clamp(x * 1.4) * xo; $("#tag").style.transform = `translateX(${lerp(-520, 0, x)}px)`;
+  $("#tag i").style.transform = `scale(${1 + .15 * Math.sin(t * 8)})`;
+  const f = easeOutCubic(prog(t, CLIP_AT, CLIP_AT + .5)); $("#foot").style.opacity = f * (t < END ? 1 : 0);
+  $("#logo").style.opacity = t < END ? 1 : 0;
+  if (on) await showFrame(Math.floor(Math.max(0, t - CLIP_AT) * FPS) + 1);
+};
+</script></body></html>
