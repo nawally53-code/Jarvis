@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Clientes do sábado (Natal)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  #floor { left: 0; right: 0; top: 1400px; height: 520px; background: radial-gradient(700px 170px at 50% 30%, rgba(255,170,90,.33), rgba(255,120,60,0) 70%); }
+  #top { left: 0; right: 0; top: 80px; z-index: 30; }
+  #top .lock { font-size: 64px; }
+  #top .arc { top: 285px; width: 480px; margin-left: -240px; }
+  #hook { left: 30px; right: 30px; top: 640px; text-align: center; z-index: 25; }
+  #hook .s1 { font-weight: 600; font-size: 60px; color: #FFE7DF; }
+  #hook .sc { display: inline-block; font-size: 166px; padding: 0 40px; }
+  #hook .arc { position: relative; display: block; left: 0; width: 600px; margin: 6px auto 0; }
+  #hook .s2 { font-weight: 600; font-size: 40px; letter-spacing: .34em; color: #F7D27A; margin-top: 40px; padding-left: .34em; }
+  .card { position: absolute; left: 540px; top: 960px; border-radius: 34px; overflow: hidden; background: #2a0508; z-index: 20;
+    box-shadow: 0 0 0 3px #F3CF7E, 0 0 26px rgba(255,190,100,.5), 0 50px 90px -30px rgba(0,0,0,.8); }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #dots { left: 0; right: 0; top: 1585px; text-align: center; z-index: 26; }
+  #dots i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 7px; background: rgba(247,210,122,.35); }
+  #dots i.on { background: #F7D27A; box-shadow: 0 0 10px rgba(255,200,110,.9); }
+  #end { inset: 0; z-index: 40; }
+  #end .lock { position: absolute; left: 0; right: 0; top: 250px; font-size: 104px; }
+  #end .arc { top: 600px; width: 640px; margin-left: -320px; }
+  #end .t1 { position: absolute; left: 60px; right: 60px; top: 690px; text-align: center; font-weight: 600; font-size: 60px; line-height: 1.2; color: #FFE7DF; }
+  #end .sc { position: absolute; left: 0; right: 0; top: 840px; text-align: center; font-size: 150px; }
+  #end .fine { position: absolute; left: 80px; right: 80px; top: 1150px; text-align: center; font-weight: 500; font-size: 26px; color: #E9B8AE; }
+  #logo { left: 50%; top: 1690px; width: 400px; margin-left: -200px; z-index: 30; }
+  #logoArc { top: 1850px; width: 460px; margin-left: -230px; z-index: 30; }
+  .orn { z-index: 28; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div><div id="floor" class="abs"></div>
+  <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
+  <div id="hook" class="abs"><div class="s1">Olha quem aproveitou as</div><div class="sc" id="hs">Ofertas de Natal</div><i class="arc"></i><div class="s2">NESTE SÁBADO</div></div>
+  <div id="cards"></div>
+  <div id="dots" class="abs"></div>
+  <div id="end" class="abs">
+    <div class="lock e"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div>
+    <i class="arc e"></i>
+    <div class="t1 e">Venha até uma de nossas lojas<br>e garanta o seu</div>
+    <div class="sc" id="es">Presente de Natal</div>
+    <div class="fine e">Consulte condições em loja.</div>
+  </div>
+  <i class="orn" style="left:70px;top:1640px;width:120px;height:120px"></i>
+  <i class="orn" style="left:180px;top:1712px;width:70px;height:70px"></i>
+  <i class="orn" style="left:900px;top:1620px;width:130px;height:130px"></i>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+window.ready = window.ready.then(() => document.fonts.load('100px "GV"')).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+const ORDER = [1, 4, 2, 6, 5, 3, 7];
+const RATIO = { 1: 1500 / 2667, 2: 1500 / 2667, 3: 1500 / 2667, 4: .75, 5: 1500 / 2279, 6: .75, 7: 1500 / 1983 };
+const START = 3.3, STEP = 1.7, N = ORDER.length, END = START + N * STEP + .2, DUR = END + 4.4;
+const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
+const H = 1150;
+const cards = ORDER.map((k, i) => {
+  let h = H, w = h * RATIO[k]; if (w > 800) { w = 800; h = w / RATIO[k]; }
+  const d = document.createElement("div"); d.className = "card"; d.style.width = w + "px"; d.style.height = h + "px";
+  d.innerHTML = `<img src="assets/fotos/cliente-0${k}.jpg">`; $("#cards").appendChild(d);
+  $("#dots").insertAdjacentHTML("beforeend", "<i></i>"); return { el: d, w, h };
+});
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+window.SFX_EVENTS = [{ type: "chime", t: .9 }, ...ORDER.map((_, i) => ({ type: "whoosh", t: START + i * STEP - .25 })), { type: "chime", t: END + .5 }];
+window.render = async function (t) {
+  bokehAt(bk, t);
+  const a = easeOutCubic(prog(t, .05, .6));
+  $("#top").style.opacity = a * (1 - easeInOut(prog(t, END - .35, END))); $("#top .arc").style.transform = `scaleX(${easeOutCubic(prog(t, .3, 1))})`;
+  $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${easeOutCubic(prog(t, .4, 1.1))})`;
+  // hook
+  { const o = 1 - easeInOut(prog(t, START - .5, START - .1)); const h = $("#hook");
+    h.style.visibility = t < START ? "visible" : "hidden"; h.style.opacity = o;
+    const s = easeOutCubic(prog(t, .2, .7)); $("#hook .s1").style.opacity = s; $("#hook .s1").style.translate = `0 ${lerp(30, 0, s)}px`;
+    wipe($("#hs"), easeInOut(prog(t, .6, 1.9)));
+    $("#hook .arc").style.transform = `scaleX(${easeOutCubic(prog(t, 1.6, 2.2))})`;
+    const b = easeOutCubic(prog(t, 1.9, 2.4)); $("#hook .s2").style.opacity = b; }
+  // carousel: position p (float index), center card big, neighbours small at the sides
+  const raw = (t - START) / STEP; let p = 0;
+  for (let i = 1; i < N; i++) p += easeInOut(prog(raw, i - .28, i));
+  const inn = easeOutCubic(prog(t, START - .4, START + .2)), out = easeInOut(prog(t, END - .4, END));
+  const on = t >= START - .4 && t < END + .05;
+  cards.forEach((c, i) => { const d = i - p, ad = Math.abs(d);
+    c.el.style.visibility = on && ad < 1.6 ? "visible" : "hidden";
+    const sc = lerp(1, .7, Math.min(1, ad));
+    c.el.style.transform = `translate(${-c.w / 2 + d * 640}px, ${-c.h / 2 + lerp(90, 0, inn)}px) scale(${sc * (1 - .04 * out)})`;
+    c.el.style.opacity = (1 - Math.min(1, ad) * .55) * inn * (1 - out); c.el.style.zIndex = 20 - Math.round(ad * 2);
+    c.el.style.filter = `brightness(${1 - Math.min(1, ad) * .35})`; });
+  $("#dots").style.opacity = inn * (1 - out); $("#dots").style.visibility = on ? "visible" : "hidden";
+  $$("#dots i").forEach((e, i) => e.classList.toggle("on", Math.round(p) === i));
+  // closing
+  { const e = easeOutCubic(prog(t, END - .2, END + .3)); $("#end").style.visibility = t >= END - .2 ? "visible" : "hidden"; $("#end").style.opacity = e;
+    $$("#end .e").forEach((el, i) => { const y = easeOutCubic(prog(t, END + .1 + i * .15, END + .6 + i * .15)); el.style.opacity = y;
+      if (el.classList.contains("arc")) el.style.transform = `scaleX(${y})`; else el.style.translate = `0 ${lerp(30, 0, y)}px`; });
+    wipe($("#es"), easeInOut(prog(t, END + .5, END + 1.7))); }
+};
+</script></body></html>
