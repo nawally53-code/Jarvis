@@ -1,0 +1,24 @@
+# Guia de Presentes de Natal (feed) + contagem regressiva (story)
+
+Estética elegante "Onde tem celebração tem Claro": fundo vinho com bokeh dourado, letra cursiva (Great Vibes, OFL),
+detalhes dourados, logo branco.
+
+- **Carrossel 1080×1350** (`carrossel.html`, `node shot.js` → `guia-presentes-01..06.png`): capa, iPhone 15, Galaxy A17
+  128GB, Moto G67, Galaxy A07 5G e slide final ("Seu usado vale mais na troca" + "Venha até uma de nossas lojas e
+  garanta o seu Presente de Natal").
+- **Story 1080×1920, 8 s** (`contagem.html`): "Faltam 13 dias para o Natal" (número rolando de 20 a 13).
+
+      PAGE=contagem.html node render.js --events && python3 gen_sfx.py
+      ffmpeg -y -i sfx.wav -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 48000 audio.wav
+      PAGE=contagem.html node render.js story-contagem-natal.mp4
+
+Valores (12x sem juros = total ÷ 12):
+| Aparelho | À vista | 12x | Plano |
+|---|---|---|---|
+| iPhone 15 | R$ 1.949 (arte R$ 1.449 + R$ 500) | R$ 162,42 | Claro Multi |
+| Galaxy A17 128GB | R$ 1.399 (R$ 1.299 + R$ 100) | R$ 116,58 | Claro controle 20GB |
+| Moto G67 | R$ 999 | R$ 83,25 | Claro Multi 200GB |
+| Galaxy A07 5G | R$ 699 | R$ 58,25 | Claro Multi 50GB |
+
+Fotos: iPhone 15 (rosa) do site da Apple e Galaxy A17 (cinza) do site da Samsung Brasil, recortadas; A07 e G67
+recortados das artes da campanha.

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Faltam 13 dias para o Natal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  #floor { left: 0; right: 0; top: 1400px; height: 520px; background: radial-gradient(700px 170px at 50% 30%, rgba(255,170,90,.33), rgba(255,120,60,0) 70%); }
+  #top { left: 0; right: 0; top: 90px; }
+  #top .lock { font-size: 70px; }
+  #top .arc { top: 315px; width: 520px; margin-left: -260px; }
+  #faltam { left: 0; right: 0; top: 520px; text-align: center; font-weight: 600; font-size: 64px; letter-spacing: .3em; color: #FFE7DF; padding-left: .3em; }
+  #num { left: 0; right: 0; top: 590px; height: 520px; text-align: center; font-weight: 900; font-size: 500px; line-height: 1; letter-spacing: -0.04em;
+    background: linear-gradient(180deg, #FFF6D6 0%, #FFE09A 30%, #E8B456 60%, #B57A22 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 28px rgba(255,190,100,.55)) drop-shadow(0 16px 30px rgba(0,0,0,.45)); }
+  #dias { left: 0; right: 0; top: 1095px; text-align: center; font-size: 140px; }
+  #arc2 { top: 1300px; width: 560px; margin-left: -280px; }
+  #q { left: 60px; right: 60px; top: 1350px; text-align: center; font-weight: 700; font-size: 58px; line-height: 1.15; }
+  #q span { color: #F7D27A; }
+  #cta { left: 0; right: 0; top: 1500px; text-align: center; }
+  #cta span { display: inline-block; padding: 16px 44px 20px; border-radius: 999px; border: 2px solid #F3CF7E; font-weight: 700; font-size: 42px;
+    box-shadow: 0 0 18px rgba(255,190,100,.5); background: rgba(80,4,8,.4); }
+  #logo { left: 50%; top: 1690px; width: 400px; margin-left: -200px; }
+  #logoArc { top: 1850px; width: 460px; margin-left: -230px; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div><div id="floor" class="abs"></div>
+  <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
+  <div id="faltam" class="abs">FALTAM</div>
+  <div id="num" class="abs">20</div>
+  <div id="dias" class="abs sc">dias para o Natal</div>
+  <i id="arc2" class="arc"></i>
+  <div id="q" class="abs">Já garantiu o seu <span>Presente?</span></div>
+  <div id="cta" class="abs"><span>Venha até uma de nossas lojas</span></div>
+  <i class="orn" style="left:70px;top:1640px;width:120px;height:120px"></i>
+  <i class="orn" style="left:180px;top:1712px;width:70px;height:70px"></i>
+  <i class="orn" style="left:900px;top:1620px;width:130px;height:130px"></i>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+window.ready = window.ready.then(() => document.fonts.load('100px "GV"'));
+const DUR = 8.0, FROM = 20, TO = 13, R0 = .7, R1 = 2.1;
+const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 3);
+// count steps ease out (slower at the end)
+const steps = Array.from({ length: FROM - TO }, (_, k) => R0 + (R1 - R0) * Math.pow((k + 1) / (FROM - TO), 1.6));
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+window.SFX_EVENTS = [...steps.slice(0, -1).map(t => ({ type: "click", t })), { type: "chime", t: R1 }, { type: "whoosh", t: 3.3 }];
+window.render = async function (t) {
+  bokehAt(bk, t);
+  const a = easeOutCubic(prog(t, .05, .6));
+  $("#top").style.opacity = a; $("#top").style.transform = `translateY(${lerp(-30, 0, a)}px)`; $("#top .arc").style.transform = `scaleX(${easeOutCubic(prog(t, .3, 1))})`;
+  $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${easeOutCubic(prog(t, .4, 1.1))})`;
+  const f = easeOutCubic(prog(t, .3, .8)); $("#faltam").style.opacity = f; $("#faltam").style.letterSpacing = `${lerp(.6, .3, f)}em`;
+  // number roll
+  let k = steps.filter(s => t >= s).length, n = FROM - k; const last = k ? steps[k - 1] : R0 - .3;
+  const num = $("#num"); num.textContent = n;
+  const pop = easeOutCubic(prog(t, last, last + .18));
+  const land = t >= R1 ? easeOutBack(prog(t, R1, R1 + .45), 2) : 0;
+  num.style.opacity = easeOutCubic(prog(t, .45, .8));
+  num.style.transform = `translateY(${lerp(-24, 0, pop)}px) scale(${t >= R1 ? lerp(1.12, 1, land) : 1})`;
+  // script + rest
+  wipe($("#dias"), easeInOut(prog(t, R1 + .2, R1 + 1.3)));
+  $("#arc2").style.transform = `scaleX(${easeOutCubic(prog(t, R1 + 1.0, R1 + 1.6))})`;
+  [["#q", 3.3], ["#cta", 3.8]].forEach(([s, t0]) => { const y = easeOutCubic(prog(t, t0, t0 + .5)); $(s).style.opacity = y; $(s).style.translate = `0 ${lerp(30, 0, y)}px`; });
+};
+</script></body></html>
