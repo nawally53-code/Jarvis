@@ -7,11 +7,12 @@
   #top { left: 0; right: 0; top: 80px; z-index: 30; }
   #top .lock { font-size: 64px; }
   #top .arc { top: 285px; width: 480px; margin-left: -240px; }
-  #hook { left: 30px; right: 30px; top: 640px; text-align: center; z-index: 25; }
+  #hook { left: 30px; right: 30px; top: 600px; text-align: center; z-index: 25; }
   #hook .s1 { font-weight: 600; font-size: 60px; color: #FFE7DF; }
-  #hook .sc { display: inline-block; font-size: 166px; padding: 0 40px; }
-  #hook .arc { position: relative; display: block; left: 0; width: 600px; margin: 6px auto 0; }
-  #hook .s2 { font-weight: 600; font-size: 40px; letter-spacing: .34em; color: #F7D27A; margin-top: 40px; padding-left: .34em; }
+  #hook .sc { display: inline-block; font-size: 200px; padding: 0 40px; margin: -10px 0 -6px; }
+  #hook .s3 { font-weight: 700; font-size: 62px; line-height: 1.1; }
+  #hook .arc { position: relative; display: block; left: 0; width: 600px; margin: 36px auto 0; }
+  #hook .s2 { font-weight: 600; font-size: 44px; color: #F7D27A; margin-top: 34px; }
   .card { position: absolute; left: 540px; top: 960px; border-radius: 34px; overflow: hidden; background: #2a0508; z-index: 20;
     box-shadow: 0 0 0 3px #F3CF7E, 0 0 26px rgba(255,190,100,.5), 0 50px 90px -30px rgba(0,0,0,.8); }
   .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -31,7 +32,7 @@
 <div id="stage">
   <div id="bokeh"></div><div id="floor" class="abs"></div>
   <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
-  <div id="hook" class="abs"><div class="s1">Olha quem aproveitou as</div><div class="sc" id="hs">Ofertas de Natal</div><i class="arc"></i><div class="s2">NESTE SÁBADO</div></div>
+  <div id="hook" class="abs"><div class="s1">O Natal chegou</div><div class="sc" id="hs">mais cedo</div><div class="s3">para os nossos clientes</div><i class="arc"></i><div class="s2">Confira quem passou por aqui hoje ↓</div></div>
   <div id="cards"></div>
   <div id="dots" class="abs"></div>
   <div id="end" class="abs">
@@ -51,7 +52,7 @@
 window.ready = window.ready.then(() => document.fonts.load('100px "GV"')).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
 const ORDER = [1, 4, 2, 6, 5, 3, 7];
 const RATIO = { 1: 1500 / 2667, 2: 1500 / 2667, 3: 1500 / 2667, 4: .75, 5: 1500 / 2279, 6: .75, 7: 1500 / 1983 };
-const START = 3.3, STEP = 1.7, N = ORDER.length, END = START + N * STEP + .2, DUR = END + 4.4;
+const START = 4.0, STEP = 1.7, N = ORDER.length, END = START + N * STEP + .2, DUR = END + 4.4;
 const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
 const H = 1150;
 const cards = ORDER.map((k, i) => {
@@ -72,8 +73,9 @@ window.render = async function (t) {
     h.style.visibility = t < START ? "visible" : "hidden"; h.style.opacity = o;
     const s = easeOutCubic(prog(t, .2, .7)); $("#hook .s1").style.opacity = s; $("#hook .s1").style.translate = `0 ${lerp(30, 0, s)}px`;
     wipe($("#hs"), easeInOut(prog(t, .6, 1.9)));
-    $("#hook .arc").style.transform = `scaleX(${easeOutCubic(prog(t, 1.6, 2.2))})`;
-    const b = easeOutCubic(prog(t, 1.9, 2.4)); $("#hook .s2").style.opacity = b; }
+    $("#hook .arc").style.transform = `scaleX(${easeOutCubic(prog(t, 2.1, 2.7))})`;
+    const c = easeOutCubic(prog(t, 1.7, 2.2)); $("#hook .s3").style.opacity = c; $("#hook .s3").style.translate = `0 ${lerp(24, 0, c)}px`;
+    const b = easeOutCubic(prog(t, 2.5, 3.0)); $("#hook .s2").style.opacity = b; $("#hook .s2").style.translate = `0 ${lerp(24, 0, b)}px`; }
   // carousel: position p (float index), center card big, neighbours small at the sides
   const raw = (t - START) / STEP; let p = 0;
   for (let i = 1; i < N; i++) p += easeInOut(prog(raw, i - .28, i));
