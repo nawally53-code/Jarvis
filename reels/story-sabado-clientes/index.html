@@ -50,7 +50,7 @@
 <script src="base.js"></script><script src="bokeh.js"></script>
 <script>
 window.ready = window.ready.then(() => document.fonts.load('100px "GV"')).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
-const ORDER = [8, 1, 4, 2, 6, 5, 3, 7];
+const ORDER = [8, 1, 4, 7, 2, 6, 5, 3];
 const RATIO = { 1: 1500 / 2667, 2: 1360 / 2030, 3: 1500 / 2667, 4: .75, 5: 1500 / 2279, 6: .75, 7: 1500 / 1983, 8: .75 };
 const START = 4.0, STEP = 1.7, N = ORDER.length, END = START + N * STEP + .2, DUR = END + 4.4;
 const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
