@@ -7,6 +7,7 @@ detalhes dourados, logo branco.
   128GB, Moto G67, Galaxy A07 5G e slide final ("Seu usado vale mais na troca" + "Venha até uma de nossas lojas e
   garanta o seu Presente de Natal").
 - **Story 1080×1920, 8 s** (`contagem.html`): "Faltam 13 dias para o Natal" (número rolando de 20 a 13).
+- **Story 14/12** (`contagem-11.html` → `story-contagem-natal-11.mp4`): "Faltam 11 dias para o Natal" (20 → 11).
 
       PAGE=contagem.html node render.js --events && python3 gen_sfx.py
       ffmpeg -y -i sfx.wav -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 48000 audio.wav
