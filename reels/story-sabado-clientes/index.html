@@ -32,7 +32,7 @@
 <div id="stage">
   <div id="bokeh"></div><div id="floor" class="abs"></div>
   <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
-  <div id="hook" class="abs"><div class="s1">O Natal chegou</div><div class="sc" id="hs">mais cedo</div><div class="s3">para os nossos clientes</div><i class="arc"></i><div class="s2">Confira quem passou por aqui hoje ↓</div></div>
+  <div id="hook" class="abs"><div class="s1">O fim de semana foi de</div><div class="sc" id="hs">celebração</div><div class="s3">nas nossas lojas</div><i class="arc"></i><div class="s2">Confira quem passou por aqui ↓</div></div>
   <div id="cards"></div>
   <div id="dots" class="abs"></div>
   <div id="end" class="abs">
@@ -50,15 +50,15 @@
 <script src="base.js"></script><script src="bokeh.js"></script>
 <script>
 window.ready = window.ready.then(() => document.fonts.load('100px "GV"')).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
-const ORDER = [1, 4, 2, 6, 5, 3, 7];
-const RATIO = { 1: 1500 / 2667, 2: 1500 / 2667, 3: 1500 / 2667, 4: .75, 5: 1500 / 2279, 6: .75, 7: 1500 / 1983 };
+const ORDER = [8, 1, 4, 2, 6, 5, 3, 7];
+const RATIO = { 1: 1500 / 2667, 2: 1500 / 2667, 3: 1500 / 2667, 4: .75, 5: 1500 / 2279, 6: .75, 7: 1500 / 1983, 8: .75 };
 const START = 4.0, STEP = 1.7, N = ORDER.length, END = START + N * STEP + .2, DUR = END + 4.4;
 const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
 const H = 1150;
 const cards = ORDER.map((k, i) => {
   let h = H, w = h * RATIO[k]; if (w > 800) { w = 800; h = w / RATIO[k]; }
   const d = document.createElement("div"); d.className = "card"; d.style.width = w + "px"; d.style.height = h + "px";
-  d.innerHTML = `<img src="assets/fotos/cliente-0${k}.jpg">`; $("#cards").appendChild(d);
+  d.innerHTML = `<img src="assets/fotos/cliente-${String(k).padStart(2, "0")}.jpg">`; $("#cards").appendChild(d);
   $("#dots").insertAdjacentHTML("beforeend", "<i></i>"); return { el: d, w, h };
 });
 const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
