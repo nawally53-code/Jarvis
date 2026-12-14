@@ -1,0 +1,17 @@
+{
+ "duration": 7,
+ "events": [
+  {
+   "type": "chime",
+   "t": 0.5
+  },
+  {
+   "type": "whoosh",
+   "t": 1.9
+  },
+  {
+   "type": "pop",
+   "t": 3.1
+  }
+ ]
+}
