@@ -8,6 +8,7 @@ from PIL import Image, ImageOps
 SRC, DST = "assets/originais", "assets/fotos"
 os.makedirs(DST, exist_ok=True)
 MIN_SIDE = 1500          # shortest side after upscaling
+CROPS = {"cliente-02.jpg": (70, 90, 1430, 2120)}   # closer: hides the shoes
 
 for path in sorted(glob.glob(f"{SRC}/*.jpg")):
     im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
@@ -36,6 +37,9 @@ for path in sorted(glob.glob(f"{SRC}/*.jpg")):
     blur = cv2.GaussianBlur(img, (0, 0), 1.6)         # unsharp mask
     img = cv2.addWeighted(img, 1.55, blur, -0.55, 0)
 
-    out = os.path.join(DST, os.path.basename(path))
+    name = os.path.basename(path)
+    if name in CROPS:                                 # tighter framing (x0, y0, x1, y1 in output pixels)
+        x0, y0, x1, y1 = CROPS[name]; img = img[y0:y1, x0:x1]
+    out = os.path.join(DST, name)
     cv2.imwrite(out, img, [cv2.IMWRITE_JPEG_QUALITY, 93])
     print(os.path.basename(path), img.shape[1], "x", img.shape[0], f"L {mean:.2f}->{cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).mean()/255:.2f}")
