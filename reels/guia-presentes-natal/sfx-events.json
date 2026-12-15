@@ -1,21 +1,21 @@
 {
- "duration": 9,
+ "duration": 9.5,
  "events": [
   {
    "type": "whoosh",
-   "t": 1.9
+   "t": 2.3
   },
   {
    "type": "chime",
-   "t": 3
+   "t": 3.4
   },
   {
    "type": "whoosh",
-   "t": 3.5
+   "t": 3.9
   },
   {
    "type": "chime",
-   "t": 4.6
+   "t": 5
   }
  ]
 }

@@ -7,11 +7,12 @@
   #top { left: 0; right: 0; top: 90px; }
   #top .lock { font-size: 70px; }
   #top .arc { top: 315px; width: 520px; margin-left: -260px; }
-  #h1 { left: 0; right: 0; top: 450px; text-align: center; font-weight: 600; font-size: 60px; color: #FFE7DF; }
-  #h2 { left: 0; right: 0; top: 525px; text-align: center; font-size: 132px; }
+  #h1 { left: 0; right: 0; top: 432px; text-align: center; font-weight: 600; font-size: 60px; color: #FFE7DF; }
+  #h2 { left: 0; right: 0; top: 500px; text-align: center; font-size: 132px; }
+  #h3 { left: 0; right: 0; top: 662px; text-align: center; font-weight: 700; font-size: 54px; color: #F7D27A; }
   .card { left: 90px; right: 90px; height: 280px; border-radius: 36px; border: 2px solid rgba(243,207,126,.85);
     background: linear-gradient(135deg, rgba(110,8,14,.75), rgba(50,2,6,.7)); box-shadow: 0 0 26px rgba(255,190,100,.35), 0 20px 40px rgba(0,0,0,.35); }
-  #c1 { top: 760px; } #c2 { top: 1080px; }
+  #c1 { top: 785px; } #c2 { top: 1095px; }
   .card .ic { position: absolute; left: 50px; top: 60px; width: 170px; height: 160px; }
   .card .lbl { position: absolute; left: 260px; top: 48px; font-weight: 700; font-size: 40px; letter-spacing: .14em; color: #F7D27A; }
   .card .val { position: absolute; left: 258px; top: 92px; font-weight: 900; font-size: 128px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap;
@@ -29,8 +30,8 @@
   #cc i { position: absolute; left: 20px; top: 34px; width: 38px; height: 30px; border-radius: 6px; background: linear-gradient(135deg, #FFF3CF, #D9A64A); border: 1px solid rgba(90,40,0,.35); }
   #cc b { position: absolute; left: 20px; bottom: 18px; width: 110px; height: 10px; border-radius: 5px; background: rgba(90,30,0,.45); }
   #cc u { position: absolute; right: 18px; bottom: 14px; width: 26px; height: 26px; border-radius: 50%; background: rgba(150,10,20,.85); box-shadow: -14px 0 0 rgba(255,240,200,.75); }
-  #note { left: 40px; right: 40px; top: 1390px; text-align: center; font-size: 25px; color: rgba(255,231,223,.75); }
-  #cta { left: 0; right: 0; top: 1470px; text-align: center; }
+  #note { left: 40px; right: 40px; top: 1400px; text-align: center; font-size: 25px; color: rgba(255,231,223,.75); }
+  #cta { left: 0; right: 0; top: 1478px; text-align: center; }
   #cta span { display: inline-block; padding: 16px 44px 20px; border-radius: 999px; border: 2px solid #F3CF7E; font-weight: 700; font-size: 36px;
     box-shadow: 0 0 18px rgba(255,190,100,.5); background: rgba(80,4,8,.4); }
   #logo { left: 50%; top: 1690px; width: 400px; margin-left: -200px; }
@@ -41,6 +42,7 @@
   <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
   <div id="h1" class="abs">Mais conexão, mais facilidade:</div>
   <div id="h2" class="abs sc">você escolhe como pagar</div>
+  <div id="h3" class="abs">o seu novo smartphone</div>
   <div id="c1" class="abs card"><div class="ic" id="bol"><i></i><b></b></div>
     <div class="lbl">NO BOLETO</div><div class="val">até <span id="n1">0</span>x</div><div class="sub">parcelas que cabem no seu bolso</div></div>
   <div id="c2" class="abs card"><div class="ic" id="cc"><i></i><b></b><u></u></div>
@@ -55,7 +57,7 @@
 <script src="base.js"></script><script src="bokeh.js"></script>
 <script>
 window.ready = window.ready.then(() => document.fonts.load('100px "GV"'));
-const DUR = 9.0, C1 = 2.0, C2 = 3.6;
+const DUR = 9.5, C1 = 2.4, C2 = 4.0;
 const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 7);
 const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
 window.SFX_EVENTS = [{ type: "whoosh", t: C1 - .1 }, { type: "chime", t: C1 + 1.0 }, { type: "whoosh", t: C2 - .1 }, { type: "chime", t: C2 + 1.0 }];
@@ -74,8 +76,9 @@ window.render = async function (t) {
   $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${easeOutCubic(prog(t, .4, 1.1))})`;
   fadeUp("#h1", .4, t, 30);
   wipe($("#h2"), easeInOut(prog(t, .8, 1.9)));
+  fadeUp("#h3", 1.7, t, 20);
   card("#c1", "#n1", 25, C1, t);
   card("#c2", "#n2", 12, C2, t);
-  fadeUp("#note", 5.2, t, 20); fadeUp("#cta", 5.5, t, 30);
+  fadeUp("#note", 5.6, t, 20); fadeUp("#cta", 5.9, t, 30);
 };
 </script></body></html>
