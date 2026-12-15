@@ -8,6 +8,7 @@ detalhes dourados, logo branco.
   garanta o seu Presente de Natal").
 - **Story 1080×1920, 8 s** (`contagem.html`): "Faltam 13 dias para o Natal" (número rolando de 20 a 13).
 - **Story 14/12** (`contagem-11.html` → `story-contagem-natal-11.mp4`): "Faltam 11 dias para o Natal" (20 → 11).
+- **Story 15/12** (`contagem-10.html` → `story-contagem-natal-10.mp4`): "Faltam 10 dias para o Natal" (20 → 10).
 
       PAGE=contagem.html node render.js --events && python3 gen_sfx.py
       ffmpeg -y -i sfx.wav -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 48000 audio.wav
