@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Parcelamento</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  #floor { left: 0; right: 0; top: 1400px; height: 520px; background: radial-gradient(700px 170px at 50% 30%, rgba(255,170,90,.3), rgba(255,120,60,0) 70%); }
+  #top { left: 0; right: 0; top: 90px; }
+  #top .lock { font-size: 70px; }
+  #top .arc { top: 315px; width: 520px; margin-left: -260px; }
+  #h1 { left: 0; right: 0; top: 450px; text-align: center; font-weight: 600; font-size: 60px; color: #FFE7DF; }
+  #h2 { left: 0; right: 0; top: 515px; text-align: center; font-size: 150px; }
+  .card { left: 90px; right: 90px; height: 280px; border-radius: 36px; border: 2px solid rgba(243,207,126,.85);
+    background: linear-gradient(135deg, rgba(110,8,14,.75), rgba(50,2,6,.7)); box-shadow: 0 0 26px rgba(255,190,100,.35), 0 20px 40px rgba(0,0,0,.35); }
+  #c1 { top: 760px; } #c2 { top: 1080px; }
+  .card .ic { position: absolute; left: 50px; top: 60px; width: 170px; height: 160px; }
+  .card .lbl { position: absolute; left: 260px; top: 48px; font-weight: 700; font-size: 40px; letter-spacing: .14em; color: #F7D27A; }
+  .card .val { position: absolute; left: 258px; top: 92px; font-weight: 900; font-size: 128px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap;
+    background: linear-gradient(180deg, #FFF6D6 0%, #FFE09A 35%, #E8B456 70%, #B57A22 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 16px rgba(255,190,100,.45)); }
+  .card .val small { font-size: 64px; letter-spacing: 0; }
+  .card .sub { position: absolute; left: 262px; top: 224px; font-weight: 600; font-size: 34px; color: #FFE7DF; }
+  /* boleto icon */
+  #bol { border-radius: 14px; background: #FFF8EC; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+  #bol i { position: absolute; left: 18px; right: 18px; top: 30px; bottom: 44px;
+    background: repeating-linear-gradient(90deg, #3a0a0c 0 6px, transparent 6px 10px, #3a0a0c 10px 12px, transparent 12px 17px, #3a0a0c 17px 21px, transparent 21px 25px); }
+  #bol b { position: absolute; left: 18px; right: 18px; bottom: 16px; height: 12px; border-radius: 6px; background: #E8B456; }
+  /* credit card icon */
+  #cc { top: 72px !important; height: 116px !important; border-radius: 16px; background: linear-gradient(135deg, #F7D27A, #C98F2E); box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+  #cc i { position: absolute; left: 20px; top: 34px; width: 38px; height: 30px; border-radius: 6px; background: linear-gradient(135deg, #FFF3CF, #D9A64A); border: 1px solid rgba(90,40,0,.35); }
+  #cc b { position: absolute; left: 20px; bottom: 18px; width: 110px; height: 10px; border-radius: 5px; background: rgba(90,30,0,.45); }
+  #cc u { position: absolute; right: 18px; bottom: 14px; width: 26px; height: 26px; border-radius: 50%; background: rgba(150,10,20,.85); box-shadow: -14px 0 0 rgba(255,240,200,.75); }
+  #note { left: 40px; right: 40px; top: 1390px; text-align: center; font-size: 25px; color: rgba(255,231,223,.75); }
+  #cta { left: 0; right: 0; top: 1470px; text-align: center; }
+  #cta span { display: inline-block; padding: 16px 44px 20px; border-radius: 999px; border: 2px solid #F3CF7E; font-weight: 700; font-size: 36px;
+    box-shadow: 0 0 18px rgba(255,190,100,.5); background: rgba(80,4,8,.4); }
+  #logo { left: 50%; top: 1690px; width: 400px; margin-left: -200px; }
+  #logoArc { top: 1850px; width: 460px; margin-left: -230px; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div><div id="floor" class="abs"></div>
+  <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
+  <div id="h1" class="abs">Parcele o seu</div>
+  <div id="h2" class="abs sc">Presente de Natal</div>
+  <div id="c1" class="abs card"><div class="ic" id="bol"><i></i><b></b></div>
+    <div class="lbl">NO BOLETO</div><div class="val">até <span id="n1">0</span>x</div><div class="sub">parcelas que cabem no seu bolso</div></div>
+  <div id="c2" class="abs card"><div class="ic" id="cc"><i></i><b></b><u></u></div>
+    <div class="lbl">NO CARTÃO DE CRÉDITO</div><div class="val">até <span id="n2">0</span>x</div><div class="sub">sem juros</div></div>
+  <div id="note" class="abs">Parcelamento no boleto sujeito a análise de crédito. Consulte condições em loja.</div>
+  <div id="cta" class="abs"><span>Venha até uma de nossas lojas e garanta o seu!</span></div>
+  <i class="orn" style="left:70px;top:1640px;width:120px;height:120px"></i>
+  <i class="orn" style="left:180px;top:1712px;width:70px;height:70px"></i>
+  <i class="orn" style="left:900px;top:1620px;width:130px;height:130px"></i>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+window.ready = window.ready.then(() => document.fonts.load('100px "GV"'));
+const DUR = 9.0, C1 = 2.0, C2 = 3.6;
+const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 7);
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+window.SFX_EVENTS = [{ type: "whoosh", t: C1 - .1 }, { type: "chime", t: C1 + 1.0 }, { type: "whoosh", t: C2 - .1 }, { type: "chime", t: C2 + 1.0 }];
+const fadeUp = (s, t0, t, d = 40) => { const y = easeOutCubic(prog(t, t0, t0 + .5)); $(s).style.opacity = y; $(s).style.translate = `0 ${lerp(d, 0, y)}px`; };
+const card = (s, n, max, t0, t) => {
+  const y = easeOutBack(prog(t, t0, t0 + .6), 1.4); const el = $(s);
+  el.style.opacity = easeOutCubic(prog(t, t0, t0 + .4)); el.style.transform = `translateX(${lerp(s === "#c1" ? -120 : 120, 0, y)}px)`;
+  const c = easeOutCubic(prog(t, t0 + .3, t0 + 1.0)); $(n).textContent = Math.round(max * c);
+  const pop = prog(t, t0 + 1.0, t0 + 1.35); el.querySelector(".val").style.transform = `scale(${1 + .08 * Math.sin(Math.PI * pop)})`;
+  el.querySelector(".val").style.transformOrigin = "left center";
+};
+window.render = async function (t) {
+  bokehAt(bk, t);
+  const a = easeOutCubic(prog(t, .05, .6));
+  $("#top").style.opacity = a; $("#top").style.transform = `translateY(${lerp(-30, 0, a)}px)`; $("#top .arc").style.transform = `scaleX(${easeOutCubic(prog(t, .3, 1))})`;
+  $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${easeOutCubic(prog(t, .4, 1.1))})`;
+  fadeUp("#h1", .4, t, 30);
+  wipe($("#h2"), easeInOut(prog(t, .8, 1.9)));
+  card("#c1", "#n1", 25, C1, t);
+  card("#c2", "#n2", 12, C2, t);
+  fadeUp("#note", 5.2, t, 20); fadeUp("#cta", 5.5, t, 30);
+};
+</script></body></html>
