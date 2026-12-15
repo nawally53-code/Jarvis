@@ -24,4 +24,4 @@ Valores (12x sem juros = total ÷ 12):
 
 Fotos: iPhone 15 (rosa) do site da Apple e Galaxy A17 (cinza) do site da Samsung Brasil, recortadas; A07 e G67
 recortados das artes da campanha.
-- **Story parcelamento** (`parcelamento.html` → `story-parcelamento.mp4`, 9 s): "Conecte mais e pague como preferir" — boleto até 25x e cartão de crédito até 12x sem juros.
+- **Story parcelamento** (`parcelamento.html` → `story-parcelamento.mp4`, 9 s): "Mais conexão, mais facilidade: você escolhe como pagar" — boleto até 25x e cartão de crédito até 12x sem juros.
