@@ -1,0 +1,37 @@
+{
+ "duration": 18.799999999999997,
+ "events": [
+  {
+   "type": "chime",
+   "t": 0.9
+  },
+  {
+   "type": "whoosh",
+   "t": 3.75
+  },
+  {
+   "type": "whoosh",
+   "t": 5.45
+  },
+  {
+   "type": "whoosh",
+   "t": 7.15
+  },
+  {
+   "type": "whoosh",
+   "t": 8.85
+  },
+  {
+   "type": "whoosh",
+   "t": 10.55
+  },
+  {
+   "type": "whoosh",
+   "t": 12.25
+  },
+  {
+   "type": "chime",
+   "t": 14.899999999999999
+  }
+ ]
+}
