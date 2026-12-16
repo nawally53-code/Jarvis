@@ -32,7 +32,7 @@
 <div id="stage">
   <div id="bokeh"></div><div id="floor" class="abs"></div>
   <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
-  <div id="hook" class="abs"><div class="s1">Olha quem já garantiu o seu</div><div class="sc" id="hs">Presente de Natal</div><div class="s3">nesta semana</div><i class="arc"></i><div class="s2">Confira ↓</div></div>
+  <div id="hook" class="abs"><div class="s1">Os nossos clientes seguem<br>aproveitando as</div><div class="sc" id="hs">Ofertas de Natal</div><div class="s3"></div><i class="arc"></i><div class="s2">Confira quem passou por aqui<br>essa semana ↓</div></div>
   <div id="cards"></div>
   <div id="dots" class="abs"></div>
   <div id="end" class="abs">
@@ -52,7 +52,7 @@
 window.ready = window.ready.then(() => document.fonts.load('100px "GV"')).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
 const ORDER = [2, 3, 1, 6, 5, 4];
 const RATIO = { 1: 1500 / 2667, 2: 1500 / 1932, 3: .75, 4: 1500 / 2667, 5: 1500 / 2667, 6: .75 };
-const START = 4.0, STEP = 1.7, N = ORDER.length, END = START + N * STEP + .2, DUR = END + 4.4;
+const START = 4.6, STEP = 1.7, N = ORDER.length, END = START + N * STEP + .2, DUR = END + 4.4;
 const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
 const H = 1150;
 const cards = ORDER.map((k, i) => {

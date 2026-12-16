@@ -1,8 +1,8 @@
 # Story — Clientes da semana (Natal)
 
-Story 1080×1920 (~18,6 s), sem música, efeitos suaves. Visual elegante da campanha "Onde tem celebração tem Claro".
+Story 1080×1920 (~19,4 s), sem música, efeitos suaves. Visual elegante da campanha "Onde tem celebração tem Claro".
 
-- Gancho: "Olha quem já garantiu o seu" + *Presente de Natal* (cursiva) + "nesta semana" + "Confira ↓".
+- Gancho: "Os nossos clientes seguem aproveitando as" + *Ofertas de Natal* (cursiva) + "Confira quem passou por aqui essa semana ↓".
 - Carrossel com as 6 fotos (moldura dourada, fotos inteiras), ordem `[2, 3, 1, 6, 5, 4]` para não repetir o mesmo vendedor em sequência.
 - Final: selo da campanha + "Venha até uma de nossas lojas e garanta o seu *Presente de Natal*".
 
