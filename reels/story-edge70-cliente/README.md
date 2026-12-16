@@ -9,3 +9,5 @@ unboxing (só as mãos) em card com borda dourada, "Presente garantido!" quando 
     node render.js --events && python3 gen_sfx.py
     ffmpeg -y -i sfx.wav -af loudnorm=I=-18:TP=-1.5:LRA=11 -ar 48000 audio.wav
     node render.js story-edge70-cliente.mp4
+
+**Atualização:** chamada trocada para "Tem coisa melhor que" + *celular novo?* + "OLHA ESSE MOTOROLA EDGE 70 ↓". As letras de destaque (chamada, "Presente garantido!" e "Presente de Natal") usam Playfair Display itálico dourado, em vez da cursiva, para diferenciar dos outros stories.
