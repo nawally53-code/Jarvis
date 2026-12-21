@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reel — Prova social (clientes de Natal)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  #floor { left: 0; right: 0; top: 1400px; height: 520px; background: radial-gradient(700px 170px at 50% 30%, rgba(255,170,90,.33), rgba(255,120,60,0) 70%); }
+  #top { left: 0; right: 0; top: 80px; z-index: 30; }
+  #top .lock { font-size: 64px; }
+  #top .arc { top: 285px; width: 480px; margin-left: -240px; }
+  #hook { left: 30px; right: 30px; top: 600px; text-align: center; z-index: 25; }
+  #hook .s1 { font-weight: 600; font-size: 60px; color: #FFE7DF; }
+  #hook .sc { display: inline-block; font-size: 150px; padding: 0 30px; margin: -10px 0 -6px; }
+  #hook .s3 { font-weight: 700; font-size: 62px; line-height: 1.1; }
+  #hook .arc { position: relative; display: block; left: 0; width: 600px; margin: 36px auto 0; }
+  #hook .s2 { font-weight: 600; font-size: 44px; color: #F7D27A; margin-top: 34px; }
+  .card { position: absolute; left: 540px; top: 960px; border-radius: 34px; overflow: hidden; background: #2a0508; z-index: 20;
+    box-shadow: 0 0 0 3px #F3CF7E, 0 0 26px rgba(255,190,100,.5), 0 50px 90px -30px rgba(0,0,0,.8); }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card.vid { box-shadow: 0 0 0 4px #F3CF7E, 0 0 40px rgba(255,190,100,.7), 0 50px 90px -30px rgba(0,0,0,.8); }
+  #tag { left: 0; right: 0; top: 1475px; text-align: center; z-index: 27; }
+  #tag span { display: inline-block; padding: 14px 34px; border-radius: 40px; background: rgba(40,4,8,.82); border: 2px solid #F3CF7E; font-weight: 700; font-size: 38px; color: #FFE7DF; }
+  #tag b { color: #F7D27A; }
+  #count { left: 0; right: 0; top: 1545px; text-align: center; z-index: 27; color: #FFE7DF; font-weight: 600; font-size: 40px; }
+  #count .n { display: inline-block; min-width: 120px; font-weight: 900; font-size: 88px; vertical-align: -12px; margin-right: 14px;
+    background: linear-gradient(180deg, #FFF0C2, #F3CF7E 45%, #C9973F); -webkit-background-clip: text; background-clip: text; color: transparent; padding: .1em .06em .04em; }
+  #dots { left: 0; right: 0; top: 1585px; text-align: center; z-index: 26; }
+  #dots i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin: 0 7px; background: rgba(247,210,122,.35); }
+  #dots i.on { background: #F7D27A; box-shadow: 0 0 10px rgba(255,200,110,.9); }
+  #end { inset: 0; z-index: 40; }
+  #end .lock { position: absolute; left: 0; right: 0; top: 250px; font-size: 104px; }
+  #end .arc { top: 600px; width: 640px; margin-left: -320px; }
+  #end .t1 { position: absolute; left: 60px; right: 60px; top: 690px; text-align: center; font-weight: 600; font-size: 60px; line-height: 1.2; color: #FFE7DF; }
+  #end .sc { position: absolute; left: 0; right: 0; top: 840px; text-align: center; font-size: 150px; }
+  #end .fine { position: absolute; left: 80px; right: 80px; top: 1150px; text-align: center; font-weight: 500; font-size: 26px; color: #E9B8AE; }
+  #logo { left: 50%; top: 1690px; width: 400px; margin-left: -200px; z-index: 30; }
+  #logoArc { top: 1850px; width: 460px; margin-left: -230px; z-index: 30; }
+  .orn { z-index: 28; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div><div id="floor" class="abs"></div>
+  <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
+  <div id="hook" class="abs"><div class="s1" id="h1"></div><div class="sc" id="hs"></div><div class="s3" id="h3"></div><i class="arc"></i><div class="s2" id="h2"></div></div>
+  <div id="cards"></div>
+  <div id="dots" class="abs"></div><div id="tag" class="abs"><span>Abrindo o <b>Presente de Natal</b> ✨</span></div><div id="count" class="abs"><span class="n" id="cn">01</span><span id="cl">cliente feliz</span></div>
+  <div id="end" class="abs">
+    <div class="lock e"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div>
+    <i class="arc e"></i>
+    <div class="t1 e">Venha até uma de nossas lojas<br>e garanta o seu</div>
+    <div class="sc" id="es">Presente de Natal</div>
+    <div class="fine e">Consulte condições em loja.</div>
+  </div>
+  <i class="orn" style="left:70px;top:1640px;width:120px;height:120px"></i>
+  <i class="orn" style="left:180px;top:1712px;width:70px;height:70px"></i>
+  <i class="orn" style="left:900px;top:1620px;width:130px;height:130px"></i>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+window.ready = window.ready.then(() => document.fonts.load('100px "GV"')).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+const MODE = new URLSearchParams(location.search).get("mode") || "carrossel";
+const HOOK = MODE === "carrossel"
+  ? ["Nossas lojas estão cheias de", "clientes felizes", "", "Confira quem passou por aqui<br>nos últimos dias ↓"]
+  : ["Já perdemos a conta de quantos", "Presentes de Natal", "saíram das nossas lojas", "Vamos contar? ↓"];
+if (MODE === "contador") $("#hs").style.fontSize = "124px";
+$("#h1").innerHTML = HOOK[0]; $("#hs").innerHTML = HOOK[1]; $("#h3").innerHTML = HOOK[2]; $("#h2").innerHTML = HOOK[3];
+const ORDER = [11, 2, 4, 6, 5, 1, 10, 7, 9, 3, 12, 8, 13];
+const RATIO = { 1: .75, 2: 16 / 9, 5: 16 / 9, 7: .75, 11: .75, 12: .75, 13: .75 };
+const VFR = 262, VID = VFR / 30;                       // unboxing clip (frames, seconds)
+const START = 3.6, STEP = MODE === "carrossel" ? 1.4 : 1.25, N = ORDER.length + 1;
+const T = [START]; for (let i = 1; i < N; i++) T.push(START + VID + (i - 1) * STEP);   // when item i is centred
+const END = T[N - 1] + STEP + (MODE === "contador" ? .9 : 0), DUR = END + 4.4;
+const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
+const H = MODE === "carrossel" ? 1150 : 1080;
+const items = [{ vid: true, r: 720 / 1280 }, ...ORDER.map(k => ({ k, r: RATIO[k] || 1500 / 2667 }))];
+const cards = items.map((it, i) => {
+  let h = H, w = h * it.r; if (w > 820) { w = 820; h = w / it.r; }
+  const d = document.createElement("div"); d.className = "card" + (it.vid ? " vid" : ""); d.style.width = w + "px"; d.style.height = h + "px";
+  d.innerHTML = `<img src="${it.vid ? "assets/clip/f0001.jpg" : `assets/fotos/cliente-${String(it.k).padStart(2, "0")}.jpg`}">`; $("#cards").appendChild(d);
+  $("#dots").insertAdjacentHTML("beforeend", "<i></i>"); return { el: d, w, h, img: d.querySelector("img"), vid: it.vid };
+});
+const setImg = (img, src) => { if (img.dataset.src === src) return Promise.resolve(); img.dataset.src = src; img.src = src; return img.decode().catch(() => {}); };
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+window.SFX_EVENTS = [{ type: "chime", t: .9 }, { type: "whoosh", t: START - .3 }, ...T.slice(1).map(x => ({ type: MODE === "contador" ? "pop" : "whoosh", t: x - .25 })), { type: "chime", t: END + .5 }];
+window.render = async function (t) {
+  const P = [];
+  bokehAt(bk, t);
+  const a = easeOutCubic(prog(t, .05, .6));
+  $("#top").style.opacity = a * (1 - easeInOut(prog(t, END - .35, END))); $("#top .arc").style.transform = `scaleX(${easeOutCubic(prog(t, .3, 1))})`;
+  $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${easeOutCubic(prog(t, .4, 1.1))})`;
+  // hook
+  { const o = 1 - easeInOut(prog(t, START - .5, START - .1)); const h = $("#hook");
+    h.style.visibility = t < START ? "visible" : "hidden"; h.style.opacity = o;
+    const s = easeOutCubic(prog(t, .2, .7)); $("#hook .s1").style.opacity = s; $("#hook .s1").style.translate = `0 ${lerp(30, 0, s)}px`;
+    wipe($("#hs"), easeInOut(prog(t, .6, 1.9)));
+    $("#hook .arc").style.transform = `scaleX(${easeOutCubic(prog(t, 2.1, 2.7))})`;
+    const c = easeOutCubic(prog(t, 1.7, 2.2)); $("#hook .s3").style.opacity = c; $("#hook .s3").style.translate = `0 ${lerp(24, 0, c)}px`;
+    const b = easeOutCubic(prog(t, 2.5, 3.0)); $("#hook .s2").style.opacity = b; $("#hook .s2").style.translate = `0 ${lerp(24, 0, b)}px`; }
+  // p = float index of the centred item
+  let p = 0; for (let i = 1; i < N; i++) p += easeInOut(prog(t, T[i] - .4, T[i]));
+  const inn = easeOutCubic(prog(t, START - .4, START + .2)), out = easeInOut(prog(t, END - .4, END));
+  const on = t >= START - .4 && t < END + .05;
+  cards.forEach((c, i) => { const d = i - p, ad = Math.abs(d);
+    if (MODE === "carrossel") {
+      c.el.style.visibility = on && ad < 1.6 ? "visible" : "hidden";
+      const sc = lerp(1, .7, Math.min(1, ad));
+      c.el.style.transform = `translate(${-c.w / 2 + d * 640}px, ${-c.h / 2 + lerp(90, 0, inn) - 40}px) scale(${sc * (1 - .04 * out)})`;
+      c.el.style.opacity = (1 - Math.min(1, ad) * .55) * inn * (1 - out); c.el.style.zIndex = 20 - Math.round(ad * 2);
+      c.el.style.filter = `brightness(${1 - Math.min(1, ad) * .35})`;
+    } else {  // contador: one card at a time, the new one rises in front, the old one drops back
+      const vis = on && d > -1.2 && d < 1; c.el.style.visibility = vis ? "visible" : "hidden";
+      const enter = clamp(1 - d), leave = clamp(-d);
+      const y = d > 0 ? lerp(700, 0, easeOutCubic(enter)) : 0;
+      const sc = d > 0 ? lerp(.85, 1, enter) : lerp(1, .82, leave);
+      c.el.style.transform = `translate(${-c.w / 2}px, ${-c.h / 2 - 70 + y + lerp(90, 0, inn)}px) rotate(${d > 0 ? lerp(4, 0, enter) : lerp(0, -3, leave)}deg) scale(${sc * (1 - .04 * out)})`;
+      c.el.style.opacity = (d > 0 ? clamp(enter * 2) : 1 - leave) * inn * (1 - out); c.el.style.zIndex = 20 + i;
+      c.el.style.filter = `brightness(${1 - leave * .4})`;
+    }
+    if (c.vid && on && ad < 1.6) P.push(setImg(c.img, `assets/clip/f${String(Math.max(1, Math.min(VFR, 1 + Math.floor((t - START) * 30)))).padStart(4, "0")}.jpg`));
+  });
+  $("#tag").style.opacity = MODE === "carrossel" ? easeOutCubic(prog(t, START + .4, START + .9)) * (1 - easeInOut(prog(t, T[1] - .8, T[1] - .4))) : 0;
+  $("#tag").style.visibility = MODE === "carrossel" && t < T[1] ? "visible" : "hidden";
+  $("#dots").style.opacity = MODE === "carrossel" ? inn * (1 - out) : 0; $("#dots").style.visibility = on && MODE === "carrossel" ? "visible" : "hidden";
+  $$("#dots i").forEach((e, i) => e.classList.toggle("on", Math.round(p) === i));
+  { const n = Math.min(N, Math.floor(p + .5) + 1); $("#cn").textContent = String(n).padStart(2, "0"); $("#cl").textContent = n === 1 ? "cliente feliz" : "clientes felizes";
+    $("#count").style.visibility = MODE === "contador" && on ? "visible" : "hidden"; $("#count").style.opacity = inn * (1 - out);
+    const tn = T[n - 1], k = prog(t, tn - .3, tn + .1); $("#count .n").style.transform = `scale(${1 + .25 * Math.sin(Math.PI * k)})`; }
+  // closing
+  { const e = easeOutCubic(prog(t, END - .2, END + .3)); $("#end").style.visibility = t >= END - .2 ? "visible" : "hidden"; $("#end").style.opacity = e;
+    $$("#end .e").forEach((el, i) => { const y = easeOutCubic(prog(t, END + .1 + i * .15, END + .6 + i * .15)); el.style.opacity = y;
+      if (el.classList.contains("arc")) el.style.transform = `scaleX(${y})`; else el.style.translate = `0 ${lerp(30, 0, y)}px`; });
+    wipe($("#es"), easeInOut(prog(t, END + .5, END + 1.7))); }
+  await Promise.all(P);
+};
+</script></body></html>
