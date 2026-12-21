@@ -16,6 +16,14 @@
   .card { position: absolute; left: 540px; top: 960px; border-radius: 34px; overflow: hidden; background: #2a0508; z-index: 20;
     box-shadow: 0 0 0 3px #F3CF7E, 0 0 26px rgba(255,190,100,.5), 0 50px 90px -30px rgba(0,0,0,.8); }
   .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @font-face { font-family: "DMS"; font-style: italic; font-weight: 400; src: url(assets/fonts/dm-serif-display-latin-400-italic.woff2); }
+  @font-face { font-family: "CG"; font-style: italic; font-weight: 600; src: url(assets/fonts/cormorant-garamond-latin-600-italic.woff2); }
+  @font-face { font-family: "BM"; font-style: italic; font-weight: 600; src: url(assets/fonts/bodoni-moda-latin-600-italic.woff2); }
+  body.f-dms .sc { font-family: "DMS"; font-style: italic; font-weight: 400; }
+  body.f-cg .sc { font-family: "CG"; font-style: italic; font-weight: 600; }
+  body.f-bm .sc { font-family: "BM"; font-style: italic; font-weight: 600; }
+  body.f-dms #es { font-size: 120px; } body.f-bm #es { font-size: 112px; } body.f-dms #hs, body.f-bm #hs { font-size: 136px; }
+  body[class*="f-"] .sc { background: linear-gradient(180deg, #FFF4D2, #F3CF7E 50%, #D7A64E); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .12em .12em; text-shadow: none; filter: drop-shadow(0 0 18px rgba(255,180,110,.35)); }
   .card.vid { box-shadow: 0 0 0 4px #F3CF7E, 0 0 40px rgba(255,190,100,.7), 0 50px 90px -30px rgba(0,0,0,.8); }
   #tag { left: 0; right: 0; top: 1475px; text-align: center; z-index: 27; }
   #tag span { display: inline-block; padding: 14px 34px; border-radius: 40px; background: rgba(40,4,8,.82); border: 2px solid #F3CF7E; font-weight: 700; font-size: 38px; color: #FFE7DF; }
@@ -56,8 +64,9 @@
 </div>
 <script src="base.js"></script><script src="bokeh.js"></script>
 <script>
-window.ready = window.ready.then(() => document.fonts.load('100px "GV"')).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+window.ready = window.ready.then(() => Promise.all([document.fonts.load('100px "GV"'), document.fonts.load('italic 400 100px "DMS"'), document.fonts.load('italic 600 100px "CG"'), document.fonts.load('italic 600 100px "BM"')])).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
 const MODE = new URLSearchParams(location.search).get("mode") || "carrossel";
+const FONT = new URLSearchParams(location.search).get("font"); if (FONT) document.body.classList.add("f-" + FONT);
 const HOOK = MODE === "carrossel"
   ? ["Nossas lojas estão cheias de", "clientes felizes", "", "Confira quem passou por aqui<br>nos últimos dias ↓"]
   : ["Já perdemos a conta de quantos", "Presentes de Natal", "saíram das nossas lojas", "Vamos contar? ↓"];
