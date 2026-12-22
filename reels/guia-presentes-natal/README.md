@@ -27,3 +27,4 @@ recortados das artes da campanha.
 - **Story parcelamento** (`parcelamento.html` → `story-parcelamento.mp4`, 9,5 s): "Mais conexão, mais facilidade: você escolhe como pagar o seu novo smartphone" — boleto até 25x e cartão de crédito até 12x sem juros.
 - **Story 17/12** (`contagem-08.html` → `story-bom-dia-contagem-08.mp4`, 8,6 s): "Bom dia!" + "Faltam 8 dias para o Natal" (20 → 8).
 - **Story 21/12** (`contagem-04.html` → `story-bom-dia-contagem-04.mp4`): "Bom dia!" + "Faltam 4 dias para o Natal" (20 → 4).
+- **Story 22/12** (`contagem-03.html` → `story-bom-dia-contagem-03.mp4`): "Bom dia!" + "Faltam 3 dias para o Natal" (20 → 3).
