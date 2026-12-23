@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reel — Clientes de ontem (Natal)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  @font-face { font-family: "DMS"; font-style: italic; font-weight: 400; src: url(assets/fonts/dm-serif-display-latin-400-italic.woff2); }
+  .sc { font-family: "DMS"; font-style: italic; font-weight: 400; background: linear-gradient(180deg, #FFF4D2, #F3CF7E 50%, #D7A64E); -webkit-background-clip: text; background-clip: text;
+    color: transparent; padding: 0 .12em .12em; text-shadow: none; filter: drop-shadow(0 0 18px rgba(255,180,110,.35)); }
+  #top { left: 0; right: 0; top: 80px; z-index: 30; }
+  #top .lock { font-size: 64px; }
+  #top .arc { top: 285px; width: 480px; margin-left: -240px; }
+  #hook { left: 30px; right: 30px; top: 620px; text-align: center; z-index: 25; }
+  #hook .s1 { font-weight: 600; font-size: 60px; color: #FFE7DF; }
+  #hook .sc { display: inline-block; font-size: 150px; margin: -6px 0 -10px; }
+  #hook .s3 { font-weight: 700; font-size: 60px; color: #FFE7DF; }
+  #hook .arc { position: relative; display: block; left: 0; width: 600px; margin: 36px auto 0; }
+  #hook .s2 { font-weight: 600; font-size: 44px; color: #F7D27A; margin-top: 34px; line-height: 1.3; }
+  .card { position: absolute; left: 0; top: 0; overflow: hidden; background: #2a0508; border: 14px solid #FBF4E6; border-bottom-width: 14px; border-radius: 6px; z-index: 20;
+    box-shadow: 0 0 0 2px #F3CF7E, 0 40px 80px -24px rgba(0,0,0,.75); transform-origin: 50% 50%; }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  #msg { left: 70px; right: 70px; top: 1490px; text-align: center; z-index: 27; }
+  #msg .a { font-weight: 600; font-size: 44px; line-height: 1.25; color: #FFE7DF; }
+  #msg .sc { display: inline-block; font-size: 70px; margin-top: 4px; }
+  #end { inset: 0; z-index: 40; }
+  #end .lock { position: absolute; left: 0; right: 0; top: 250px; font-size: 104px; }
+  #end .arc { top: 600px; width: 640px; margin-left: -320px; }
+  #end .t1 { position: absolute; left: 60px; right: 60px; top: 690px; text-align: center; font-weight: 600; font-size: 60px; line-height: 1.2; color: #FFE7DF; }
+  #end .sc { position: absolute; left: 0; right: 0; top: 850px; text-align: center; font-size: 120px; white-space: nowrap; }
+  #end .fine { position: absolute; left: 80px; right: 80px; top: 1150px; text-align: center; font-weight: 500; font-size: 26px; color: #E9B8AE; }
+  #logo { left: 50%; top: 1690px; width: 400px; margin-left: -200px; z-index: 30; }
+  #logoArc { top: 1850px; width: 460px; margin-left: -230px; z-index: 30; }
+  .orn { z-index: 28; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div>
+  <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
+  <div id="hook" class="abs"><div class="s1">Ontem foi dia de</div><div class="sc" id="hs">celebração</div><div class="s3">nas nossas lojas</div><i class="arc"></i><div class="s2">Confira alguns dos clientes<br>que passaram por aqui ↓</div></div>
+  <div id="cards"></div>
+  <div id="msg" class="abs"><div class="a">E esses são só alguns dos muitos clientes<br>que aproveitaram as</div><div class="sc">Ofertas de Natal</div></div>
+  <div id="end" class="abs">
+    <div class="lock e"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div>
+    <i class="arc e"></i>
+    <div class="t1 e">Venha até uma de nossas lojas<br>e garanta o seu</div>
+    <div class="sc" id="es">Presente de Natal</div>
+    <div class="fine e">Consulte condições em loja.</div>
+  </div>
+  <i class="orn" style="left:70px;top:1640px;width:120px;height:120px"></i>
+  <i class="orn" style="left:180px;top:1712px;width:70px;height:70px"></i>
+  <i class="orn" style="left:900px;top:1620px;width:130px;height:130px"></i>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+window.ready = window.ready.then(() => Promise.all([document.fonts.load('italic 400 100px "DMS"'), ...[...document.images].map(i => i.decode().catch(() => {}))]));
+const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
+// order keeps the same salesperson apart (photos 3 and 5 share one)
+const ORDER = [1, 3, 2, 5, 4], RATIO = { 3: .75 };
+const START = 3.8, STEP = 1.9, N = ORDER.length;
+const PILE_END = START + N * STEP, GRID = PILE_END + .2, END = GRID + 3.6, DUR = END + 4.4;
+const ROT = [-4, 3.5, -2.5, 4.5, -1.5], OFF = [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8]];
+const cards = ORDER.map((k, i) => {
+  const r = RATIO[k] || 1500 / 2667; let h = 1060, w = h * r; if (w > 820) { w = 820; h = w / r; }
+  const d = document.createElement("div"); d.className = "card"; d.style.width = w + "px"; d.style.height = h + "px";
+  d.innerHTML = `<img src="assets/fotos/cliente-0${k}.jpg">`; $("#cards").appendChild(d); return { el: d, w, h, r };
+});
+// collage slots: 2 on top, 3 below, each sized by its own ratio
+const ROWS = [[0, 1], [2, 3, 4]], RH = [500, 440], RY = [690, 1210], GAP = 34;
+ROWS.forEach((row, ri) => {
+  const ws = row.map(i => RH[ri] * cards[i].r), tot = ws.reduce((a, b) => a + b, 0) + GAP * (row.length - 1);
+  let x = 540 - tot / 2; row.forEach((i, j) => { cards[i].gx = x + ws[j] / 2; cards[i].gy = RY[ri]; cards[i].gs = RH[ri] / cards[i].h; x += ws[j] + GAP; });
+});
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+window.SFX_EVENTS = [{ type: "chime", t: .9 }, ...ORDER.map((_, i) => ({ type: "land", t: START + i * STEP + .35 })), { type: "whoosh", t: GRID - .1 }, { type: "chime", t: GRID + 1.0 }, { type: "chime", t: END + .5 }];
+window.render = async function (t) {
+  bokehAt(bk, t);
+  const a = easeOutCubic(prog(t, .05, .6));
+  $("#top").style.opacity = a * (1 - easeInOut(prog(t, END - .35, END))); $("#top .arc").style.transform = `scaleX(${easeOutCubic(prog(t, .3, 1))})`;
+  $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${easeOutCubic(prog(t, .4, 1.1))})`;
+  // hook
+  { const o = 1 - easeInOut(prog(t, START - .5, START - .1)); const h = $("#hook");
+    h.style.visibility = t < START ? "visible" : "hidden"; h.style.opacity = o;
+    const s = easeOutCubic(prog(t, .2, .7)); $("#hook .s1").style.opacity = s; $("#hook .s1").style.translate = `0 ${lerp(30, 0, s)}px`;
+    wipe($("#hs"), easeInOut(prog(t, .6, 1.6)));
+    const c = easeOutCubic(prog(t, 1.5, 2.0)); $("#hook .s3").style.opacity = c; $("#hook .s3").style.translate = `0 ${lerp(24, 0, c)}px`;
+    $("#hook .arc").style.transform = `scaleX(${easeOutCubic(prog(t, 2.0, 2.6))})`;
+    const b = easeOutCubic(prog(t, 2.4, 2.9)); $("#hook .s2").style.opacity = b; $("#hook .s2").style.translate = `0 ${lerp(24, 0, b)}px`; }
+  // photos land one by one on a pile, then arrange into a collage
+  const g = easeInOut(prog(t, GRID, GRID + 1.0)), out = easeInOut(prog(t, END - .4, END));
+  cards.forEach((c, i) => {
+    const t0 = START + i * STEP, land = easeOutCubic(prog(t, t0, t0 + .55));
+    const vis = t >= t0 && t < END + .05; c.el.style.visibility = vis ? "visible" : "hidden"; if (!vis) return;
+    const later = cards.slice(i + 1).filter((_, j) => t > START + (i + 1 + j) * STEP + .3).length;   // photos landed on top
+    const px = 540 + OFF[i][0], py = 980 + OFF[i][1], ps = 1 - .06 * Math.min(later, 3);
+    let x = px + lerp(i % 2 ? 900 : -900, 0, land), y = py + lerp(-200, 0, land), r = lerp(i % 2 ? 18 : -18, ROT[i], land), s = ps * lerp(1.12, 1, land);
+    x = lerp(x, c.gx, g); y = lerp(y, c.gy, g); r = lerp(r, 0, g); s = lerp(s, c.gs, g);
+    c.el.style.transform = `translate(${x - c.w / 2}px, ${y - c.h / 2}px) rotate(${r}deg) scale(${s * (1 - .05 * out)})`;
+    c.el.style.zIndex = 20 + i; c.el.style.opacity = clamp(land * 2) * (1 - out);
+    c.el.style.filter = `brightness(${lerp(1 - .12 * Math.min(later, 3), 1, g)})`;
+  });
+  { const m = easeOutCubic(prog(t, GRID + .7, GRID + 1.3)); $("#msg").style.visibility = t > GRID + .6 && t < END ? "visible" : "hidden";
+    $("#msg").style.opacity = m * (1 - out); $("#msg").style.translate = `0 ${lerp(30, 0, m)}px`; wipe($("#msg .sc"), easeInOut(prog(t, GRID + 1.1, GRID + 2.0))); }
+  // closing
+  { const e = easeOutCubic(prog(t, END - .2, END + .3)); $("#end").style.visibility = t >= END - .2 ? "visible" : "hidden"; $("#end").style.opacity = e;
+    $$("#end .e").forEach((el, i) => { const y = easeOutCubic(prog(t, END + .1 + i * .15, END + .6 + i * .15)); el.style.opacity = y;
+      if (el.classList.contains("arc")) el.style.transform = `scaleX(${y})`; else el.style.translate = `0 ${lerp(30, 0, y)}px`; });
+    wipe($("#es"), easeInOut(prog(t, END + .5, END + 1.7))); }
+};
+</script></body></html>
