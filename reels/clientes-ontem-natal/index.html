@@ -36,7 +36,6 @@
   <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
   <div id="hook" class="abs"><div class="s1">Ontem foi dia de</div><div class="sc" id="hs">celebração</div><div class="s3">nas nossas lojas</div><i class="arc"></i><div class="s2">Confira alguns dos clientes<br>que passaram por aqui ↓</div></div>
   <div id="cards"></div>
-  <div id="msg" class="abs"><div class="a">E esses são só alguns dos muitos clientes<br>que aproveitaram as</div><div class="sc">Ofertas de Natal</div></div>
   <div id="end" class="abs">
     <div class="lock e"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div>
     <i class="arc e"></i>
@@ -56,7 +55,7 @@ const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
 // order keeps the same salesperson apart (photos 3 and 5 share one)
 const ORDER = [1, 3, 2, 5, 4], RATIO = { 3: .75 };
 const START = 3.8, STEP = 1.9, N = ORDER.length;
-const PILE_END = START + N * STEP, GRID = PILE_END + .2, END = GRID + 3.6, DUR = END + 4.4;
+const PILE_END = START + N * STEP, GRID = PILE_END + .2, END = GRID + 2.4, DUR = END + 4.4;
 const ROT = [-4, 3.5, -2.5, 4.5, -1.5], OFF = [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8]];
 const cards = ORDER.map((k, i) => {
   const r = RATIO[k] || 1500 / 2667; let h = 1060, w = h * r; if (w > 820) { w = 820; h = w / r; }
@@ -70,7 +69,7 @@ ROWS.forEach((row, ri) => {
   let x = 540 - tot / 2; row.forEach((i, j) => { cards[i].gx = x + ws[j] / 2; cards[i].gy = RY[ri]; cards[i].gs = RH[ri] / cards[i].h; x += ws[j] + GAP; });
 });
 const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
-window.SFX_EVENTS = [{ type: "chime", t: .9 }, ...ORDER.map((_, i) => ({ type: "land", t: START + i * STEP + .35 })), { type: "whoosh", t: GRID - .1 }, { type: "chime", t: GRID + 1.0 }, { type: "chime", t: END + .5 }];
+window.SFX_EVENTS = [{ type: "chime", t: .9 }, ...ORDER.map((_, i) => ({ type: "land", t: START + i * STEP + .35 })), { type: "whoosh", t: GRID - .1 }, { type: "chime", t: END + .5 }];
 window.render = async function (t) {
   bokehAt(bk, t);
   const a = easeOutCubic(prog(t, .05, .6));
@@ -97,8 +96,6 @@ window.render = async function (t) {
     c.el.style.zIndex = 20 + i; c.el.style.opacity = clamp(land * 2) * (1 - out);
     c.el.style.filter = `brightness(${lerp(1 - .12 * Math.min(later, 3), 1, g)})`;
   });
-  { const m = easeOutCubic(prog(t, GRID + .7, GRID + 1.3)); $("#msg").style.visibility = t > GRID + .6 && t < END ? "visible" : "hidden";
-    $("#msg").style.opacity = m * (1 - out); $("#msg").style.translate = `0 ${lerp(30, 0, m)}px`; wipe($("#msg .sc"), easeInOut(prog(t, GRID + 1.1, GRID + 2.0))); }
   // closing
   { const e = easeOutCubic(prog(t, END - .2, END + .3)); $("#end").style.visibility = t >= END - .2 ? "visible" : "hidden"; $("#end").style.opacity = e;
     $$("#end .e").forEach((el, i) => { const y = easeOutCubic(prog(t, END + .1 + i * .15, END + .6 + i * .15)); el.style.opacity = y;
