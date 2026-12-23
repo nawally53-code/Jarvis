@@ -29,3 +29,4 @@ recortados das artes da campanha.
 - **Story 21/12** (`contagem-04.html` → `story-bom-dia-contagem-04.mp4`): "Bom dia!" + "Faltam 4 dias para o Natal" (20 → 4).
 - **Story 22/12** (`contagem-03.html` → `story-bom-dia-contagem-03.mp4`): "Bom dia!" + "Faltam 3 dias para o Natal" (20 → 3).
 - **Story 23/12** (`contagem-02.html` → `story-bom-dia-contagem-02.mp4`): "Bom dia!" + "Faltam 2 dias para o Natal" (20 → 2).
+- **Story 24/12 — véspera** (`contagem-01.html` → `story-bom-dia-vespera-natal.mp4`): "Bom dia!" + "Falta 1 dia para o Natal" + selo "É AMANHÃ!" + "Ainda dá tempo de garantir o seu Presente!".
