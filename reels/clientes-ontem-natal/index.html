@@ -53,17 +53,17 @@
 window.ready = window.ready.then(() => Promise.all([document.fonts.load('italic 400 100px "DMS"'), ...[...document.images].map(i => i.decode().catch(() => {}))]));
 const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
 // order keeps the same salesperson apart (photos 3 and 5 share one)
-const ORDER = [1, 3, 2, 5, 4], RATIO = { 3: .75 };
-const START = 4.6, STEP = 1.9, N = ORDER.length;
+const ORDER = [1, 3, 6, 2, 5, 7, 4], RATIO = { 3: .75, 7: 16 / 9 };
+const START = 4.6, STEP = 1.7, N = ORDER.length;
 const PILE_END = START + N * STEP, GRID = PILE_END + .2, END = GRID + 2.4, DUR = END + 4.4;
-const ROT = [-4, 3.5, -2.5, 4.5, -1.5], OFF = [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8]];
+const ROT = [-4, 3.5, -2.5, 4.5, -1.5, 2.5, -3], OFF = [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8], [-22, -14], [18, 10]];
 const cards = ORDER.map((k, i) => {
   const r = RATIO[k] || 1500 / 2667; let h = 1060, w = h * r; if (w > 820) { w = 820; h = w / r; }
   const d = document.createElement("div"); d.className = "card"; d.style.width = w + "px"; d.style.height = h + "px";
   d.innerHTML = `<img src="assets/fotos/cliente-0${k}.jpg">`; $("#cards").appendChild(d); return { el: d, w, h, r };
 });
-// collage slots: 2 on top, 3 below, each sized by its own ratio
-const ROWS = [[0, 1], [2, 3, 4]], RH = [500, 440], RY = [690, 1210], GAP = 34;
+// collage slots: 3 on top, the wide selfie in the middle, 3 below, each sized by its own ratio
+const ROWS = [[0, 1, 2], [5], [3, 4, 6]], RH = [400, 330, 400], RY = [545, 925, 1305], GAP = 28;
 ROWS.forEach((row, ri) => {
   const ws = row.map(i => RH[ri] * cards[i].r), tot = ws.reduce((a, b) => a + b, 0) + GAP * (row.length - 1);
   let x = 540 - tot / 2; row.forEach((i, j) => { cards[i].gx = x + ws[j] / 2; cards[i].gy = RY[ri]; cards[i].gs = RH[ri] / cards[i].h; x += ws[j] + GAP; });
