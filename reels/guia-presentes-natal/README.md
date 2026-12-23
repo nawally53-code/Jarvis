@@ -28,3 +28,4 @@ recortados das artes da campanha.
 - **Story 17/12** (`contagem-08.html` → `story-bom-dia-contagem-08.mp4`, 8,6 s): "Bom dia!" + "Faltam 8 dias para o Natal" (20 → 8).
 - **Story 21/12** (`contagem-04.html` → `story-bom-dia-contagem-04.mp4`): "Bom dia!" + "Faltam 4 dias para o Natal" (20 → 4).
 - **Story 22/12** (`contagem-03.html` → `story-bom-dia-contagem-03.mp4`): "Bom dia!" + "Faltam 3 dias para o Natal" (20 → 3).
+- **Story 23/12** (`contagem-02.html` → `story-bom-dia-contagem-02.mp4`): "Bom dia!" + "Faltam 2 dias para o Natal" (20 → 2).
