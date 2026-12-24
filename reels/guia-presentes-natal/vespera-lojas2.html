@@ -11,7 +11,7 @@
   #logoArc { top: 1855px; width: 440px; margin-left: -220px; z-index: 20; }
   .pin { width: 28px; height: 38px; vertical-align: -7px; margin-right: 8px; }
   /* ---- cartão ---- */
-  #card { left: 90px; top: 300px; width: 900px; height: 1290px; border-radius: 34px; background: #FBF4E6; color: #5A0810; text-align: center;
+  #card { left: 90px; top: 340px; width: 900px; height: 1190px; border-radius: 34px; background: #FBF4E6; color: #5A0810; text-align: center;
     box-shadow: 0 0 0 3px #E2B860, 0 0 0 14px #FBF4E6, 0 0 0 16px #E2B860, 0 60px 90px -30px rgba(0,0,0,.8); }
   #card .k { position: absolute; left: 0; right: 0; }
   #card .bd { top: 40px; font-family: "GV"; font-size: 160px; color: #B3121C; }
@@ -19,10 +19,10 @@
   #card .ln { left: 300px; right: 300px; height: 2px; background: #E2B860; }
   #card .op1 { top: 380px; font-weight: 600; font-size: 44px; }
   #card .op2 { top: 440px; font-weight: 900; font-size: 98px; letter-spacing: .02em; color: #9E0F18; line-height: 1.05; }
-  #card .cit { top: 690px; left: 60px; right: 60px; font-weight: 600; font-size: 38px; line-height: 1.7; color: #5A0810; }
-  #card .q1 { top: 900px; font-weight: 700; font-size: 50px; }
-  #card .q2 { top: 960px; font-family: "GV"; font-size: 128px; color: #B3121C; }
-  #card .cta { top: 1140px; }
+  #card .cit { top: 590px; left: 60px; right: 60px; font-weight: 600; font-size: 38px; line-height: 1.7; color: #5A0810; }
+  #card .q1 { top: 800px; font-weight: 700; font-size: 50px; }
+  #card .q2 { top: 860px; font-family: "GV"; font-size: 128px; color: #B3121C; }
+  #card .cta { top: 1040px; }
   #card .cta span { display: inline-block; padding: 16px 40px 20px; border-radius: 999px; background: #9E0F18; color: #fff; font-weight: 700; font-size: 36px; }
   /* ---- telas ---- */
   .beat { position: absolute; left: 0; right: 0; top: 0; bottom: 0; text-align: center; }
@@ -53,9 +53,9 @@
       <div class="k ves">HOJE É VÉSPERA DE NATAL</div>
       <div class="k ln" style="top:350px"></div>
       <div class="k op1">Nossas lojas estão</div>
-      <div class="k op2">ABERTAS<br>HOJE</div>
+      <div class="k op2">ABERTAS</div>
       <div class="k cit" id="cCit"></div>
-      <div class="k ln" style="top:870px"></div>
+      <div class="k ln" style="top:770px"></div>
       <div class="k q1">Ainda dá tempo de garantir o seu</div>
       <div class="k q2">Presente de Natal!</div>
       <div class="k cta"><span>Venha até uma de nossas lojas</span></div>
@@ -66,7 +66,7 @@
     <div class="beat" id="b1"><div class="k sc" style="top:560px;font-size:200px">Bom dia!</div><div class="k cap" style="top:860px;font-size:48px">HOJE É</div>
       <div class="k big" style="top:930px;font-size:150px">VÉSPERA<br>DE NATAL</div></div>
     <div class="beat" id="b2"><div class="k" style="top:560px;font-weight:600;font-size:56px;color:#FFE7DF">Nossas lojas estão</div>
-      <div class="k big" style="top:640px;font-size:170px">ABERTAS<br>HOJE</div><div class="k" id="tCit" style="top:1050px;left:60px;right:60px;font-weight:600;font-size:42px;line-height:1.7;color:#fff"></div></div>
+      <div class="k big" style="top:640px;font-size:170px">ABERTAS</div><div class="k" id="tCit" style="top:880px;left:60px;right:60px;font-weight:600;font-size:42px;line-height:1.7;color:#fff"></div></div>
     <div class="beat" id="b3"><div class="k" style="top:560px;font-weight:700;font-size:60px">Ainda dá tempo de<br>garantir o seu</div>
       <div class="k sc" style="top:745px;font-size:135px">Presente de Natal!</div>
       <div class="k" style="top:1060px"><span style="display:inline-block;padding:16px 44px 20px;border-radius:999px;border:2px solid #F3CF7E;font-weight:700;font-size:40px;box-shadow:0 0 18px rgba(255,190,100,.5);background:rgba(80,4,8,.45)">Venha até uma de nossas lojas</span></div></div>
@@ -92,7 +92,7 @@ const PIN = c => `<svg class="pin" viewBox="0 0 30 40"><path d="M15 0C6.7 0 0 6.
 const CITIES = ["Goiânia", "Aparecida de Goiânia", "Caldas Novas", "Bela Vista", "Pontalina"];
 const cityHTML = col => CITIES.map((c, i) => `<span class="ct" style="display:inline-block;margin:0 14px;white-space:nowrap">${PIN(col)}${c}</span>${i === 1 ? "<br>" : ""}`).join("");
 $("#cCit").innerHTML = cityHTML("#B3121C"); $("#tCit").innerHTML = cityHTML("#F3CF7E");
-const NT = [["Bom dia! ☀️ Hoje é <b>véspera de Natal</b> 🎄", "agora"], ["🏬 Nossas lojas estão <b>abertas hoje</b>", "agora"],
+const NT = [["Bom dia! ☀️ Hoje é <b>véspera de Natal</b> 🎄", "agora"], ["🏬 Nossas lojas estão <b>abertas</b>", "agora"],
   ["📍 Goiânia · Aparecida de Goiânia · Caldas Novas · Bela Vista · Pontalina", "agora"], ["🎁 Ainda dá tempo de garantir o seu <b>Presente de Natal!</b> Venha até uma de nossas lojas", "agora"]];
 NT.forEach(([m, w], i) => { const d = document.createElement("div"); d.className = "nt"; d.innerHTML = `<div class="ic"><img src="assets/logo-caldas-mono.png"></div><div class="hd">Caldas Celulares<i>${w}</i></div><div class="ms">${m}</div>`; $("#nts").appendChild(d); });
 const DUR = { cartao: 9, telas: 10.5, notificacoes: 9.5 }[MODE];
