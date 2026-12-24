@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Bom dia, véspera, lojas abertas</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  #top { left: 0; right: 0; top: 52px; }
+  #top .lock { font-size: 50px; }
+  #top .arc { top: 228px; width: 420px; margin-left: -210px; }
+  #bd { left: 0; right: 0; top: 270px; text-align: center; font-size: 170px; }
+  #ves { left: 0; right: 0; top: 510px; text-align: center; font-weight: 700; font-size: 46px; letter-spacing: .28em; color: #F7D27A; padding-left: .28em; }
+  #arc1 { top: 590px; width: 300px; margin-left: -150px; }
+  #sign { left: 240px; top: 650px; width: 600px; height: 250px; transform-origin: 50% -60px; }
+  #sign .cords { position: absolute; left: 0; right: 0; top: -60px; height: 60px; }
+  #sign .plate { position: absolute; inset: 0; border-radius: 26px; background: rgba(60,2,6,.55); border: 3px solid #F3CF7E;
+    box-shadow: 0 0 26px rgba(255,190,100,.55), inset 0 0 30px rgba(255,190,100,.18); text-align: center; }
+  #sign .op { margin-top: 34px; font-weight: 900; font-size: 104px; letter-spacing: .14em; padding-left: .14em; line-height: 1;
+    background: linear-gradient(180deg, #FFF6D6, #F3CF7E 50%, #C9973E); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px rgba(255,200,110,.7)); }
+  #sign .sub { margin-top: 14px; font-weight: 600; font-size: 38px; color: #FFE7DF; }
+  #cities { left: 40px; right: 40px; top: 950px; text-align: center; line-height: 1.6; }
+  .city { display: inline-block; margin: 0 14px; font-weight: 600; font-size: 38px; color: #fff; white-space: nowrap; }
+  .city svg { width: 30px; height: 40px; vertical-align: -8px; margin-right: 8px; }
+  #arc2 { top: 1135px; width: 560px; margin-left: -280px; }
+  #q1 { left: 0; right: 0; top: 1170px; text-align: center; font-weight: 700; font-size: 56px; }
+  #q2 { left: 0; right: 0; top: 1245px; text-align: center; font-size: 128px; }
+  #cta { left: 0; right: 0; top: 1470px; text-align: center; }
+  #cta span { display: inline-block; padding: 16px 44px 20px; border-radius: 999px; border: 2px solid #F3CF7E; font-weight: 700; font-size: 38px;
+    box-shadow: 0 0 18px rgba(255,190,100,.5); background: rgba(80,4,8,.45); }
+  #logo { left: 50%; top: 1690px; width: 400px; margin-left: -200px; }
+  #logoArc { top: 1850px; width: 460px; margin-left: -230px; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div>
+  <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
+  <div id="bd" class="abs sc">Bom dia!</div>
+  <div id="ves" class="abs">HOJE É VÉSPERA DE NATAL</div>
+  <i id="arc1" class="arc"></i>
+  <div id="sign" class="abs">
+    <svg class="cords" viewBox="0 0 600 60"><line x1="150" y1="60" x2="300" y2="2" stroke="#F3CF7E" stroke-width="3"/><line x1="450" y1="60" x2="300" y2="2" stroke="#F3CF7E" stroke-width="3"/><circle cx="300" cy="4" r="7" fill="#F3CF7E"/></svg>
+    <div class="plate"><div class="op">ABERTO</div><div class="sub">Nossas lojas estão abertas hoje</div></div>
+  </div>
+  <div id="cities" class="abs"></div>
+  <i id="arc2" class="arc"></i>
+  <div id="q1" class="abs">Ainda dá tempo de garantir o seu</div>
+  <div id="q2" class="abs sc">Presente de Natal!</div>
+  <div id="cta" class="abs"><span>Venha até uma de nossas lojas</span></div>
+  <i class="orn" style="left:70px;top:1640px;width:120px;height:120px"></i>
+  <i class="orn" style="left:180px;top:1712px;width:70px;height:70px"></i>
+  <i class="orn" style="left:900px;top:1620px;width:130px;height:130px"></i>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+window.ready = window.ready.then(() => document.fonts.load('100px "GV"'));
+const DUR = 10;
+const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 4);
+const PIN = '<svg viewBox="0 0 30 40"><path d="M15 0C6.7 0 0 6.7 0 15c0 11 15 25 15 25s15-14 15-25C30 6.7 23.3 0 15 0z" fill="#F3CF7E"/><circle cx="15" cy="15" r="6" fill="#7A0A12"/></svg>';
+["Goiânia", "Aparecida de Goiânia", "Caldas Novas", "Bela Vista", "Pontalina"].forEach((c, i) => {
+  const s = document.createElement("span"); s.className = "city"; s.innerHTML = PIN + c; $("#cities").appendChild(s); if (i === 1) $("#cities").appendChild(document.createElement("br")); });
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+const fadeUp = (el, t, t0) => { const y = easeOutCubic(prog(t, t0, t0 + .5)); el.style.opacity = y; el.style.translate = `0 ${lerp(30, 0, y)}px`; };
+const SIGN = 2.4, CIT = 3.4, Q = 5.0;
+window.SFX_EVENTS = [{ type: "chime", t: .5 }, { type: "chime", t: 1.7 }, { type: "whoosh", t: SIGN }, { type: "neon", t: SIGN + .5 },
+  ...[0, 1, 2, 3, 4].map(i => ({ type: "pop", t: CIT + i * .18 })), { type: "chime", t: Q + .6 }, { type: "whoosh", t: Q + 1.6 }];
+window.render = async function (t) {
+  bokehAt(bk, t);
+  const a = easeOutCubic(prog(t, .05, .6));
+  $("#top").style.opacity = a; $("#top .arc").style.transform = `scaleX(${easeOutCubic(prog(t, .3, 1))})`;
+  $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${easeOutCubic(prog(t, .4, 1.1))})`;
+  wipe($("#bd"), easeInOut(prog(t, .3, 1.4)));
+  { const v = easeOutCubic(prog(t, 1.5, 2.1)); $("#ves").style.opacity = v; $("#ves").style.letterSpacing = `${lerp(.5, .28, v)}em`; }
+  $("#arc1").style.transform = `scaleX(${easeOutCubic(prog(t, 1.9, 2.4))})`;
+  { const d = easeOutCubic(prog(t, SIGN, SIGN + .6)), sw = t > SIGN + .4 ? 6 * Math.exp(-(t - SIGN - .4) * 1.6) * Math.sin((t - SIGN - .4) * 5) : 0;
+    $("#sign").style.opacity = clamp(prog(t, SIGN, SIGN + .2) * 4); $("#sign").style.transform = `translateY(${lerp(-500, 0, d)}px) rotate(${sw}deg)`;
+    const on = prog(t, SIGN + .5, SIGN + .9), flick = on > 0 && on < 1 ? (Math.sin(t * 90) > 0 ? 1 : .3) : on >= 1 ? 1 : .15;
+    $("#sign .op").style.opacity = flick; }
+  $$(".city").forEach((c, i) => { const k = easeOutBack(prog(t, CIT + i * .18, CIT + i * .18 + .45), 2); c.style.opacity = clamp(prog(t, CIT + i * .18, CIT + i * .18 + .2) * 4); c.style.transform = `scale(${lerp(.5, 1, k)})`; });
+  $("#arc2").style.transform = `scaleX(${easeOutCubic(prog(t, Q - .3, Q + .3))})`;
+  fadeUp($("#q1"), t, Q);
+  wipe($("#q2"), easeInOut(prog(t, Q + .4, Q + 1.5)));
+  fadeUp($("#cta"), t, Q + 1.6);
+};
+</script></body></html>
