@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Feliz Natal — clientes (elegante)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  @font-face { font-family: "PF"; font-style: italic; font-weight: 400; src: url(assets/fonts/playfair-display-latin-400-italic.woff2); }
+  body.creme #stage { background: radial-gradient(1000px 1300px at 50% 42%, #FFFDF8, #F7F0E3 55%, #EADDC4 100%); }
+  body.vinho #stage { background: radial-gradient(1000px 1300px at 50% 40%, #6E0A14, #3E040A 60%, #1C0104 100%); }
+  #dust { left: 0; top: 0; z-index: 3; }
+  #frame { left: 70px; top: 70px; right: 70px; bottom: 70px; border: 1.5px solid; z-index: 4; }
+  #frame2 { left: 86px; top: 86px; right: 86px; bottom: 86px; border: 1px solid; z-index: 4; }
+  body.creme #frame, body.creme #frame2 { border-color: rgba(176,132,56,.7); }
+  body.vinho #frame, body.vinho #frame2 { border-color: rgba(230,190,110,.55); }
+  #logo { left: 50%; top: 250px; width: 380px; margin-left: -190px; z-index: 10; }
+  .gold { background: linear-gradient(180deg, #F4DFA2 0%, #D2A650 40%, #A8762A 70%, #E7C77E 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #kick { left: 0; right: 0; top: 560px; text-align: center; font-weight: 600; font-size: 34px; letter-spacing: .5em; padding-left: .5em; z-index: 10; }
+  body.creme #kick { color: #9C6A2A; } body.vinho #kick { color: #E7C77E; }
+  #feliz { left: 0; right: 0; top: 625px; text-align: center; font-family: "PF"; font-style: italic; font-size: 150px; line-height: 1; z-index: 10; padding: 0 .1em .12em; }
+  #natal { left: 0; right: 0; top: 790px; text-align: center; font-family: "GV"; font-size: 300px; line-height: 1.1; z-index: 10; padding: 0 .2em .1em; }
+  body.creme #natal { color: #8E0A12; } body.vinho #natal { filter: drop-shadow(0 0 24px rgba(255,200,120,.35)); }
+  .rule { position: absolute; left: 50%; height: 1px; z-index: 10; }
+  body.creme .rule { background: linear-gradient(90deg, rgba(176,132,56,0), #B08438, rgba(176,132,56,0)); }
+  body.vinho .rule { background: linear-gradient(90deg, rgba(230,190,110,0), #E7C77E, rgba(230,190,110,0)); }
+  .dot { position: absolute; left: 50%; width: 10px; height: 10px; margin-left: -5px; transform: rotate(45deg); z-index: 11; }
+  body.creme .dot { background: #B08438; } body.vinho .dot { background: #E7C77E; }
+  #msg { left: 140px; right: 140px; top: 1190px; text-align: center; font-weight: 500; font-size: 44px; line-height: 1.45; z-index: 10; }
+  #msg2 { left: 140px; right: 140px; top: 1430px; text-align: center; font-family: "PF"; font-style: italic; font-size: 54px; line-height: 1.3; z-index: 10; }
+  body.creme #msg { color: #4A2A20; } body.creme #msg2 { color: #8E0A12; }
+  body.vinho #msg { color: #F6E6DA; } body.vinho #msg2 { color: #F3D594; }
+  #sig { left: 0; right: 0; top: 1680px; text-align: center; font-weight: 600; font-size: 28px; letter-spacing: .4em; padding-left: .4em; z-index: 10; }
+  body.creme #sig { color: #9C6A2A; } body.vinho #sig { color: #D8B878; }
+</style></head><body>
+<div id="stage">
+  <canvas id="dust" class="abs" width="1080" height="1920"></canvas>
+  <div id="frame" class="abs"></div><div id="frame2" class="abs"></div>
+  <img id="logo" class="abs" alt="">
+  <div id="kick" class="abs">BOAS FESTAS</div>
+  <div id="feliz" class="abs gold">Feliz</div>
+  <div id="natal" class="abs">Natal</div>
+  <i class="rule" id="r1" style="top:1135px;width:520px;margin-left:-260px"></i><i class="dot" id="o1" style="top:1130px"></i>
+  <div id="msg" class="abs">A Caldas Celulares agradece a todos os clientes pela confiança e parceria ao longo deste ano.</div>
+  <div id="msg2" class="abs">Desejamos um Natal cheio de paz, amor e alegria.</div>
+  <i class="rule" id="r2" style="top:1640px;width:320px;margin-left:-160px"></i>
+  <div id="sig" class="abs">GRUPO CALDAS CELULARES</div>
+</div>
+<script src="base.js"></script>
+<script>
+const MODE = new URLSearchParams(location.search).get("mode") || "creme";
+document.body.className = MODE;
+$("#logo").src = MODE === "creme" ? "assets/logo-caldas.png" : "assets/logo-caldas-mono.png";
+if (MODE === "vinho") $("#natal").classList.add("gold");
+window.ready = window.ready.then(() => Promise.all([document.fonts.load('100px "GV"'), document.fonts.load('italic 400 100px "PF"'), ...[...document.images].map(i => i.decode().catch(() => {}))]));
+const DUR = 10;
+const ctx = $("#dust").getContext("2d");
+function rng(s) { let x = s; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
+const R = rng(21), D = Array.from({ length: 90 }, () => ({ x: R() * 1080, y: R() * 1920, v: 12 + R() * 30, s: .6 + R() * 1.8, ph: R() * 6.28 }));
+const C = MODE === "creme" ? [196, 150, 70] : [255, 214, 140];
+function glow(x, y, r, a) { const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3); g.addColorStop(0, `rgba(${C},${a})`); g.addColorStop(1, `rgba(${C},0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3, 0, 6.283); ctx.fill(); }
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+const fade = (el, t, t0, dy = 24) => { const y = easeOutCubic(prog(t, t0, t0 + .8)); el.style.opacity = y; el.style.translate = `0 ${lerp(dy, 0, y)}px`; };
+window.SFX_EVENTS = [{ type: "chime", t: .6 }, { type: "chime", t: 2.2 }, { type: "whoosh", t: 4.4 }];
+window.render = async function (t) {
+  ctx.clearRect(0, 0, 1080, 1920);
+  const on = clamp(prog(t, .2, 1.5)) * (MODE === "creme" ? .55 : .7);
+  D.forEach(d => { const y = (d.y - t * d.v + 1960) % 1960 - 20, x = d.x + Math.sin(t * .6 + d.ph) * 14; glow(x, y, d.s * 1.6, on * (.4 + .6 * Math.sin(t * 1.6 + d.ph) ** 2)); });
+  // frames draw in
+  { const k = easeInOut(prog(t, .2, 1.6)); $("#frame").style.clipPath = `inset(0 ${lerp(50, 0, k)}% 0 ${lerp(50, 0, k)}%)`; $("#frame2").style.clipPath = `inset(${lerp(50, 0, k)}% 0 ${lerp(50, 0, k)}% 0)`; }
+  fade($("#logo"), t, .8);
+  { const k = easeOutCubic(prog(t, 1.5, 2.3)); $("#kick").style.opacity = k; $("#kick").style.letterSpacing = `${lerp(.8, .5, k)}em`; }
+  fade($("#feliz"), t, 2.0, 30);
+  wipe($("#natal"), easeInOut(prog(t, 2.6, 4.0)));
+  [["#r1", 4.0], ["#r2", 6.2]].forEach(([s, t0]) => $(s).style.transform = `scaleX(${easeInOut(prog(t, t0, t0 + .8))})`);
+  { const k = easeOutBack(prog(t, 4.4, 4.8), 2); $("#o1").style.transform = `rotate(45deg) scale(${k})`; }
+  fade($("#msg"), t, 4.6); fade($("#msg2"), t, 5.6); fade($("#sig"), t, 6.4, 0);
+};
+</script></body></html>
