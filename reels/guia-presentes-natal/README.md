@@ -36,3 +36,4 @@ recortados das artes da campanha.
 - Véspera, árvore de presentes (`arvore.html` → `story-vespera-arvore.mp4`, 10 s): celulares voam com rastro dourado, empilham-se sobre caixas de presente formando uma árvore, estrela no topo + "Feliz véspera de Natal!".
 - Véspera, mais opções (`vespera2.html?mode=presente|pedestais|globo` → `story-vespera-<modo>.mp4`, 9 s): presente que se abre com o iPhone 15; cometa dourado iluminando 3 aparelhos em pedestais; globo de neve com o Galaxy A57.
 - Véspera, lojas abertas (`vespera-lojas.html` → `story-vespera-lojas-abertas.mp4`, 10 s): "Bom dia!" + "Hoje é véspera de Natal" + placa "ABERTO — Nossas lojas estão abertas hoje" + cidades + "Ainda dá tempo de garantir o seu Presente de Natal!".
+- Véspera, lojas abertas — outros layouts (`vespera-lojas2.html?mode=cartao|telas|notificacoes` → `story-vespera-lojas-<modo>.mp4`).

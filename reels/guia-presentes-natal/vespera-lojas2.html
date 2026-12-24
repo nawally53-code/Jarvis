@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Véspera, lojas abertas (outros layouts)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  .scene { position: absolute; inset: 0; display: none; }
+  #top { left: 0; right: 0; top: 52px; z-index: 20; }
+  #top .lock { font-size: 50px; }
+  #top .arc { top: 228px; width: 420px; margin-left: -210px; }
+  #logo { left: 50%; top: 1700px; width: 380px; margin-left: -190px; z-index: 20; }
+  #logoArc { top: 1855px; width: 440px; margin-left: -220px; z-index: 20; }
+  .pin { width: 28px; height: 38px; vertical-align: -7px; margin-right: 8px; }
+  /* ---- cartão ---- */
+  #card { left: 90px; top: 300px; width: 900px; height: 1290px; border-radius: 34px; background: #FBF4E6; color: #5A0810; text-align: center;
+    box-shadow: 0 0 0 3px #E2B860, 0 0 0 14px #FBF4E6, 0 0 0 16px #E2B860, 0 60px 90px -30px rgba(0,0,0,.8); }
+  #card .k { position: absolute; left: 0; right: 0; }
+  #card .bd { top: 40px; font-family: "GV"; font-size: 160px; color: #B3121C; }
+  #card .ves { top: 270px; font-weight: 700; font-size: 40px; letter-spacing: .26em; color: #9C6A2A; padding-left: .26em; }
+  #card .ln { left: 300px; right: 300px; height: 2px; background: #E2B860; }
+  #card .op1 { top: 380px; font-weight: 600; font-size: 44px; }
+  #card .op2 { top: 440px; font-weight: 900; font-size: 98px; letter-spacing: .02em; color: #9E0F18; line-height: 1.05; }
+  #card .cit { top: 690px; left: 60px; right: 60px; font-weight: 600; font-size: 38px; line-height: 1.7; color: #5A0810; }
+  #card .q1 { top: 900px; font-weight: 700; font-size: 50px; }
+  #card .q2 { top: 960px; font-family: "GV"; font-size: 128px; color: #B3121C; }
+  #card .cta { top: 1140px; }
+  #card .cta span { display: inline-block; padding: 16px 40px 20px; border-radius: 999px; background: #9E0F18; color: #fff; font-weight: 700; font-size: 36px; }
+  /* ---- telas ---- */
+  .beat { position: absolute; left: 0; right: 0; top: 0; bottom: 0; text-align: center; }
+  .beat .k { position: absolute; left: 0; right: 0; }
+  .big { font-weight: 900; line-height: 1; background: linear-gradient(180deg, #FFF6D6, #F3CF7E 50%, #C9973E); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 22px rgba(255,190,100,.5)); padding: .06em 0; }
+  .cap { font-weight: 700; letter-spacing: .26em; color: #FFE7DF; padding-left: .26em; }
+  /* ---- notificações ---- */
+  #lock { left: 0; right: 0; top: 300px; text-align: center; color: #fff; }
+  #lock .d { font-weight: 600; font-size: 44px; opacity: .9; }
+  #lock .h { font-weight: 300; font-size: 230px; line-height: 1; letter-spacing: -.02em; }
+  .nt { position: absolute; left: 60px; right: 60px; border-radius: 40px; background: rgba(255,240,235,.16); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.18); padding: 26px 30px 30px 150px; color: #fff; min-height: 120px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+  .nt .ic { position: absolute; left: 28px; top: 28px; width: 96px; height: 96px; border-radius: 24px; background: linear-gradient(180deg,#E01C28,#9E0F18); display: flex; align-items: center; justify-content: center; }
+  .nt .ic img { width: 80px; }
+  .nt .hd { font-weight: 700; font-size: 34px; display: flex; justify-content: space-between; }
+  .nt .hd i { font-style: normal; font-weight: 500; opacity: .7; font-size: 30px; }
+  .nt .ms { font-weight: 500; font-size: 38px; line-height: 1.25; margin-top: 6px; }
+  .nt .ms b { color: #F7D27A; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div>
+  <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
+
+  <div class="scene" id="s-cartao">
+    <div id="card" class="abs">
+      <div class="k bd">Bom dia!</div>
+      <div class="k ves">HOJE É VÉSPERA DE NATAL</div>
+      <div class="k ln" style="top:350px"></div>
+      <div class="k op1">Nossas lojas estão</div>
+      <div class="k op2">ABERTAS<br>HOJE</div>
+      <div class="k cit" id="cCit"></div>
+      <div class="k ln" style="top:870px"></div>
+      <div class="k q1">Ainda dá tempo de garantir o seu</div>
+      <div class="k q2">Presente de Natal!</div>
+      <div class="k cta"><span>Venha até uma de nossas lojas</span></div>
+    </div>
+  </div>
+
+  <div class="scene" id="s-telas">
+    <div class="beat" id="b1"><div class="k sc" style="top:560px;font-size:200px">Bom dia!</div><div class="k cap" style="top:860px;font-size:48px">HOJE É</div>
+      <div class="k big" style="top:930px;font-size:150px">VÉSPERA<br>DE NATAL</div></div>
+    <div class="beat" id="b2"><div class="k" style="top:560px;font-weight:600;font-size:56px;color:#FFE7DF">Nossas lojas estão</div>
+      <div class="k big" style="top:640px;font-size:170px">ABERTAS<br>HOJE</div><div class="k" id="tCit" style="top:1050px;left:60px;right:60px;font-weight:600;font-size:42px;line-height:1.7;color:#fff"></div></div>
+    <div class="beat" id="b3"><div class="k" style="top:560px;font-weight:700;font-size:60px">Ainda dá tempo de<br>garantir o seu</div>
+      <div class="k sc" style="top:745px;font-size:135px">Presente de Natal!</div>
+      <div class="k" style="top:1060px"><span style="display:inline-block;padding:16px 44px 20px;border-radius:999px;border:2px solid #F3CF7E;font-weight:700;font-size:40px;box-shadow:0 0 18px rgba(255,190,100,.5);background:rgba(80,4,8,.45)">Venha até uma de nossas lojas</span></div></div>
+  </div>
+
+  <div class="scene" id="s-notificacoes">
+    <div id="lock" class="abs"><div class="d">quarta-feira, 24 de dezembro</div><div class="h">08:00</div></div>
+    <div id="nts"></div>
+  </div>
+
+  <i class="orn" style="left:70px;top:1640px;width:120px;height:120px;z-index:19"></i>
+  <i class="orn" style="left:180px;top:1712px;width:70px;height:70px;z-index:19"></i>
+  <i class="orn" style="left:900px;top:1620px;width:130px;height:130px;z-index:19"></i>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+const MODE = new URLSearchParams(location.search).get("mode") || "cartao";
+$("#s-" + MODE).style.display = "block";
+window.ready = window.ready.then(() => document.fonts.load('100px "GV"'));
+const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 6);
+const PIN = c => `<svg class="pin" viewBox="0 0 30 40"><path d="M15 0C6.7 0 0 6.7 0 15c0 11 15 25 15 25s15-14 15-25C30 6.7 23.3 0 15 0z" fill="${c}"/><circle cx="15" cy="15" r="6" fill="${c === '#F3CF7E' ? '#7A0A12' : '#FBF4E6'}"/></svg>`;
+const CITIES = ["Goiânia", "Aparecida de Goiânia", "Caldas Novas", "Bela Vista", "Pontalina"];
+const cityHTML = col => CITIES.map((c, i) => `<span class="ct" style="display:inline-block;margin:0 14px;white-space:nowrap">${PIN(col)}${c}</span>${i === 1 ? "<br>" : ""}`).join("");
+$("#cCit").innerHTML = cityHTML("#B3121C"); $("#tCit").innerHTML = cityHTML("#F3CF7E");
+const NT = [["Bom dia! ☀️ Hoje é <b>véspera de Natal</b> 🎄", "agora"], ["🏬 Nossas lojas estão <b>abertas hoje</b>", "agora"],
+  ["📍 Goiânia · Aparecida de Goiânia · Caldas Novas · Bela Vista · Pontalina", "agora"], ["🎁 Ainda dá tempo de garantir o seu <b>Presente de Natal!</b> Venha até uma de nossas lojas", "agora"]];
+NT.forEach(([m, w], i) => { const d = document.createElement("div"); d.className = "nt"; d.innerHTML = `<div class="ic"><img src="assets/logo-caldas-mono.png"></div><div class="hd">Caldas Celulares<i>${w}</i></div><div class="ms">${m}</div>`; $("#nts").appendChild(d); });
+const DUR = { cartao: 9, telas: 10.5, notificacoes: 9.5 }[MODE];
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+const fadeUp = (el, t, t0, dy = 30) => { const y = easeOutCubic(prog(t, t0, t0 + .5)); el.style.opacity = y; el.style.translate = `0 ${lerp(dy, 0, y)}px`; };
+const NT_T = [1.4, 2.8, 4.2, 5.6], NT_Y = [700, 900, 1100, 1330];
+window.SFX_EVENTS = [{ type: "chime", t: .4 }, ...({
+  cartao: [{ type: "whoosh", t: .6 }, { type: "chime", t: 1.6 }, { type: "pop", t: 3.0 }, { type: "chime", t: 5.2 }],
+  telas: [{ type: "chime", t: .8 }, { type: "whoosh", t: 3.3 }, { type: "pop", t: 3.8 }, { type: "whoosh", t: 6.6 }, { type: "chime", t: 7.2 }],
+  notificacoes: NT_T.map(t => ({ type: "pop", t }))
+})[MODE]];
+window.render = async function (t) {
+  bokehAt(bk, t);
+  const a = easeOutCubic(prog(t, .05, .6));
+  $("#top").style.opacity = a; $("#top .arc").style.transform = `scaleX(${easeOutCubic(prog(t, .3, 1))})`;
+  $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${easeOutCubic(prog(t, .4, 1.1))})`;
+  if (MODE === "cartao") {
+    const c = easeOutBack(prog(t, .4, 1.1), 1.3); $("#card").style.opacity = clamp(prog(t, .4, .6) * 3); $("#card").style.transform = `translateY(${lerp(260, 0, c)}px) rotate(${lerp(-4, 0, c)}deg)`;
+    wipe($("#card .bd"), easeInOut(prog(t, 1.0, 2.0)));
+    fadeUp($("#card .ves"), t, 1.9); $$("#card .ln").forEach((l, i) => l.style.transform = `scaleX(${easeOutCubic(prog(t, 2.1 + i * 2.6, 2.6 + i * 2.6))})`);
+    fadeUp($("#card .op1"), t, 2.6); { const k = easeOutBack(prog(t, 3.0, 3.5), 1.8); $("#card .op2").style.opacity = clamp(prog(t, 3.0, 3.2) * 3); $("#card .op2").style.transform = `scale(${lerp(.6, 1, k)})`; }
+    $$("#cCit .ct").forEach((s, i) => fadeUp(s, t, 3.8 + i * .15, 20));
+    fadeUp($("#card .q1"), t, 5.0); wipe($("#card .q2"), easeInOut(prog(t, 5.3, 6.4))); fadeUp($("#card .cta"), t, 6.5);
+  }
+  if (MODE === "telas") {
+    const B = [[.3, 3.3], [3.3, 6.6], [6.6, 99]];
+    $$(".beat").forEach((b, i) => { const [s, e] = B[i], inn = easeOutCubic(prog(t, s, s + .5)), out = easeInOut(prog(t, e - .1, e + .3));
+      b.style.opacity = inn * (1 - out); b.style.transform = `translateY(${lerp(80, 0, inn) - 80 * out}px)`; });
+    wipe($("#b1 .sc"), easeInOut(prog(t, .5, 1.5))); fadeUp($("#b1 .cap"), t, 1.5); { const k = easeOutBack(prog(t, 1.8, 2.3), 1.7); $("#b1 .big").style.transform = `scale(${lerp(.6, 1, k)})`; $("#b1 .big").style.opacity = clamp(prog(t, 1.8, 2) * 3); }
+    fadeUp($("#b2 .k"), t, 3.5); { const k = easeOutBack(prog(t, 3.8, 4.3), 1.7); $("#b2 .big").style.transform = `scale(${lerp(.6, 1, k)})`; $("#b2 .big").style.opacity = clamp(prog(t, 3.8, 4) * 3); }
+    $$("#tCit .ct").forEach((s, i) => fadeUp(s, t, 4.6 + i * .15, 20));
+    fadeUp($("#b3 .k"), t, 6.8); wipe($("#b3 .sc"), easeInOut(prog(t, 7.2, 8.3))); fadeUp($$("#b3 .k")[2], t, 8.4);
+  }
+  if (MODE === "notificacoes") {
+    fadeUp($("#lock"), t, .3, -30);
+    $$(".nt").forEach((n, i) => { const k = easeOutBack(prog(t, NT_T[i], NT_T[i] + .5), 1.3); n.style.top = NT_Y[i] + "px"; n.style.opacity = clamp(prog(t, NT_T[i], NT_T[i] + .2) * 3); n.style.transform = `translateY(${lerp(-60, 0, k)}px) scale(${lerp(.92, 1, k)})`; });
+  }
+};
+</script></body></html>
