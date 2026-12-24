@@ -32,3 +32,4 @@ recortados das artes da campanha.
 - **Story 24/12 — véspera** (`contagem-01.html` → `story-bom-dia-vespera-natal.mp4`): "Bom dia!" + "Falta 1 dia para o Natal" + selo "É AMANHÃ!" + "Ainda dá tempo de garantir o seu Presente!".
 - Véspera, opção B (`contagem-01-b.html` → `story-bom-dia-vespera-natal-b.mp4`): a contagem para no 1 e vira "O NATAL É AMANHÃ!" + "Feliz véspera!".
 - Véspera, opção C (`contagem-01-c.html` → `story-bom-dia-vespera-natal-c.mp4`): "24 · 12" + "Feliz véspera de Natal" + selo "AMANHÃ É NATAL".
+- Véspera, novas opções (`vespera.html?mode=calendario|etiqueta|relogio` → `story-vespera-<modo>.mp4`): calendário que vira do 23 para o 24, etiqueta de presente "Abrir em: amanhã!" e relógio chegando à meia-noite.
