@@ -34,3 +34,4 @@ recortados das artes da campanha.
 - Véspera, opção C (`contagem-01-c.html` → `story-bom-dia-vespera-natal-c.mp4`): "24 · 12" + "Feliz véspera de Natal" + selo "AMANHÃ É NATAL".
 - Véspera, novas opções (`vespera.html?mode=calendario|etiqueta|relogio` → `story-vespera-<modo>.mp4`): calendário que vira do 23 para o 24, etiqueta de presente "Abrir em: amanhã!" e relógio chegando à meia-noite.
 - Véspera, árvore de presentes (`arvore.html` → `story-vespera-arvore.mp4`, 10 s): celulares voam com rastro dourado, empilham-se sobre caixas de presente formando uma árvore, estrela no topo + "Feliz véspera de Natal!".
+- Véspera, mais opções (`vespera2.html?mode=presente|pedestais|globo` → `story-vespera-<modo>.mp4`, 9 s): presente que se abre com o iPhone 15; cometa dourado iluminando 3 aparelhos em pedestais; globo de neve com o Galaxy A57.

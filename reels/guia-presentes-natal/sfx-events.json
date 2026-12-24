@@ -1,5 +1,5 @@
 {
- "duration": 10,
+ "duration": 9,
  "events": [
   {
    "type": "chime",
@@ -10,60 +10,12 @@
    "t": 1
   },
   {
-   "type": "whoosh",
-   "t": 1.55
-  },
-  {
-   "type": "whoosh",
-   "t": 2.1
-  },
-  {
-   "type": "whoosh",
-   "t": 2.6500000000000004
-  },
-  {
-   "type": "whoosh",
-   "t": 3.2
-  },
-  {
-   "type": "whoosh",
-   "t": 3.75
-  },
-  {
-   "type": "land",
-   "t": 1.75
-  },
-  {
-   "type": "land",
-   "t": 2.3
-  },
-  {
-   "type": "land",
-   "t": 2.85
-  },
-  {
-   "type": "land",
-   "t": 3.4000000000000004
-  },
-  {
-   "type": "land",
-   "t": 3.95
-  },
-  {
-   "type": "land",
-   "t": 4.5
-  },
-  {
    "type": "chime",
-   "t": 5.2
-  },
-  {
-   "type": "pop",
-   "t": 5.2
+   "t": 1.8
   },
   {
    "type": "whoosh",
-   "t": 7
+   "t": 5
   }
  ]
 }
