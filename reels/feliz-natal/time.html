@@ -52,21 +52,25 @@
 <script>
 window.ready = window.ready.then(() => Promise.all([document.fonts.load('italic 400 100px "DMS"'), ...[...document.images].map(i => i.decode().catch(() => {}))]));
 const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 5);
-const ORDER = [1, 3, 4, 6, 5, 2], RATIO = { 1: 16 / 9, 3: 2576 / 2364, 6: 16 / 9 };
-const START = 4.6, STEP = 1.9, N = ORDER.length;
-const PILE_END = START + N * STEP, GRID = PILE_END + .2, END = GRID + 3.0, DUR = END + 6.5;
-const ROT = [-4, 3.5, -2.5, 4.5, -1.5, 2.5, -3], OFF = [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8], [-22, -14], [18, 10]];
+const ORDER = [8, 1, 10, 3, 13, 7, 4, 9, 6, 12, 5, 14, 11, 2, 15];
+const RATIO = { 1: 1.778, 2: .562, 3: 1.09, 4: .563, 5: .563, 6: 1.777, 7: .563, 8: .75, 9: 1.209, 10: .75, 11: .563, 12: .71, 13: .876, 14: .75, 15: .563 };
+const START = 4.6, STEP = 1.35, N = ORDER.length;
+const PILE_END = START + N * STEP, GRID = PILE_END + .2, END = GRID + 3.6, DUR = END + 6.5;
+const ROT = ORDER.map((_, i) => [-4, 3.5, -2.5, 4.5, -1.5, 2.5, -3][i % 7]), OFF = ORDER.map((_, i) => [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8], [-22, -14], [18, 10]][i % 7]);
 const cards = ORDER.map((k, i) => {
   const r = RATIO[k] || 1500 / 2667; let h = 1060, w = h * r; if (w > 820) { w = 820; h = w / r; }
   const d = document.createElement("div"); d.className = "card"; d.style.width = w + "px"; d.style.height = h + "px";
-  d.innerHTML = `<img src="assets/fotos/cliente-0${k}.jpg">`; $("#cards").appendChild(d); return { el: d, w, h, r };
+  d.innerHTML = `<img src="assets/fotos/cliente-${String(k).padStart(2, "0")}.jpg">`; $("#cards").appendChild(d); return { el: d, w, h, r };
 });
-// collage slots: 3 on top, the wide selfie in the middle, 3 below, each sized by its own ratio
-const ROWS = [[2, 4, 5], [0], [1, 3]], RH = [440, 330, 340], RY = [560, 960, 1335], GAP = 28;
-ROWS.forEach((row, ri) => {
-  const ws = row.map(i => RH[ri] * cards[i].r), tot = ws.reduce((a, b) => a + b, 0) + GAP * (row.length - 1);
-  let x = 540 - tot / 2; row.forEach((i, j) => { cards[i].gx = x + ws[j] / 2; cards[i].gy = RY[ri]; cards[i].gs = RH[ri] / cards[i].h; x += ws[j] + GAP; });
-});
+// collage: justified rows (like a photo wall), all photos whole, scaled to fit the free area
+{ const W = 960, GAP = 18, TOP = 330, BOT = 1600, TARGET = 380; const rows = []; let cur = [];
+  cards.forEach((c, i) => { cur.push(i); const w = cur.reduce((a, k) => a + cards[k].r * TARGET, 0) + GAP * (cur.length - 1); if (w >= W) { rows.push(cur); cur = []; } });
+  if (cur.length) rows.push(cur);
+  const rh = rows.map((row, ri) => { const sum = row.reduce((a, k) => a + cards[k].r, 0), full = (W - GAP * (row.length - 1)) / sum; return ri === rows.length - 1 ? Math.min(full, TARGET) : full; });
+  const totH = rh.reduce((a, b) => a + b, 0) + GAP * (rows.length - 1), k = Math.min(1, (BOT - TOP) / totH);
+  let y = TOP + ((BOT - TOP) - totH * k) / 2;
+  rows.forEach((row, ri) => { const h = rh[ri] * k, ws = row.map(i => cards[i].r * h), tot = ws.reduce((a, b) => a + b, 0) + GAP * k * (row.length - 1);
+    let x = 540 - tot / 2; row.forEach((i, j) => { cards[i].gx = x + ws[j] / 2; cards[i].gy = y + h / 2; cards[i].gs = h / cards[i].h; x += ws[j] + GAP * k; }); y += h + GAP * k; }); }
 const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
 window.SFX_EVENTS = [{ type: "chime", t: .9 }, ...ORDER.map((_, i) => ({ type: "land", t: START + i * STEP + .35 })), { type: "whoosh", t: GRID - .1 }, { type: "chime", t: END + .5 }];
 window.render = async function (t) {
