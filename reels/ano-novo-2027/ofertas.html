@@ -39,8 +39,9 @@
   #e1 { left: 60px; right: 60px; top: 730px; text-align: center; font-weight: 700; font-size: 60px; line-height: 1.15; color: #fff; }
   #e2 { left: 0; right: 0; top: 830px; text-align: center; font-family: "BOD"; font-style: italic; font-weight: 600; font-size: 140px; line-height: 1.1; }
   #el { top: 1050px; width: 520px; margin-left: -260px; }
-  #e3 { left: 0; right: 0; top: 1110px; text-align: center; }
-  #e3 span { display: inline-block; padding: 18px 44px 22px; border-radius: 999px; border: 2px solid #E7C77E; font-weight: 700; font-size: 38px; color: #fff; background: rgba(20,15,8,.5); }
+  #e3 { left: 40px; right: 40px; top: 1110px; text-align: center; line-height: 1.7; }
+  .city { display: inline-block; margin: 0 14px; font-weight: 600; font-size: 38px; color: #fff; white-space: nowrap; }
+  .city svg { width: 30px; height: 40px; vertical-align: -8px; margin-right: 8px; }
   #fine { left: 40px; right: 40px; top: 1752px; white-space: nowrap; font-size: 21px !important; text-align: center; font-weight: 500; font-size: 24px; color: rgba(243,234,219,.6); }
   #logo { left: 50%; top: 1800px; width: 300px; margin-left: -150px; }
 </style></head><body>
@@ -65,7 +66,7 @@
     <div id="e1" class="abs">Venha até uma de nossas lojas e</div>
     <div id="e2" class="abs gold-t">garanta o seu!</div>
     <i id="el" class="ln"></i>
-    <div id="e3" class="abs"><span>24x no boleto · 12x sem juros no cartão</span></div>
+    <div id="e3" class="abs"></div>
   </div>
   <div id="fine" class="abs">Valores no plano indicado. Boleto sujeito a análise de crédito. Consulte condições em loja.</div>
   <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
@@ -89,6 +90,9 @@ P.forEach((p, i) => {
   $("#dots").insertAdjacentHTML("beforeend", "<i></i>");
 });
 window.SFX_EVENTS = [{ type: "chime", t: .5 }, ...P.map(p => ({ type: "whoosh", t: p.t0 - .1 })), { type: "impact", t: B0 + .5 }, { type: "chime", t: E0 + .3 }];
+const PIN = '<svg viewBox="0 0 30 40"><path d="M15 0C6.7 0 0 6.7 0 15c0 11 15 25 15 25s15-14 15-25C30 6.7 23.3 0 15 0z" fill="#E7C77E"/><circle cx="15" cy="15" r="6" fill="#15110B"/></svg>';
+["Goiânia", "Aparecida de Goiânia", "Caldas Novas", "Bela Vista", "Pontalina"].forEach((c, i) => {
+  const sp = document.createElement("span"); sp.className = "city"; sp.innerHTML = PIN + c; $("#e3").appendChild(sp); if (i === 1) $("#e3").appendChild(document.createElement("br")); });
 const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
 window.render = async function (t) {
   bokehAt(bk, t);
@@ -125,7 +129,7 @@ window.render = async function (t) {
   $("#e1").style.transform = `translateY(${lerp(30, 0, e)}px)`;
   wipe($("#e2"), easeInOut(prog(t, E0 + .4, E0 + 1.2)));
   $("#el").style.transform = `scaleX(${easeOutCubic(prog(t, E0 + 1.0, E0 + 1.7))})`;
-  $("#e3").style.opacity = easeOutCubic(prog(t, E0 + 1.3, E0 + 1.9));
+  $$(".city").forEach((c, i) => { const k = easeOutBack(prog(t, E0 + 1.3 + i * .15, E0 + 1.75 + i * .15), 2); c.style.opacity = clamp(prog(t, E0 + 1.3 + i * .15, E0 + 1.5 + i * .15) * 4); c.style.transform = `scale(${lerp(.5, 1, k)})`; });
   $("#fine").style.opacity = t >= E0 ? e * .9 : ((onCards || t >= B0) ? .9 : 0);
 };
 </script></body></html>
