@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Enquete: qual vai ser o seu celular em 2027?</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  @font-face { font-family: "DMS"; font-style: italic; src: url(assets/fonts/dm-serif-display-latin-400-italic.woff2); }
+  html, body { width: 1080px; height: 1920px; }
+  #stage { background: radial-gradient(900px 1100px at 50% 40%, #2B2418 0%, #15110B 50%, #070604 100%); }
+  .gold-t { background: linear-gradient(180deg, #FFF6D6 0%, #F3D48A 35%, #D3A14B 70%, #9C6C22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ln { position: absolute; left: 50%; height: 2px; background: linear-gradient(90deg, rgba(231,199,126,0), #E7C77E 30%, #FFF2CC 50%, #E7C77E 70%, rgba(231,199,126,0)); }
+  #yr { left: 0; right: 0; top: 150px; text-align: center; font-weight: 600; font-size: 34px; letter-spacing: .5em; color: #E7C77E; padding-left: .5em; }
+  #q1 { left: 60px; right: 60px; top: 270px; text-align: center; font-weight: 700; font-size: 66px; line-height: 1.15; color: #fff; }
+  #q2 { left: 0; right: 0; top: 430px; text-align: center; font-family: "DMS"; font-style: italic; font-size: 190px; line-height: 1; }
+  #ql { top: 660px; width: 460px; margin-left: -230px; }
+  .opt { position: absolute; top: 720px; width: 320px; text-align: center; }
+  .opt .glow { position: absolute; left: -40px; top: 40px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(231,190,110,.28), rgba(231,190,110,0) 65%); }
+  .opt img { position: relative; display: block; margin: 0 auto; height: 470px; max-width: 320px; object-fit: contain; filter: drop-shadow(0 26px 34px rgba(0,0,0,.6)); }
+  .opt .br { margin-top: 26px; font-weight: 600; font-size: 24px; letter-spacing: .35em; color: #E7C77E; padding-left: .35em; }
+  .opt .nm { margin-top: 6px; font-weight: 800; font-size: 46px; color: #fff; }
+  #vote { left: 0; right: 0; top: 1390px; text-align: center; font-weight: 600; font-size: 34px; letter-spacing: .3em; color: #E7C77E; padding-left: .3em; }
+  #logo { left: 50%; top: 1790px; width: 320px; margin-left: -160px; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div>
+  <div id="yr" class="abs">2 0 2 7</div>
+  <div id="q1" class="abs">Qual vai ser o seu celular em</div>
+  <div id="q2" class="abs gold-t">2027?</div>
+  <i id="ql" class="ln"></i>
+  <div id="opts"></div>
+  <div id="vote" class="abs">VOTE AQUI ↓</div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+window.ready = window.ready.then(() => document.fonts.load('italic 100px "DMS"'));
+const O = [{ img: "iphone15", br: "APPLE", nm: "iPhone 15" }, { img: "a17", br: "SAMSUNG", nm: "Galaxy A17" }, { img: "g67", br: "MOTOROLA", nm: "Moto G67" }];
+const DUR = 6;
+const bk = makeBokeh($("#bokeh"), 50, 1080, 1920, 23);
+O.forEach((o, i) => { const d = document.createElement("div"); d.className = "opt"; d.style.left = (30 + i * 345) + "px";
+  d.innerHTML = `<i class="glow"></i><img src="assets/phones/${o.img}.png" alt=""><div class="br">${o.br}</div><div class="nm">${o.nm}</div>`; $("#opts").appendChild(d); o.el = d; });
+window.SFX_EVENTS = [{ type: "chime", t: .5 }, ...O.map((o, i) => ({ type: "pop", t: 1.4 + i * .3 }))];
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+window.render = async function (t) {
+  bokehAt(bk, t);
+  const a = easeOutCubic(prog(t, .1, .8));
+  $("#yr").style.opacity = a; $("#logo").style.opacity = a;
+  const q = easeOutCubic(prog(t, .2, .8)); $("#q1").style.opacity = q; $("#q1").style.transform = `translateY(${lerp(30, 0, q)}px)`;
+  wipe($("#q2"), easeInOut(prog(t, .6, 1.3)));
+  $("#ql").style.transform = `scaleX(${easeOutCubic(prog(t, 1.0, 1.7))})`;
+  O.forEach((o, i) => { const k = easeOutBack(prog(t, 1.4 + i * .3, 1.95 + i * .3), 1.3);
+    o.el.style.opacity = clamp(k * 1.5); o.el.style.transform = `translateY(${lerp(80, 0, k) + 6 * Math.sin(t * 1.5 + i)}px)`; });
+  const v = easeOutCubic(prog(t, 2.6, 3.2)); $("#vote").style.opacity = v * (.75 + .25 * Math.sin(t * 4)); $("#vote").style.transform = `translateY(${lerp(20, 0, v)}px)`;
+};
+</script></body></html>
