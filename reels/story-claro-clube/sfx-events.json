@@ -1,0 +1,48 @@
+{
+ "duration": 15,
+ "events": [
+  {
+   "type": "impact",
+   "t": 0.1
+  },
+  {
+   "type": "whoosh",
+   "t": 2.7
+  },
+  {
+   "type": "whoosh",
+   "t": 7.1000000000000005
+  },
+  {
+   "type": "whoosh",
+   "t": 10.7
+  },
+  {
+   "type": "ticks",
+   "t": 0.8999999999999999,
+   "dur": 0.7
+  },
+  {
+   "type": "chime",
+   "t": 1.6
+  },
+  {
+   "type": "ticks",
+   "t": 3.6,
+   "dur": 0.7
+  },
+  {
+   "type": "chime",
+   "t": 4.3
+  },
+  {
+   "type": "ticks",
+   "t": 4.2,
+   "dur": 0.7
+  },
+  {
+   "type": "chime",
+   "t": 4.9
+  }
+ ]
+}

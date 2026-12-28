@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Claro clube — desconto em smartphones</title>
+<style>
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(800px 800px at 50% 42%, #E8302C 0%, #C1141A 40%, #860A0F 75%, #4E0508 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .sc { inset: 0; }
+  #logo { left: 50%; top: 70px; width: 380px; margin-left: -190px; z-index: 50; }
+  .kick { display: inline-block; background: #fff; color: #C1141A; font-weight: 900; font-size: 30px; letter-spacing: .16em; padding: 12px 28px; border-radius: 999px; }
+  .h { left: 60px; right: 60px; text-align: center; font-weight: 900; letter-spacing: -0.045em; line-height: .98; }
+  .h .y { color: #FFD45E; }
+  .p { left: 70px; right: 70px; text-align: center; font-weight: 700; font-size: 40px; line-height: 1.2; color: #FFE5DF; }
+  .p b { color: #fff; font-weight: 900; }
+  /* "Claro clube" wordmark */
+  .cc { display: inline-flex; align-items: baseline; gap: .18em; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+  .cc .c { position: relative; padding-right: .45em; }
+  .cc .c i { position: absolute; background: currentColor; border-radius: .04em; }
+  .cc .c i.v { right: .41em; top: -.05em; width: .075em; height: .26em; } .cc .c i.d { right: .17em; top: 0; width: .075em; height: .28em; transform: rotate(40deg); } .cc .c i.hh { right: 0; top: .44em; width: .28em; height: .075em; }
+  .cc .w { font-weight: 700; }
+  /* membership cards */
+  .card { width: 860px; height: 400px; border-radius: 40px; padding: 40px 50px; overflow: hidden; box-shadow: 0 40px 70px -26px rgba(0,0,0,.6); }
+  .card.ouro { background: linear-gradient(135deg, #FFE7A0 0%, #E8B33D 35%, #C98A18 70%, #F5D27A 100%); color: #5A3A00; }
+  .card.rubi { background: linear-gradient(135deg, #FF6B6B 0%, #D3141C 35%, #8E0B10 75%, #E0383C 100%); color: #fff; }
+  .card .top { display: flex; justify-content: space-between; align-items: center; font-size: 34px; }
+  .card .tier { font-weight: 900; font-size: 30px; letter-spacing: .3em; opacity: .9; }
+  .card .val { margin-top: 30px; display: flex; align-items: flex-start; gap: 10px; line-height: .9; }
+  .card .val .rs { font-weight: 900; font-size: 64px; margin-top: 18px; }
+  .card .val .n { font-weight: 900; font-size: 190px; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+  .card .val .tx { font-weight: 800; font-size: 34px; line-height: 1.15; margin: 34px 0 0 18px; }
+  .card .chip { position: absolute; right: 50px; bottom: 44px; width: 90px; height: 66px; border-radius: 12px; background: linear-gradient(135deg, #fff6d6, #c9a35a); opacity: .85; }
+  .card .shine { position: absolute; top: -50%; left: -30%; width: 160px; height: 200%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)); transform: rotate(20deg); }
+  /* equation */
+  .eq { left: 60px; right: 60px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+  .eq .b { background: #fff; color: #9E1016; font-weight: 900; font-size: 46px; padding: 30px 34px; border-radius: 28px; box-shadow: 0 20px 40px -14px rgba(0,0,0,.5); }
+  .eq .op { width: 72px; height: 72px; border-radius: 50%; background: rgba(255,255,255,.18); border: 3px solid rgba(255,255,255,.7); display: grid; place-items: center; font-weight: 900; font-size: 46px; }
+  .eq .res { background: linear-gradient(160deg, #F0302F, #8E0B10); border: 4px solid #fff; color: #fff; font-size: 52px; padding: 26px 34px; border-radius: 28px; }
+  .note { left: 0; right: 0; text-align: center; font-weight: 700; font-size: 30px; color: #FFD9D2; }
+  /* checklist */
+  .ck { left: 110px; right: 110px; }
+  .ck .r { display: flex; align-items: center; gap: 30px; background: #fff; color: #2A1012; border-radius: 30px; padding: 30px 36px; margin-bottom: 26px; font-weight: 900; font-size: 50px; box-shadow: 0 20px 40px -16px rgba(0,0,0,.5); }
+  .ck .r .bx { flex: none; width: 76px; height: 76px; border-radius: 20px; border: 6px solid #C1141A; position: relative; }
+  .ck .r .bx i { position: absolute; inset: -6px; border-radius: 20px; background: #C1141A; }
+  .ck .r .bx svg { position: absolute; inset: 6px; } .ck .r .bx path { fill: none; stroke: #fff; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 80; }
+  .ck .r small { display: block; font-weight: 700; font-size: 28px; color: #8C7E7C; margin-top: 4px; }
+  /* price tag */
+  .tag { width: 450px; height: 330px; border-radius: 40px 40px 40px 40px; position: relative; transform-origin: 50% -120px; }
+  .tag .hole { position: absolute; left: 50%; top: 34px; width: 46px; height: 46px; margin-left: -23px; border-radius: 50%; background: #6a070b; box-shadow: inset 0 4px 8px rgba(0,0,0,.5); }
+  .tag .str { position: absolute; left: 50%; top: -170px; width: 4px; height: 210px; margin-left: -2px; background: #FFE9B5; }
+  .tag .v { position: absolute; left: 0; right: 0; top: 96px; text-align: center; font-weight: 900; line-height: .9; }
+  .tag .v .rs { font-size: 60px; vertical-align: 80px; margin-right: 6px; }
+  .tag .v .n { font-size: 150px; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+  .tag .l { position: absolute; left: 0; right: 0; bottom: 32px; text-align: center; font-size: 34px; }
+  .tag.ouro { background: linear-gradient(135deg, #FFE7A0, #E8B33D 45%, #C98A18); color: #5A3A00; }
+  .tag.rubi { background: linear-gradient(135deg, #FF6B6B, #D3141C 45%, #8E0B10); color: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.6); }
+  #fine { left: 50px; right: 50px; bottom: 40px; text-align: center; font-weight: 600; font-size: 24px; color: #FFCFC6; z-index: 50; }
+  .cta { left: 0; right: 0; margin: 0 auto; width: max-content; background: #fff; color: #C1141A; font-weight: 900; font-size: 46px; padding: 22px 44px; border-radius: 999px; box-shadow: 0 20px 40px -14px rgba(0,0,0,.5); }
+</style></head><body>
+<div id="stage">
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
+  <div id="scenes"></div>
+  <div id="fine" class="abs">Benefício para clientes pessoa física das categorias Ouro e Rubi do Claro clube que também são Claro Multi. Consulte condições.</div>
+</div>
+<script src="base.js"></script>
+<script>
+const MODE = new URLSearchParams(location.search).get("mode") || "cartoes";
+const CC = (sz, col) => `<span class="cc" style="font-size:${sz}px;color:${col || "inherit"}"><span class="c">Claro<i class="v"></i><i class="d"></i><i class="hh"></i></span><span class="w">clube</span></span>`;
+const EQ = top => `<div class="abs eq" style="top:${top}px" data-t=".2"><div class="b">Móvel</div><div class="op">+</div><div class="b">Residencial</div><div class="op">=</div><div class="b res">Claro<br>multi</div></div>
+  <div class="abs note" style="top:${top + 210}px" data-t=".8">produtos ativos e na mesma fatura</div>`;
+const END = `<div class="abs h" style="top:600px;font-size:96px" data-t=".1">Venha até uma de nossas lojas e <span class="y">use o seu desconto!</span></div>
+  <div class="abs" style="left:0;right:0;top:1010px;text-align:center" data-t=".5">${CC(84)}</div>
+  <div class="abs cta" style="top:1200px" data-t=".9" data-fx="pop">Consulte sua categoria na loja</div>`;
+const CARD = (tier, val) => `<div class="card ${tier}"><div class="top">${CC(46)}<span class="tier">${tier.toUpperCase()}</span></div>
+  <div class="val"><span class="rs">R$</span><span class="n" data-count="${val}">${val}</span><span class="tx">de desconto<br>no smartphone</span></div><div class="chip"></div><i class="shine"></i></div>`;
+const TAG = (tier, val, lab) => `<div class="tag ${tier}"><div class="str"></div><div class="hole"></div><div class="v"><span class="rs">R$</span><span class="n" data-count="${val}">${val}</span></div><div class="l"><b>${lab}</b></div></div>`;
+
+const SCENES = {
+  cartoes: [
+    { d: 3.2, html: `<div class="abs" style="left:0;right:0;top:520px;text-align:center" data-t=".1" data-fx="pop"><span class="kick">NOVO BENEFÍCIO</span></div>
+      <div class="abs h" style="top:620px;font-size:108px" data-t=".3">Desconto no seu <span class="y">smartphone novo</span> com o</div>
+      <div class="abs" style="left:0;right:0;top:1000px;text-align:center" data-t=".8" data-fx="pop">${CC(120)}</div>` },
+    { d: 4.6, html: `<div class="abs h" style="top:300px;font-size:70px" data-t=".1">Quanto maior a categoria, <span class="y">maior o desconto</span></div>
+      <div class="abs" style="left:110px;top:560px" data-t=".4" data-fx="left">${CARD("ouro", 100)}</div>
+      <div class="abs" style="left:110px;top:1010px" data-t="1.4" data-fx="right">${CARD("rubi", 500)}</div>
+      <div class="abs p" style="top:1470px" data-t="2.2">para clientes <b>Multi</b> das categorias Ouro e Rubi</div>` },
+    { d: 3.6, html: `<div class="abs h" style="top:520px;font-size:82px" data-t=".1">Quem tem <span class="y">direito?</span></div>${EQ(800)}` },
+    { d: 4.0, html: END },
+  ],
+  checklist: [
+    { d: 2.8, html: `<div class="abs h" style="top:640px;font-size:120px" data-t=".1">Você é cliente <span class="y">Claro?</span></div>
+      <div class="abs p" style="top:960px;font-size:48px" data-t=".7">Então confira se você já tem <b>desconto no seu próximo smartphone</b> 👇</div>` },
+    { d: 4.6, html: `<div class="abs h" style="top:300px;font-size:76px" data-t=".1">Faça o <span class="y">check-list:</span></div>
+      <div class="abs ck" style="top:520px">
+        <div class="r" data-tick="1.0"><div class="bx"><i></i><svg viewBox="0 0 62 62"><path d="M14 32 L27 44 L48 19"/></svg></div><div>Tenho Claro móvel</div></div>
+        <div class="r" data-tick="1.7"><div class="bx"><i></i><svg viewBox="0 0 62 62"><path d="M14 32 L27 44 L48 19"/></svg></div><div>Tenho Claro residencial<small>internet, TV ou fixo</small></div></div>
+        <div class="r" data-tick="2.4"><div class="bx"><i></i><svg viewBox="0 0 62 62"><path d="M14 32 L27 44 L48 19"/></svg></div><div>Na mesma fatura<small>sou Claro multi</small></div></div>
+        <div class="r" data-tick="3.1"><div class="bx"><i></i><svg viewBox="0 0 62 62"><path d="M14 32 L27 44 L48 19"/></svg></div><div>Categoria Ouro ou Rubi<small>no Claro clube</small></div></div>
+      </div>` },
+    { d: 4.2, html: `<div class="abs h" style="top:300px;font-size:84px" data-t=".1">Marcou tudo? <span class="y">Você ganha:</span></div>
+      <div class="abs" style="left:110px;top:560px" data-t=".5" data-fx="left">${CARD("ouro", 100)}</div>
+      <div class="abs" style="left:110px;top:1010px" data-t="1.3" data-fx="right">${CARD("rubi", 500)}</div>` },
+    { d: 4.0, html: END },
+  ],
+  etiquetas: [
+    { d: 3.0, html: `<div class="abs h" style="top:600px;font-size:112px" data-t=".1">Seu smartphone <span class="y">com desconto</span> de até</div>
+      <div class="abs h" style="top:960px;font-size:230px" data-t=".7" data-fx="pop"><span class="y">R$ <span data-count="500">500</span></span></div>` },
+    { d: 4.4, html: `<div class="abs" style="left:0;right:0;top:250px;text-align:center" data-t=".1">${CC(90)}</div>
+      <div class="abs" style="left:60px;top:760px" data-t=".4" data-fx="swing">${TAG("ouro", 100, "Categoria Ouro")}</div>
+      <div class="abs" style="left:570px;top:760px" data-t="1.0" data-fx="swing">${TAG("rubi", 500, "Categoria Rubi")}</div>
+      <div class="abs p" style="top:1200px" data-t="1.8">de desconto na compra do seu <b>smartphone</b></div>` },
+    { d: 3.6, html: `<div class="abs h" style="top:520px;font-size:82px" data-t=".1">Para clientes <span class="y">Claro multi</span></div>${EQ(800)}` },
+    { d: 4.0, html: END },
+  ],
+}[MODE];
+
+let acc = 0;
+const scenes = SCENES.map(s => { const el = document.createElement("div"); el.className = "sc abs"; el.innerHTML = s.html; $("#scenes").appendChild(el);
+  const o = { el, a: acc, b: acc + s.d, items: [...el.querySelectorAll("[data-t]")], ticks: [...el.querySelectorAll("[data-tick]")], counts: [...el.querySelectorAll("[data-count]")] }; acc += s.d; return o; });
+const DUR = +acc.toFixed(1);
+const ev = [{ type: "impact", t: .1 }];
+scenes.slice(1).forEach(s => ev.push({ type: "whoosh", t: s.a - .3 }));
+scenes.forEach(s => { s.ticks.forEach(r => ev.push({ type: "click", t: s.a + +r.dataset.tick })); s.counts.forEach(c => { const it = c.closest("[data-t]"); ev.push({ type: "ticks", t: s.a + +it.dataset.t + .2, dur: .7 }, { type: "chime", t: s.a + +it.dataset.t + .9 }); }); });
+window.SFX_EVENTS = ev;
+
+window.render = function (t) {
+  scenes.forEach((s, i) => {
+    const last = i === scenes.length - 1, on = t >= s.a - .01 && t < (last ? 1e9 : s.b + .02);
+    s.el.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const out = last ? 0 : easeInOut(prog(t, s.b - .3, s.b)); s.el.style.opacity = 1 - out; s.el.style.transform = `translateY(${-70 * out}px)`;
+    s.items.forEach(el => {
+      const t0 = s.a + +el.dataset.t, fx = el.dataset.fx || "up";
+      const x = fx === "pop" ? easeOutBack(prog(t, t0, t0 + .45), 1.7) : fx === "swing" ? prog(t, t0, t0 + 1.2) : easeOutCubic(prog(t, t0, t0 + .5));
+      el.style.opacity = clamp((fx === "swing" ? prog(t, t0, t0 + .25) : x) * 1.4);
+      el.style.transform = { up: `translateY(${lerp(50, 0, x)}px)`, pop: `scale(${lerp(.5, 1, x)})`, left: `translateX(${lerp(-900, 0, x)}px) rotate(${lerp(-8, 0, x)}deg)`,
+        right: `translateX(${lerp(900, 0, x)}px) rotate(${lerp(8, 0, x)}deg)`, swing: `translateY(${lerp(-500, 0, easeOutCubic(clamp(x * 2.5)))}px) rotate(${14 * Math.exp(-x * 4) * Math.sin(x * 14)}deg)` }[fx];
+      const sh = el.querySelector(".shine"); if (sh) { const p = prog(t, t0 + .6, t0 + 1.4); sh.style.left = lerp(-30, 130, p) + "%"; sh.style.opacity = p > 0 && p < 1 ? 1 : 0; }
+    });
+    s.counts.forEach(c => { const it = c.closest("[data-t]"), t0 = s.a + +it.dataset.t + .2; c.textContent = Math.round(+c.dataset.count * easeOutCubic(prog(t, t0, t0 + .7))); });
+    s.ticks.forEach(r => { const t0 = s.a + +r.dataset.tick, x = easeOutBack(prog(t, t0, t0 + .3), 2.2), d = prog(t, t0 + .08, t0 + .35);
+      r.querySelector("i").style.transform = `scale(${clamp(x, 0, 1.3)})`; r.querySelector("path").style.strokeDashoffset = 80 * (1 - d);
+      const e = easeOutCubic(prog(t, s.a + .3 + r.parentNode.children.length * 0, s.a + .7)); r.style.opacity = 1; });
+    s.el.querySelectorAll(".ck .r").forEach((r, k) => { const e = easeOutCubic(prog(t, s.a + .3 + k * .12, s.a + .75 + k * .12)); r.style.opacity = e; r.style.transform = `translateX(${lerp(-200, 0, e)}px)`; });
+  });
+  $("#fine").style.opacity = easeOutCubic(prog(t, .3, .8));
+};
+</script></body></html>

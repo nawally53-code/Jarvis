@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Árvore de presentes (véspera)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  #floor { left: 0; right: 0; top: 1250px; height: 670px; background: linear-gradient(180deg, rgba(120,0,10,0), rgba(70,0,6,.55) 40%, rgba(40,0,4,.8));
+  }
+  #glow { left: 140px; top: 520px; width: 800px; height: 900px; background: radial-gradient(closest-side, rgba(255,120,90,.35), rgba(255,80,60,0)); }
+  #top { left: 0; right: 0; top: 52px; z-index: 30; }
+  #top .lock { font-size: 50px; }
+  #top .arc { top: 228px; width: 420px; margin-left: -210px; }
+  #title { left: 0; right: 0; top: 285px; text-align: center; font-size: 100px; z-index: 30; }
+  .box { position: absolute; border-radius: 8px; overflow: hidden; z-index: 10;
+    background: radial-gradient(circle at 20px 20px, rgba(230,190,110,.55) 0 3px, transparent 4px) 0 0 / 46px 46px,
+                linear-gradient(160deg, #1F5A3A, #0F3B25 60%, #0A2A1A);
+    box-shadow: inset 0 -16px 30px rgba(0,0,0,.35), 0 26px 40px -12px rgba(0,0,0,.7); }
+  .box::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 26px; margin-left: -13px; background: linear-gradient(90deg, #A9802F, #F3CF7E, #A9802F); }
+  .box::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22%; background: rgba(255,255,255,.06); border-bottom: 3px solid rgba(243,207,126,.55); }
+  .ph { position: absolute; z-index: 15; filter: drop-shadow(0 18px 22px rgba(0,0,0,.55)); transform-origin: 50% 100%; }
+  #sparks { left: 0; top: 0; z-index: 20; pointer-events: none; }
+  #star { left: 0; top: 0; width: 170px; height: 170px; z-index: 22; filter: drop-shadow(0 0 22px rgba(255,210,120,.95)) drop-shadow(0 0 50px rgba(255,180,90,.7)); }
+  #q { left: 60px; right: 60px; top: 1400px; text-align: center; font-weight: 700; font-size: 54px; line-height: 1.15; z-index: 30; }
+  #q span { color: #F7D27A; }
+  #cta { left: 0; right: 0; top: 1555px; text-align: center; z-index: 30; }
+  #cta span { display: inline-block; padding: 16px 44px 20px; border-radius: 999px; border: 2px solid #F3CF7E; font-weight: 700; font-size: 36px;
+    box-shadow: 0 0 18px rgba(255,190,100,.5); background: rgba(80,4,8,.55); }
+  #logo { left: 50%; top: 1700px; width: 380px; margin-left: -190px; z-index: 30; }
+  #logoArc { top: 1855px; width: 440px; margin-left: -220px; z-index: 30; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div><div id="floor" class="abs"></div><div id="glow" class="abs"></div>
+  <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="arc"></i></div>
+  <div id="title" class="abs sc">Feliz véspera de Natal!</div>
+  <div id="boxes"></div>
+  <div id="phones"></div>
+  <canvas id="sparks" class="abs" width="1080" height="1920"></canvas>
+  <svg id="star" class="abs" viewBox="-50 -50 100 100"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".5" stop-color="#F3CF7E"/><stop offset="1" stop-color="#C38A2E"/></linearGradient></defs>
+    <polygon fill="url(#sg)" points="0,-48 11,-15 46,-15 18,6 28,40 0,19 -28,40 -18,6 -46,-15 -11,-15"/></svg>
+  <div id="q" class="abs">Ainda dá tempo de garantir<br>o seu <span>Presente de Natal!</span></div>
+  <div id="cta" class="abs"><span>Venha até uma de nossas lojas e garanta o seu!</span></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+window.ready = window.ready.then(() => document.fonts.load('100px "GV"')).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+const DUR = 10;
+const bk = makeBokeh($("#bokeh"), 46, 1080, 1920, 7);
+// gift boxes: [left, top, width, height]
+const BOXES = [[355, 1110, 370, 250], [175, 1185, 230, 175], [690, 1165, 235, 195], [425, 1000, 230, 112]];
+BOXES.forEach(([x, y, w, h], i) => { const d = document.createElement("div"); d.className = "box"; Object.assign(d.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); $("#boxes").appendChild(d); });
+const boxEls = $$(".box");
+// phones fly in and stack into a tree: [file, centre x, bottom y, height, rotation, from x, from y]
+const PH = [["a17", 290, 1195, 250, -12, -300, 500], ["g37", 790, 1175, 250, 12, 1380, 600], ["iphone15", 540, 1010, 260, 0, -200, 1500],
+            ["a07", 405, 860, 220, -10, 1350, 1300], ["g67", 675, 850, 220, 10, -250, 900], ["a57", 540, 715, 210, 0, 1300, 300]];
+const T0 = 1.0, GAP = .55, FLY = .75;
+const phones = PH.map(([f, cx, by, h, r, fx, fy], i) => { const im = document.createElement("img"); im.className = "ph"; im.src = `assets/phones/${f}.png`; im.style.height = h + "px"; im.style.zIndex = 15 + i; $("#phones").appendChild(im);
+  return { im, cx, by, h, r, fx, fy, t0: T0 + i * GAP }; });
+const STAR_T = T0 + 5 * GAP + FLY + .15, SX = 540, SY = 440;
+const ctx = $("#sparks").getContext("2d");
+// quadratic path from (fx,fy) via a lifted control point to the landing spot (cx, by - h/2)
+function pathPt(p, k) { const ex = p.cx, ey = p.by - p.h / 2, mx = (p.fx + ex) / 2 + (p.fx < 540 ? 220 : -220), my = Math.min(p.fy, ey) - 380;
+  const u = 1 - k; return [u * u * p.fx + 2 * u * k * mx + k * k * ex, u * u * p.fy + 2 * u * k * my + k * k * ey]; }
+const R = rng(11), DUST = Array.from({ length: 70 }, () => ({ x: 200 + R() * 680, y: 520 + R() * 780, ph: R() * 6.28, s: .6 + R() * 1.6 }));
+function spark(x, y, r, a) { const g = ctx.createRadialGradient(x, y, 0, x, y, r * 3); g.addColorStop(0, `rgba(255,248,220,${a})`); g.addColorStop(.35, `rgba(255,214,130,${a * .7})`); g.addColorStop(1, "rgba(255,180,80,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 3, 0, 6.283); ctx.fill(); }
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+window.SFX_EVENTS = [{ type: "chime", t: .4 }, ...phones.map(p => ({ type: "whoosh", t: p.t0 })), ...phones.map(p => ({ type: "land", t: p.t0 + FLY })),
+  { type: "chime", t: STAR_T + .55 }, { type: "pop", t: STAR_T + .55 }, { type: "whoosh", t: 7.0 }];
+function rng(s) { let x = s; return () => (x = (x * 16807) % 2147483647) / 2147483647; }
+window.render = async function (t) {
+  bokehAt(bk, t);
+  const a = easeOutCubic(prog(t, .05, .6));
+  $("#top").style.opacity = a; $("#top .arc").style.transform = `scaleX(${easeOutCubic(prog(t, .3, 1))})`;
+  $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${easeOutCubic(prog(t, .4, 1.1))})`;
+  boxEls.forEach((b, i) => { const k = easeOutBack(prog(t, .25 + i * .12, .75 + i * .12), 1.4); b.style.opacity = clamp(prog(t, .25 + i * .12, .45 + i * .12) * 2); b.style.transform = `translateY(${lerp(120, 0, k)}px)`; });
+  ctx.clearRect(0, 0, 1080, 1920);
+  phones.forEach((p, i) => {
+    const k = prog(t, p.t0, p.t0 + FLY), e = easeInOut(k);
+    p.im.style.visibility = t >= p.t0 ? "visible" : "hidden";
+    const [x, y] = pathPt(p, e), w = p.im.naturalWidth * p.h / p.im.naturalHeight;
+    const settle = t > p.t0 + FLY ? Math.exp(-(t - p.t0 - FLY) * 7) * Math.sin((t - p.t0 - FLY) * 26) * 6 : 0;
+    p.im.style.transform = `translate(${x - w / 2}px, ${y - p.h / 2}px) rotate(${lerp(p.r + (p.fx < 540 ? -40 : 40), p.r, e) + settle}deg) scale(${lerp(.6, 1, e)})`;
+    // golden trail behind the flying phone
+    if (k > 0 && k < 1.35) { const r2 = rng(i * 97 + 5);
+      for (let j = 0; j < 46; j++) { const back = j / 46 * .55, kk = clamp(k - back); if (kk <= 0) continue; const [tx, ty] = pathPt(p, easeInOut(kk));
+        const fade = (1 - j / 46) * (1 - clamp((k - 1) / .35)), jx = (r2() - .5) * 60 * (j / 46), jy = (r2() - .5) * 60 * (j / 46);
+        spark(tx + jx, ty + jy, 1.4 + r2() * 2.4, .85 * fade); } }
+  });
+  // star lands on top with a burst
+  { const k = easeOutBack(prog(t, STAR_T, STAR_T + .55), 1.6), s = $("#star");
+    s.style.visibility = t >= STAR_T ? "visible" : "hidden";
+    const y = lerp(-200, SY, easeOutCubic(prog(t, STAR_T, STAR_T + .55)));
+    s.style.transform = `translate(${SX - 85}px, ${y - 85}px) rotate(${lerp(-200, 0, easeOutCubic(prog(t, STAR_T, STAR_T + .6)))}deg) scale(${lerp(.3, 1, k) * (1 + .05 * Math.sin(t * 4))})`;
+    const b = prog(t, STAR_T + .5, STAR_T + 1.5); if (b > 0 && b < 1) { const r3 = rng(41);
+      for (let j = 0; j < 60; j++) { const ang = r3() * 6.283, d = 60 + 320 * easeOutCubic(b) * (.4 + r3() * .6); spark(SX + Math.cos(ang) * d, SY + Math.sin(ang) * d, 1.5 + r3() * 2.5, 1 - b); } } }
+  // lingering twinkle around the tree once it is built
+  { const on = clamp(prog(t, STAR_T + .3, STAR_T + 1.3)); if (on > 0) DUST.forEach(d => { const tw = .5 + .5 * Math.sin(t * 3 * d.s + d.ph); spark(d.x, d.y, d.s * 1.3, on * tw * .8); }); }
+  wipe($("#title"), easeInOut(prog(t, STAR_T + .7, STAR_T + 1.9)));
+  [["#q", STAR_T + 1.6], ["#cta", STAR_T + 2.1]].forEach(([s, t0]) => { const y = easeOutCubic(prog(t, t0, t0 + .5)); $(s).style.opacity = y; $(s).style.translate = `0 ${lerp(30, 0, y)}px`; });
+};
+</script></body></html>

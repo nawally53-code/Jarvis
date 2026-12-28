@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Ofertas — Opção 2 Calendário (continuação)</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #k { left: 0; right: 0; top: 230px; text-align: center; }
+  #k b { display: inline-block; background: #fff; color: #E3141B; font-weight: 900; font-size: 32px; letter-spacing: .14em; padding: 12px 28px; border-radius: 999px; }
+  #t { left: 60px; right: 60px; top: 310px; text-align: center; font-weight: 900; font-size: 80px; letter-spacing: -0.04em; line-height: 1; }
+  #t span { color: #FFD45E; }
+  .slot { left: 50px; right: 50px; height: 400px; perspective: 1600px; }
+  .slot .in { position: absolute; inset: 0; border-radius: 36px; background: #fff; color: #1a1a1c; display: flex; align-items: center; gap: 26px; padding: 0 30px 0 0; overflow: hidden;
+    box-shadow: 0 30px 60px -24px rgba(0,0,0,.6); }
+  .slot .in img { height: 400px; flex: none; }
+  .slot .info { flex: 1; min-width: 0; }
+  .slot .br { font-weight: 800; font-size: 26px; letter-spacing: .14em; color: #777; }
+  .slot .nm { font-weight: 900; font-size: 58px; color: #E3141B; letter-spacing: -0.03em; line-height: 1; margin-top: 4px; }
+  .slot .pl { display: inline-block; margin-top: 10px; background: #E3141B; color: #fff; font-weight: 800; font-size: 24px; padding: 5px 16px; border-radius: 999px; }
+  .slot .dp { margin-top: 12px; font-weight: 700; font-size: 28px; color: #6b1013; }
+  .slot .dp s { color: #a5807e; }
+  .slot .dp b { color: #E3141B; font-size: 34px; }
+  .slot .ix { margin-top: 8px; display: inline-flex; align-items: baseline; gap: 8px; background: #8E0B10; color: #FFD45E; border-radius: 18px; padding: 6px 20px 10px; }
+  .slot .ix .x { font-weight: 900; font-size: 30px; color: #fff; }
+  .slot .ix .v { font-weight: 900; font-size: 64px; letter-spacing: -0.04em; line-height: 1; }
+  .slot .ix .sj { font-weight: 800; font-size: 22px; color: #fff; }
+  .slot .door { position: absolute; inset: 0; border-radius: 36px; background: linear-gradient(135deg, #FFE38A, #E9A925 55%, #B57A12); transform-origin: 0 50%; backface-visibility: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 30px; color: #7A3B00; box-shadow: 0 30px 60px -24px rgba(0,0,0,.6); }
+  .slot .door .n { font-weight: 900; font-size: 150px; letter-spacing: -0.05em; line-height: 1; }
+  .slot .door .l { font-weight: 900; font-size: 46px; line-height: 1.05; }
+  .slot .door .knob { position: absolute; right: 40px; top: 175px; width: 50px; height: 50px; border-radius: 50%; background: #fff; box-shadow: inset 0 -6px 0 rgba(0,0,0,.15); }
+  #end { left: 60px; right: 60px; top: 1780px; text-align: center; font-weight: 900; font-size: 54px; letter-spacing: -0.02em; }
+  #end span { color: #FFD45E; }
+  #fine { left: 50px; right: 50px; bottom: 30px; text-align: center; font-weight: 600; font-size: 22px; color: #FFCFC6; }
+</style></head><body>
+<div id="stage">
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" data-t="0" data-fx="fade">
+  <div id="k" class="abs" data-t=".1" data-fx="pop"><b>ONDE TEM CELEBRAÇÃO TEM CLARO</b></div>
+  <div id="t" class="abs" data-t=".3">Abra as portas e veja os <span>presentes de hoje!</span></div>
+  <div id="slots"></div>
+  <div id="end" class="abs" data-t="7.6" data-fx="pop">Venha até uma de nossas lojas! <span>🎁</span></div>
+  <div id="fine" class="abs" data-t=".3" data-fx="fade">Valores no plano indicado. Consulte condições.</div>
+</div>
+<script src="offers.js"></script><script src="base.js"></script><script src="snow.js"></script>
+<script>
+const DUR = 10.5, OPEN = [1.6, 3.4, 5.2];
+OFFERS.forEach((o, i) => {
+  const d = document.createElement("div"); d.className = "slot abs"; d.style.top = 520 + i * 420 + "px";
+  d.innerHTML = `<div class="in"><img src="assets/${o.key}-phone.jpg"><div class="info"><div class="br">${o.brand.toUpperCase()}</div><div class="nm">${o.nm}</div><div class="pl">${o.plan}</div>
+    <div class="dp">De <s>R$ ${o.was}</s> por <b>R$ ${o.price}</b></div>
+    <div class="ix"><span class="x">12x R$</span><span class="v">${o.inst}</span><span class="sj">sem juros</span></div></div></div>
+    <div class="door"><div class="n">${8 + i}</div><div class="l">PRESENTE<br>Nº ${i + 1} 🎁</div><div class="knob"></div></div>`;
+  $("#slots").appendChild(d); o.slot = d;
+});
+window.SFX_EVENTS = [{ type: "pop2", t: .15 }, ...OPEN.flatMap(t => [{ type: "click", t: t - .05 }, { type: "whoosh", t }, { type: "chime", t: t + .35 }]), { type: "pop2", t: 7.65 }];
+window.render = function (t) {
+  animIn(t); snow(t);
+  OFFERS.forEach((o, i) => {
+    const e = easeOutBack(prog(t, .6 + i * .18, 1.05 + i * .18), 1.3); o.slot.style.opacity = clamp(e * 1.4); o.slot.style.transform = `translateY(${lerp(120, 0, e)}px)`;
+    const door = o.slot.querySelector(".door"), p = easeInOut(prog(t, OPEN[i], OPEN[i] + .55));
+    const knock = t > OPEN[i] - .5 && t < OPEN[i] ? 2.5 * Math.sin((t - OPEN[i]) * 60) : 0;
+    door.style.transform = `rotate(${knock}deg) rotateY(${-110 * p}deg)`; door.style.opacity = p > .96 ? 0 : 1;
+    const ix = o.slot.querySelector(".ix"), g = easeOutBack(prog(t, OPEN[i] + .45, OPEN[i] + .8), 2);
+    ix.style.transform = `scale(${lerp(.6, 1, g)})`;
+  });
+};
+</script></body></html>

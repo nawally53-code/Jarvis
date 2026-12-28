@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Bom dia — Opção 2 Checklist</title>
+<style>
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(1100px 900px at 30% 20%, #F0302F 0%, #C8121A 50%, #8E0B10 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  #logo { left: 50%; top: 80px; width: 420px; margin-left: -210px; }
+  #k { left: 0; right: 0; top: 300px; text-align: center; }
+  #k b { display: inline-block; background: #fff; color: #E3141B; font-weight: 900; font-size: 34px; letter-spacing: .16em; padding: 12px 28px; border-radius: 999px; }
+  #t { left: 60px; right: 60px; top: 390px; text-align: center; font-weight: 900; font-size: 120px; letter-spacing: -0.05em; line-height: .95; }
+  #t span { color: #FFD45E; }
+  #card { left: 70px; right: 70px; top: 700px; background: #fff; color: #1A1A1C; border-radius: 40px; padding: 46px 50px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+  #card h3 { font-weight: 900; font-size: 50px; letter-spacing: -0.02em; margin-bottom: 26px; }
+  #card h3 span { color: #E3141B; }
+  .it { display: flex; align-items: center; gap: 28px; padding: 22px 0; border-top: 3px solid #F1E6E4; font-weight: 800; font-size: 50px; letter-spacing: -0.02em; }
+  .bx { flex: none; width: 74px; height: 74px; border-radius: 20px; border: 6px solid #E3141B; position: relative; }
+  .bx i { position: absolute; inset: -6px; border-radius: 20px; background: #E3141B; transform-origin: 50% 50%; }
+  .bx svg { position: absolute; inset: 6px; }
+  .bx svg path { fill: none; stroke: #fff; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 80; }
+  .it .tx { position: relative; }
+  .it .tx s { position: absolute; left: 0; top: 52%; height: 5px; background: #E3141B; border-radius: 3px; text-decoration: none; }
+  #end { left: 60px; right: 60px; top: 1560px; text-align: center; font-weight: 900; font-size: 74px; letter-spacing: -0.03em; line-height: 1.05; }
+  #end span { color: #FFD45E; }
+</style></head><body>
+<div id="stage">
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" data-t="0" data-fx="fade">
+  <div id="k" class="abs" data-t=".1" data-fx="pop"><b>BOM DIA!</b></div>
+  <div id="t" class="abs" data-t=".3">Segunda-feira <span>começou!</span></div>
+  <div id="card" class="abs" data-t=".7">
+    <h3>Checklist da <span>semana</span></h3>
+    <div class="it"><div class="bx"><i></i><svg viewBox="0 0 62 62"><path d="M14 32 L27 44 L48 19"/></svg></div><div class="tx">Café tomado<s></s></div></div>
+    <div class="it"><div class="bx"><i></i><svg viewBox="0 0 62 62"><path d="M14 32 L27 44 L48 19"/></svg></div><div class="tx">Time animado<s></s></div></div>
+    <div class="it"><div class="bx"><i></i><svg viewBox="0 0 62 62"><path d="M14 32 L27 44 L48 19"/></svg></div><div class="tx">Ofertas de dezembro<s></s></div></div>
+    <div class="it"><div class="bx"><i></i><svg viewBox="0 0 62 62"><path d="M14 32 L27 44 L48 19"/></svg></div><div class="tx">Lojas abertas te esperando<s></s></div></div>
+  </div>
+  <div id="end" class="abs" data-t="4.6">Boa semana! <span>Vem tomar um café com a gente</span></div>
+</div>
+<script src="base.js"></script>
+<script>
+const DUR = 8, TICK = [1.6, 2.3, 3.0, 3.7];
+window.SFX_EVENTS = [{ type: "pop2", t: .15 }, ...TICK.map(t => ({ type: "click", t })), { type: "chime", t: 4.65 }];
+window.render = function (t) {
+  animIn(t);
+  $$(".it").forEach((it, i) => {
+    const x = easeOutBack(prog(t, TICK[i], TICK[i] + .3), 2.2), d = prog(t, TICK[i] + .08, TICK[i] + .35), st = easeOutCubic(prog(t, TICK[i] + .15, TICK[i] + .5));
+    it.querySelector("i").style.transform = `scale(${clamp(x, 0, 1.3)})`;
+    it.querySelector("path").style.strokeDashoffset = 80 * (1 - d);
+    const tx = it.querySelector(".tx"), s = tx.querySelector("s"); s.style.width = tx.offsetWidth * st + "px";
+    tx.style.color = st > 0.5 ? "#8C7E7C" : "#1A1A1C";
+  });
+};
+</script></body></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Bom dia (segunda, 14/12)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1920px; }
+  #stage { background: radial-gradient(900px 1000px at 50% 38%, #B0211C 0%, #7A0D10 45%, #440509 80%, #2A0205 100%); }
+  /* warm "table" surface with reflection */
+  #table { left: 0; right: 0; top: 1330px; height: 590px;
+    background: linear-gradient(180deg, rgba(120,40,20,.0) 0%, rgba(150,60,30,.55) 8%, rgba(90,24,14,.85) 45%, #2A0603 100%); }
+  #table::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px;
+    background: radial-gradient(640px 120px at 50% 10%, rgba(255,190,110,.45), rgba(255,150,80,0) 70%); }
+  #bd { left: 0; right: 0; top: 230px; text-align: center; z-index: 20; }
+  #bd .sc { display: inline-block; font-size: 270px; padding: 0 70px; transform: rotate(-6deg); }
+  #swoosh { left: 300px; top: 520px; width: 560px; height: 90px; z-index: 20; overflow: visible; }
+  #sub { left: 0; right: 0; top: 660px; text-align: center; font-weight: 600; font-size: 56px; color: #FFE7DF; z-index: 20; }
+  #sub b { color: #F7D27A; font-weight: 700; }
+  #ph1, #ph2 { z-index: 15; filter: drop-shadow(0 40px 40px rgba(0,0,0,.6)); }
+  #ph1 { left: 110px; top: 830px; height: 560px; transform-origin: 50% 100%; }
+  #ph2 { left: 520px; top: 850px; height: 540px; transform-origin: 50% 100%; }
+  .refl { z-index: 14; opacity: .22; transform: scaleY(-1); -webkit-mask-image: linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,0) 45%); mask-image: linear-gradient(0deg, rgba(0,0,0,.9), rgba(0,0,0,0) 45%); }
+  #halo { left: 50%; top: 820px; width: 900px; height: 640px; margin-left: -450px; border-radius: 50%; z-index: 12;
+    background: radial-gradient(closest-side, rgba(255,200,130,.32), rgba(255,140,80,0)); }
+  /* string lights */
+  #lights { left: 0; top: 0; width: 1080px; height: 1920px; z-index: 18; pointer-events: none; }
+  .bulb { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #FFF3C8;
+    box-shadow: 0 0 10px 4px rgba(255,210,120,.9), 0 0 34px 10px rgba(255,170,80,.55); }
+  #pill { left: 0; right: 0; top: 1470px; text-align: center; z-index: 22; }
+  #pill span { display: inline-block; padding: 16px 46px 20px; border-radius: 999px; border: 2px solid #F3CF7E; font-weight: 700; font-size: 44px;
+    background: rgba(60,4,6,.55); box-shadow: 0 0 18px rgba(255,190,100,.5); }
+  #pill span b { color: #F7D27A; font-weight: 800; }
+  #logo { left: 50%; top: 1680px; width: 400px; margin-left: -200px; z-index: 30; }
+  #logoArc { top: 1840px; width: 460px; margin-left: -230px; z-index: 30; }
+  .orn { z-index: 19; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div>
+  <div id="table" class="abs"></div>
+  <div id="halo" class="abs"></div>
+  <img id="ph1r" class="abs refl" src="assets/phones/iphone15.png" style="left:110px;top:1390px;height:560px">
+  <img id="ph2r" class="abs refl" src="assets/phones/a17.png" style="left:520px;top:1390px;height:540px">
+  <img id="ph1" class="abs" src="assets/phones/iphone15.png">
+  <img id="ph2" class="abs" src="assets/phones/a17.png">
+  <i class="orn" style="left:40px;top:1260px;width:130px;height:130px"></i>
+  <i class="orn" style="left:160px;top:1330px;width:64px;height:64px"></i>
+  <i class="orn" style="left:930px;top:1290px;width:110px;height:110px"></i>
+  <svg id="lights" class="abs"></svg><div id="bulbs"></div>
+  <div id="bd" class="abs"><div class="sc" id="bdt">Bom dia!</div></div>
+  <svg id="swoosh" class="abs" viewBox="0 0 560 90"><path id="sw" d="M10 70 C 160 40, 380 22, 550 18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>
+  <div id="sub" class="abs">Uma ótima semana <b>para você!</b></div>
+  <div id="pill" class="abs"><span>Faltam <b>11 dias</b> para o Natal</span></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="base.js"></script><script src="bokeh.js"></script>
+<script>
+window.ready = window.ready.then(() => document.fonts.load('100px "GV"')).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+const DUR = 7.0;
+const bk = makeBokeh($("#bokeh"), 60, 1080, 1920, 9);
+// string of lights along a gentle curve across the table edge
+const P = t => [lerp(-40, 1120, t), 1395 + 60 * Math.sin(t * Math.PI * 1.6 + .4) + 20 * t];
+const sv = $("#lights"); let d = "";
+for (let i = 0; i <= 60; i++) { const [x, y] = P(i / 60); d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1); }
+sv.innerHTML = `<path d="${d}" fill="none" stroke="rgba(150,110,60,.8)" stroke-width="2"/>`;
+const bulbs = Array.from({ length: 22 }, (_, i) => { const [x, y] = P((i + .5) / 22); const e = document.createElement("i"); e.className = "bulb";
+  e.style.left = x + "px"; e.style.top = y + "px"; e.style.zIndex = 18; $("#bulbs").appendChild(e); return { e, ph: i * 1.7 }; });
+$("#bulbs").style.cssText = "position:absolute;inset:0;z-index:18";
+const sw = $("#sw"), L = sw.getTotalLength(); sw.style.strokeDasharray = L;
+const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
+window.SFX_EVENTS = [{ type: "chime", t: .5 }, { type: "whoosh", t: 1.9 }, { type: "pop", t: 3.1 }];
+window.render = async function (t) {
+  bokehAt(bk, t);
+  wipe($("#bdt"), easeInOut(prog(t, .3, 1.7)));
+  sw.style.strokeDashoffset = L * (1 - easeInOut(prog(t, 1.5, 2.0)));
+  const s = easeOutCubic(prog(t, 1.9, 2.4)); $("#sub").style.opacity = s; $("#sub").style.translate = `0 ${lerp(26, 0, s)}px`;
+  [["#ph1", -7, .2], ["#ph2", 6, .35]].forEach(([id, rot, dl]) => { const u = easeOutCubic(prog(t, dl, dl + .9));
+    $(id).style.opacity = u; $(id).style.transform = `translateY(${lerp(120, 0, u) + 6 * Math.sin(t * 1.3 + rot)}px) rotate(${rot}deg)`;
+    $(id + "r").style.opacity = .22 * u; $(id + "r").style.transform = `scaleY(-1) rotate(${-rot}deg)`; });
+  $("#halo").style.opacity = easeOutCubic(prog(t, .2, 1.2));
+  bulbs.forEach((b, i) => { const on = easeOutCubic(prog(t, .1 + i * .04, .4 + i * .04)); b.e.style.opacity = on * (.65 + .35 * Math.sin(t * 3 + b.ph)); });
+  const p = easeOutBack(prog(t, 3.0, 3.5), 1.6); $("#pill").style.opacity = clamp(p * 1.3); $("#pill").style.transform = `scale(${lerp(.8, 1, p)})`;
+  const a = easeOutCubic(prog(t, .1, .7)); $("#logo").style.opacity = a; $("#logoArc").style.opacity = a; $("#logoArc").style.transform = `scaleX(${a})`;
+};
+</script></body></html>

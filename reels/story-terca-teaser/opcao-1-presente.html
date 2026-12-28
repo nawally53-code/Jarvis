@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Terça — Opção 1 Presente</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #k { left: 0; right: 0; top: 330px; text-align: center; font-weight: 900; font-size: 150px; letter-spacing: -0.05em; line-height: 1; }
+  #k2 { left: 60px; right: 60px; top: 500px; text-align: center; font-weight: 800; font-size: 60px; letter-spacing: -0.02em; }
+  #k2 span { color: #FFD45E; }
+  #gift { left: 290px; top: 760px; width: 500px; height: 520px; }
+  #gift .box { position: absolute; left: 30px; top: 180px; width: 440px; height: 340px; background: #fff; border-radius: 20px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
+  #gift .box::before { content: ""; position: absolute; left: 190px; top: 0; width: 60px; height: 100%; background: #E3141B; }
+  #gift .lid { position: absolute; left: 0; top: 80px; width: 500px; height: 110px; background: #F4F0ED; border-radius: 18px; transform-origin: 0% 100%; }
+  #gift .lid::before { content: ""; position: absolute; left: 220px; top: 0; width: 60px; height: 100%; background: #E3141B; }
+  #gift .bow { position: absolute; left: 150px; top: -40px; width: 200px; height: 130px; }
+  #gift .bow i { position: absolute; top: 0; width: 120px; height: 120px; border: 26px solid #E3141B; border-radius: 50% 50% 10% 50%; }
+  #gift .bow i:first-child { left: -14px; transform: rotate(-30deg); } #gift .bow i:last-child { right: -14px; transform: rotate(30deg) scaleX(-1); }
+  #pop { left: 0; right: 0; top: 820px; text-align: center; font-weight: 900; font-size: 130px; letter-spacing: -0.04em; line-height: 1; color: #FFD45E; text-shadow: 0 0 40px rgba(255,210,90,.6); }
+  #spark { left: 540px; top: 900px; width: 0; height: 0; }
+  #spark i { position: absolute; left: -7px; top: -30px; width: 14px; height: 60px; border-radius: 7px; background: #FFD45E; }
+  #msg { left: 60px; right: 60px; top: 1170px; text-align: center; font-weight: 800; font-size: 58px; line-height: 1.12; letter-spacing: -0.02em; }
+  #msg span { color: #FFD45E; }
+</style></head><body>
+<div id="stage">
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" data-t="0" data-fx="fade">
+  <div id="k" class="abs" data-t=".1" data-fx="pop">Bom dia!</div>
+  <div id="k2" class="abs" data-t=".5">Terça-feira com <span>presente</span> 🎁</div>
+  <div id="spark" class="abs"></div>
+  <div id="gift" class="abs" data-t=".7" data-fx="pop"><div class="box"></div><div class="lid"><div class="bow"><i></i><i></i></div></div></div>
+  <div id="pop" class="abs" data-t="2.75" data-fx="pop">OFERTAS<br>DE NATAL!</div>
+  <div id="msg" class="abs" data-t="3.4">Separamos <span>preços especiais</span><br>em smartphones pra você 🎄</div>
+  <div id="next" class="abs" data-t="4.3" data-fx="pop"><span class="p">Confira no próximo story <i>➜</i></span></div>
+</div>
+<script src="base.js"></script><script src="snow.js"></script>
+<script>
+const DUR = 7;
+for (let i = 0; i < 16; i++) document.getElementById("spark").appendChild(document.createElement("i"));
+window.SFX_EVENTS = [{ type: "pop2", t: .15 }, { type: "pop", t: .75 }, { type: "whoosh", t: 2.3 }, { type: "chime", t: 2.65 }, { type: "pop2", t: 4.35 }];
+window.render = function (t) {
+  animIn(t); snow(t);
+  const shake = t > 1.3 && t < 2.6 ? 4 * Math.sin(t * 40) * Math.min(1, (t - 1.3) * 2) : 0;
+  $("#gift").style.rotate = shake + "deg";
+  const lid = easeOutBack(prog(t, 2.6, 3.0), 1.4);
+  $("#gift .lid").style.transform = `translate(${-170 * lid}px, ${-90 * lid}px) rotate(${-40 * lid}deg)`;
+  $("#gift .lid").style.opacity = 1 - prog(t, 3.0, 3.3);
+  const g = 1 - easeInOut(prog(t, 3.0, 3.4)); $("#gift .box").style.opacity = g;
+  const sp = prog(t, 2.65, 3.4);
+  $$("#spark i").forEach((s, i) => { const d = lerp(40, 420, easeOutCubic(sp)); s.style.opacity = sp > 0 && sp < 1 ? 1 - sp : 0; s.style.transform = `rotate(${i * 22.5}deg) translateY(${-d}px)`; });
+};
+</script></body></html>

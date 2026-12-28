@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Arte feed — Presentes de Natal</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  html, body { width: 1080px; height: 1350px; }
+  #stage { height: 1350px; }
+  #logo { top: 50px; width: 360px; margin-left: -180px; }
+  #k { left: 0; right: 0; top: 170px; text-align: center; font-weight: 900; font-size: 76px; letter-spacing: -0.04em; line-height: 1; }
+  #k span { color: #FFD45E; }
+  #s { left: 0; right: 0; top: 330px; text-align: center; font-weight: 800; font-size: 36px; color: #FFE1DA; }
+  .col { top: 400px; width: 320px; height: 760px; background: #fff; border-radius: 34px; overflow: hidden; color: #1a1a1c; text-align: center; box-shadow: 0 30px 60px -24px rgba(0,0,0,.6); }
+  .col img { width: 320px; height: 440px; object-fit: cover; object-position: 50% 40%; }
+  .col .nm { font-weight: 900; font-size: 40px; color: #E3141B; letter-spacing: -0.03em; margin-top: 12px; }
+  .col .pl { display: inline-block; margin-top: 6px; background: #E3141B; color: #fff; font-weight: 800; font-size: 22px; padding: 4px 14px; border-radius: 999px; }
+  .col .dp { font-weight: 700; font-size: 24px; color: #6b1013; margin-top: 10px; }
+  .col .dp s { color: #a5807e; }
+  .col .ix { margin: 10px 18px 0; background: #8E0B10; color: #FFD45E; border-radius: 18px; padding: 8px 0 12px; }
+  .col .ix .x { font-weight: 900; font-size: 26px; color: #fff; }
+  .col .ix .v { font-weight: 900; font-size: 60px; letter-spacing: -0.04em; line-height: 1; }
+  .col .ix .sj { display: block; font-weight: 800; font-size: 20px; color: #fff; }
+  #end { left: 0; right: 0; top: 1205px; text-align: center; font-weight: 900; font-size: 44px; }
+  #end span { color: #FFD45E; }
+  #fine { left: 0; right: 0; top: 1290px; text-align: center; font-weight: 600; font-size: 20px; color: #FFCFC6; }
+</style></head><body>
+<div id="stage">
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png">
+  <div id="k" class="abs">Onde tem celebração,<br>tem <span>presente na Claro!</span></div>
+  <div id="s" class="abs">Escolha o seu smartphone de Natal 🎄</div>
+  <div id="cols"></div>
+  <div id="end" class="abs">Venha até uma de nossas lojas <span>🎁</span></div>
+  <div id="fine" class="abs">Valores no plano indicado. Consulte condições.</div>
+</div>
+<script src="offers.js"></script>
+<script>
+OFFERS.forEach((o, i) => {
+  const d = document.createElement("div"); d.className = "col abs"; d.style.left = 30 + i * 345 + "px";
+  d.innerHTML = `<img src="assets/${o.key}-phone.jpg"><div class="nm">${o.nm}</div><div class="pl">${o.plan}</div>
+    <div class="dp">De <s>R$ ${o.was}</s> por R$ ${o.price}</div><div class="ix"><span class="x">12x R$</span> <span class="v">${o.inst}</span><span class="sj">sem juros</span></div>`;
+  document.getElementById("cols").appendChild(d);
+});
+</script></body></html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Guia de Presentes de Natal — carrossel</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  html, body { width: 1080px; height: 1350px; }
+  .slide { position: absolute; inset: 0; display: none; }
+  .slide.on { display: block; }
+  #logo { left: 50%; bottom: 52px; width: 300px; margin-left: -150px; z-index: 30; }
+  #logoArc { bottom: 36px; width: 380px; margin-left: -190px; }
+  .floor { position: absolute; left: 0; right: 0; top: 900px; height: 450px;
+    background: radial-gradient(620px 140px at 50% 25%, rgba(255,170,90,.32), rgba(255,120,60,0) 70%); }
+  /* page counter */
+  .pg { position: absolute; top: 54px; right: 64px; font-weight: 600; font-size: 26px; letter-spacing: .2em; color: #F7D27A; }
+  .kick { position: absolute; top: 54px; left: 64px; font-weight: 700; font-size: 26px; letter-spacing: .28em; color: #F7D27A; }
+
+  /* cover */
+  #s1 .lock { position: absolute; left: 0; right: 0; top: 70px; font-size: 52px; }
+  #s1 .sc1 { position: absolute; left: 0; right: 0; top: 310px; text-align: center; font-size: 158px; }
+  #s1 .sc2 { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-size: 120px; }
+  #s1 .arc { top: 690px; width: 560px; margin-left: -280px; }
+  #s1 .phones { position: absolute; left: 0; right: 0; top: 735px; height: 400px; }
+  #s1 .phones img { position: absolute; bottom: 0; filter: drop-shadow(0 26px 30px rgba(0,0,0,.55)); }
+  #s1 .swipe { position: absolute; left: 0; right: 0; top: 1150px; text-align: center; }
+  #s1 .swipe span { display: inline-block; padding: 12px 34px 15px; border-radius: 999px; border: 2px solid #F3CF7E; font-weight: 700; font-size: 30px;
+    letter-spacing: .04em; background: rgba(80,4,8,.45); box-shadow: 0 0 16px rgba(255,190,100,.45); }
+
+  /* product slides */
+  .p .who { position: absolute; left: 0; right: 0; top: 118px; text-align: center; font-weight: 600; font-size: 40px; color: #FFE7DF; }
+  .p .sc { position: absolute; left: 0; right: 0; top: 160px; text-align: center; font-size: 124px; }
+  .p .arc { top: 335px; width: 480px; margin-left: -240px; }
+  .p .ph { position: absolute; left: 50%; bottom: 470px; transform: translateX(-50%); filter: drop-shadow(0 30px 36px rgba(0,0,0,.6)); }
+  .p .halo { position: absolute; left: 50%; top: 360px; width: 720px; height: 560px; margin-left: -360px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255,190,120,.30), rgba(255,140,80,0)); }
+  .p .name { position: absolute; left: 0; right: 0; top: 896px; text-align: center; }
+  .p .name span { display: inline-flex; align-items: baseline; gap: 14px; padding: 10px 34px 14px; white-space: nowrap; }
+  .p .name small { font-weight: 700; font-size: 26px; letter-spacing: .22em; color: #F7D27A; }
+  .p .name b { font-weight: 800; font-size: 46px; letter-spacing: -0.02em; }
+  .p .price { position: absolute; left: 70px; right: 70px; top: 990px; height: 170px; display: flex; align-items: center; justify-content: center; gap: 26px; padding: 0 30px; }
+  .p .price .l { text-align: center; }
+  .p .price .l .por { font-weight: 700; font-size: 26px; }
+  .p .price .l .v { font-weight: 800; font-size: 60px; letter-spacing: -0.03em; line-height: 1; }
+  .p .price .l .v sup { font-size: .45em; vertical-align: .9em; margin-left: 2px; }
+  .p .price .l .av { font-weight: 600; font-size: 22px; color: #FFD9D2; margin-top: 4px; }
+  .p .price .ou { font-weight: 600; font-size: 22px; color: #FFD9D2; }
+  .p .price .sep { width: 2px; height: 110px; background: linear-gradient(#FFB3A600, #FFB3A6, #FFB3A600); }
+  .p .price .r { display: flex; align-items: center; gap: 14px; }
+  .p .price .x { font-weight: 900; font-size: 92px; letter-spacing: -0.04em; line-height: .9; text-align: center; }
+  .p .price .x small { display: block; font-weight: 800; font-size: 20px; letter-spacing: .06em; margin-top: 6px; }
+  .p .price .pp { line-height: 1; }
+  .p .price .pp .de { font-weight: 700; font-size: 20px; }
+  .p .price .pp .n { font-weight: 900; font-size: 68px; letter-spacing: -0.03em; color: #FFE6A8; }
+  .p .price .pp .n sup { font-size: .45em; vertical-align: .9em; }
+  .p .plan { position: absolute; left: 0; right: 0; top: 1172px; text-align: center; font-weight: 600; font-size: 26px; color: #FFE7DF; }
+  .p .plan b { color: #F7D27A; font-weight: 800; }
+
+  /* closing */
+  #s6 .lock { position: absolute; left: 0; right: 0; top: 110px; font-size: 76px; }
+  #s6 .arc { top: 405px; width: 560px; margin-left: -280px; }
+  #s6 .troca { position: absolute; left: 0; right: 0; top: 470px; text-align: center; }
+  #s6 .troca span { display: inline-flex; align-items: center; gap: 18px; padding: 18px 40px 22px; font-weight: 800; font-size: 40px; }
+  #s6 .troca svg { width: 52px; height: 52px; }
+  #s6 .t1 { position: absolute; left: 60px; right: 60px; top: 640px; text-align: center; font-weight: 600; font-size: 52px; line-height: 1.22; color: #FFE7DF; }
+  #s6 .sc { position: absolute; left: 0; right: 0; top: 775px; text-align: center; font-size: 136px; }
+  #s6 .fine { position: absolute; left: 90px; right: 90px; top: 1030px; text-align: center; font-weight: 500; font-size: 24px; line-height: 1.4; color: #E9B8AE; }
+</style></head><body>
+<div id="stage">
+  <div id="bokeh"></div><div class="floor"></div>
+
+  <section class="slide" id="s1">
+    <div class="lock row"><span>Onde tem</span><span class="pill">celebração</span><span>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></span></div>
+    <div class="sc sc1">Guia de Presentes</div>
+    <div class="sc sc2 gold">de Natal</div>
+    <i class="arc"></i>
+    <div class="phones">
+      <img src="assets/phones/a07.png" style="left:70px;height:300px;transform:rotate(-8deg)">
+      <img src="assets/phones/a17.png" style="left:250px;height:350px;transform:rotate(-3deg)">
+      <img src="assets/phones/g67.png" style="right:270px;height:350px;transform:rotate(3deg)">
+      <img src="assets/phones/iphone15.png" style="right:60px;height:320px;transform:rotate(8deg)">
+    </div>
+    <div class="swipe"><span>Arraste para o lado →</span></div>
+  </section>
+
+  <div id="products"></div>
+
+  <section class="slide" id="s6">
+    <div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div>
+    <i class="arc"></i>
+    <div class="troca"><span class="glowbox"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="13" y="6" width="22" height="36" rx="4"/><path d="M4 18h12M12 14l4 4-4 4M44 30H32M36 26l-4 4 4 4"/></svg>Seu usado vale mais na troca</span></div>
+    <div class="t1">Venha até uma de nossas lojas<br>e garanta o seu</div>
+    <div class="sc gold">Presente de Natal</div>
+    <div class="fine">Valores à vista ou em 12x sem juros nos planos indicados.<br>Ofertas sujeitas a disponibilidade de estoque. Consulte condições em loja.</div>
+  </section>
+
+  <i class="orn" style="left:44px;top:1196px;width:92px;height:92px"></i>
+  <i class="orn" style="left:128px;top:1252px;width:50px;height:50px"></i>
+  <i class="orn" style="left:950px;top:1186px;width:100px;height:100px"></i>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt=""><i id="logoArc" class="arc"></i>
+</div>
+<script src="bokeh.js"></script>
+<script>
+const P = [
+  { who: "Para quem ama registrar", sc: "cada momento", brand: "APPLE", name: "iPhone 15", img: "iphone15.png", h: 540, v: "1.949", x: "162", c: "42", plan: "Claro Multi" },
+  { who: "Para quem quer", sc: "um Galaxy completo", brand: "SAMSUNG", name: "Galaxy A17 128GB", img: "a17.png", h: 560, v: "1.399", x: "116", c: "58", plan: "Claro controle 20GB" },
+  { who: "Para quem vive", sc: "sempre conectado", brand: "MOTOROLA", name: "Moto G67", img: "g67.png", h: 560, v: "999", x: "83", c: "25", plan: "Claro Multi 200GB" },
+  { who: "Para presentear", sc: "sem pesar no bolso", brand: "SAMSUNG", name: "Galaxy A07 5G", img: "a07.png", h: 560, v: "699", x: "58", c: "25", plan: "Claro Multi 50GB" },
+];
+P.forEach((p, i) => $("#products").insertAdjacentHTML("beforeend", `
+  <section class="slide p" id="s${i + 2}">
+    <div class="kick">GUIA DE PRESENTES</div><div class="pg">0${i + 1}/04</div>
+    <div class="who">${p.who}</div><div class="sc">${p.sc}</div><i class="arc"></i>
+    <div class="halo"></div><img class="ph" src="assets/phones/${p.img}" style="height:${p.h}px">
+    <div class="name"><span class="glowbox"><small>${p.brand}</small><b>${p.name}</b></span></div>
+    <div class="price glowbox">
+      <div class="l"><div class="por">POR</div><div class="v">R$ ${p.v}</div><div class="av">à vista</div></div>
+      <div class="ou">ou</div><div class="sep"></div>
+      <div class="r"><div class="x">12x<small>SEM JUROS</small></div><div class="pp"><div class="de">DE R$</div><div class="n">${p.x}<sup>,${p.c}</sup></div></div></div>
+    </div>
+    <div class="plan">no <b>${p.plan}</b></div>
+  </section>`));
+function $(s) { return document.querySelector(s); }
+const N = Number(new URLSearchParams(location.search).get("s") || 1);
+document.getElementById("s" + N).classList.add("on");
+bokehAt(makeBokeh($("#bokeh"), 40, 1080, 1350, N), 0);
+window.ready = document.fonts.ready.then(() => Promise.all([document.fonts.load('100px "GV"'), document.fonts.load('800 40px "ID"'), document.fonts.load('900 40px "ID"')]))
+  .then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
+</script></body></html>

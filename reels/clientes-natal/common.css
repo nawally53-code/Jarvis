@@ -1,0 +1,24 @@
+@font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+@font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+@font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+#stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(760px 760px at 50% 44%, #F4473F 0%, #D51C1F 45%, #A10E13 75%, #74080C 100%); }
+.abs { position: absolute; will-change: transform, opacity; }
+.snow { position: absolute; left: 0; top: 0; border-radius: 50%; background: #fff; }
+.eb { position: absolute; top: 0; width: 0; transform-origin: 0 0; }
+.eb .s { position: absolute; left: -1.5px; top: 0; width: 3px; background: rgba(255,230,180,.8); }
+.eb .c { position: absolute; border-radius: 4px; background: linear-gradient(90deg, #9C6410, #FFE9A6, #9C6410); }
+.eb .o { position: absolute; border-radius: 50%; box-shadow: 0 14px 22px -8px rgba(40,0,0,.6), inset -6px -8px 14px rgba(0,0,0,.18); }
+#logo { left: 50%; top: 70px; width: 380px; margin-left: -190px; z-index: 50; }
+#hook { left: 60px; right: 60px; top: 640px; text-align: center; z-index: 30; }
+#hook .k { display: inline-block; background: #fff; color: #E3141B; font-weight: 900; font-size: 32px; letter-spacing: .14em; padding: 12px 28px; border-radius: 999px; }
+#hook .t { font-weight: 900; font-size: 116px; letter-spacing: -0.05em; line-height: .95; margin-top: 28px; }
+#hook .t .w { display: inline-block; margin: 0 .1em; }
+#hook .t .y { color: #FFD45E; }
+#end { inset: 0; z-index: 60; background: radial-gradient(760px 760px at 50% 44%, #F4473F 0%, #D51C1F 45%, #A10E13 75%, #74080C 100%); }
+#end img { position: absolute; left: 50%; top: 420px; width: 640px; margin-left: -320px; }
+#end .a { position: absolute; left: 50px; right: 50px; top: 720px; text-align: center; font-weight: 900; font-size: 92px; letter-spacing: -0.05em; line-height: .98; }
+#end .a span { color: #FFD45E; }
+#end .b { position: absolute; left: 60px; right: 60px; top: 1060px; text-align: center; font-weight: 800; font-size: 54px; }

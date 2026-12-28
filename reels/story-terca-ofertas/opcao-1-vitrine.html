@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Ofertas — Opção 1 Vitrine</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #k { left: 0; right: 0; top: 230px; text-align: center; }
+  #k b { display: inline-block; background: #fff; color: #E3141B; font-weight: 900; font-size: 32px; letter-spacing: .16em; padding: 12px 28px; border-radius: 999px; }
+  #dots { left: 0; right: 0; top: 320px; display: flex; justify-content: center; gap: 12px; }
+  #dots i { width: 16px; height: 16px; border-radius: 8px; background: rgba(255,255,255,.35); }
+  .slide { left: 0; right: 0; top: 380px; height: 1300px; }
+  .slide .glow { position: absolute; left: 190px; top: 60px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(255,230,180,.55), rgba(255,200,120,0) 70%); }
+  .slide img { position: absolute; left: 50%; top: 60px; height: 700px; transform: translateX(-50%); filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); }
+  .slide .nm { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font-weight: 900; font-size: 92px; letter-spacing: -0.04em; }
+  .slide .nm small { font-size: 50px; color: #FFD9D2; margin-left: 10px; letter-spacing: 0; }
+  .slide .pl { position: absolute; left: 0; right: 0; top: 920px; text-align: center; }
+  .slide .pl span { display: inline-block; border: 4px solid #fff; border-radius: 999px; padding: 8px 30px; font-weight: 800; font-size: 40px; }
+  .slide .pr { position: absolute; left: 0; right: 0; top: 1010px; text-align: center; }
+  .slide .pr .card { display: inline-block; background: #fff; color: #E3141B; border-radius: 34px; padding: 18px 46px 22px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+  .slide .pr .x { font-weight: 900; font-size: 56px; vertical-align: 46px; }
+  .slide .pr .v { font-weight: 900; font-size: 150px; letter-spacing: -0.05em; line-height: 1; }
+  .slide .pr .t { display: block; font-weight: 700; font-size: 34px; color: #6b1013; margin-top: 2px; }
+  .slide .pr .t s { color: #a5807e; }
+  #end { left: 0; right: 0; top: 760px; text-align: center; }
+  #end .a { font-weight: 900; font-size: 110px; letter-spacing: -0.05em; line-height: .95; }
+  #end .a span { color: #FFD45E; }
+  #end .b { font-weight: 800; font-size: 56px; margin-top: 30px; }
+  #fine { left: 50px; right: 50px; bottom: 50px; text-align: center; font-weight: 600; font-size: 24px; color: #FFCFC6; }
+</style></head><body>
+<div id="stage">
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" data-t="0" data-fx="fade">
+  <div id="k" class="abs" data-t=".1" data-fx="pop"><b>OFERTAS DE NATAL 🎄</b></div>
+  <div id="dots" class="abs" data-t=".2" data-fx="fade"></div>
+  <div id="slides"></div>
+  <div id="end" class="abs"><div class="a">Garanta o seu<br><span>presente de Natal!</span></div><div class="b">Venha até uma de nossas lojas 🎁</div></div>
+  <div id="fine" class="abs" data-t=".3" data-fx="fade">Valores no plano indicado. Consulte condições.</div>
+</div>
+<script src="offers.js"></script><script src="base.js"></script><script src="snow.js"></script>
+<script>
+const SL = 2.4, T0 = 0.5, END = T0 + OFFERS.length * SL, DUR = +(END + 3).toFixed(1);
+OFFERS.forEach((o, i) => {
+  const d = document.createElement("div"); d.className = "slide abs";
+  d.innerHTML = `<div class="glow"></div><img src="assets/${o.img}.png"><div class="nm">${o.nm}<small>${o.gb}</small></div>
+    <div class="pl"><span>${o.plan}</span></div>
+    <div class="pr"><div class="card"><span class="x">12x R$</span><span class="v">${o.inst}</span>
+    <span class="t">${o.was ? `de <s>R$ ${int(o.was)}</s> por ` : ""}Total R$ ${int(o.total)}</span></div></div>`;
+  $("#slides").appendChild(d); o.el = d;
+  $("#dots").appendChild(document.createElement("i"));
+});
+window.SFX_EVENTS = [{ type: "pop2", t: .15 }, ...OFFERS.map((o, i) => ({ type: "whoosh", t: T0 + i * SL - .25 })), ...OFFERS.map((o, i) => ({ type: "chime", t: T0 + i * SL + .45 })), { type: "impact", t: END }];
+window.render = function (t) {
+  animIn(t); snow(t);
+  OFFERS.forEach((o, i) => {
+    const a = T0 + i * SL, b = a + SL, x = easeOutCubic(prog(t, a - .25, a + .2)), y = easeInOut(prog(t, b - .25, b + .05));
+    o.el.style.visibility = t > a - .3 && t < b + .1 ? "visible" : "hidden";
+    o.el.style.transform = `translateX(${lerp(1080, 0, x) - 1080 * y}px)`;
+    const im = o.el.querySelector("img"); im.style.rotate = `${3 * Math.sin(t * 2 + i)}deg`;
+    const c = easeOutBack(prog(t, a + .35, a + .7), 1.8); const card = o.el.querySelector(".card");
+    card.style.opacity = clamp(c * 1.4); card.style.transform = `scale(${lerp(.5, 1, c)})`;
+  });
+  const cur = Math.min(OFFERS.length - 1, Math.floor((t - T0) / SL));
+  $$("#dots i").forEach((d, i) => { d.style.width = i === cur ? "48px" : "16px"; d.style.background = i === cur ? "#fff" : "rgba(255,255,255,.35)"; });
+  $("#dots").style.visibility = t < END ? "visible" : "hidden";
+  const e = easeOutBack(prog(t, END, END + .5), 1.5); $("#end").style.opacity = clamp(e * 1.4); $("#end").style.transform = `scale(${lerp(.7, 1, e)})`;
+};
+</script></body></html>

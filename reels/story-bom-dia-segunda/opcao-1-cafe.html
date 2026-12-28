@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Bom dia — Opção 1 Café</title>
+<style>
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #FFB347 0%, #FF7A3D 30%, #E3141B 70%, #8E0B10 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  #sun { left: 340px; top: 360px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, #FFF6C9 0%, #FFD45E 55%, rgba(255,200,80,0) 72%); }
+  #rays { left: 540px; top: 560px; width: 0; height: 0; }
+  #rays i { position: absolute; left: -12px; top: -330px; width: 24px; height: 110px; border-radius: 12px; background: #FFF3C4; transform-origin: 12px 330px; }
+  #logo { left: 50%; top: 80px; width: 420px; margin-left: -210px; }
+  #cup { left: 340px; top: 800px; width: 400px; height: 420px; }
+  #hello { left: 0; right: 0; top: 1230px; text-align: center; font-weight: 900; font-size: 190px; letter-spacing: -0.05em; line-height: 1; text-shadow: 0 10px 30px rgba(120,0,0,.35); }
+  #line2 { left: 60px; right: 60px; top: 1450px; text-align: center; font-weight: 800; font-size: 62px; line-height: 1.1; letter-spacing: -0.02em; }
+  #line2 span { color: #FFE27A; }
+  #line3 { left: 0; right: 0; top: 1640px; text-align: center; }
+  #line3 b { display: inline-block; background: #fff; color: #E3141B; font-weight: 900; font-size: 52px; padding: 14px 40px 18px; border-radius: 999px; }
+</style></head><body>
+<div id="stage">
+  <div id="sun" class="abs"></div><div id="rays" class="abs"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" data-t="0" data-fx="fade">
+  <svg id="cup" class="abs" viewBox="0 0 400 420" data-t=".2" data-fx="pop">
+    <g id="steam" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".85">
+      <path id="s1" d="M140 150 C110 110 170 90 140 40"/><path id="s2" d="M200 150 C170 110 230 90 200 40"/><path id="s3" d="M260 150 C230 110 290 90 260 40"/>
+    </g>
+    <path d="M70 180 H330 V300 C330 360 280 400 200 400 C120 400 70 360 70 300 Z" fill="#fff"/>
+    <path d="M330 210 C400 210 400 320 325 320" fill="none" stroke="#fff" stroke-width="26"/>
+    <rect x="110" y="236" width="180" height="16" rx="8" fill="#E3141B"/><rect x="140" y="268" width="120" height="16" rx="8" fill="#E3141B"/>
+  </svg>
+  <div id="hello" class="abs" data-t=".9" data-fx="pop">Bom dia!</div>
+  <div id="line2" class="abs" data-t="1.7">Segunda-feira chegou:<br><span>café na mão</span> e foco na semana</div>
+  <div id="line3" class="abs" data-t="3.0" data-fx="pop"><b>Boa semana para todos! ☀</b></div>
+</div>
+<script src="base.js"></script>
+<script>
+const DUR = 8;
+for (let i = 0; i < 12; i++) { const r = document.createElement("i"); r.style.transform = `rotate(${i * 30}deg)`; $("#rays").appendChild(r); }
+window.SFX_EVENTS = [{ type: "pop", t: .25 }, { type: "pop2", t: .95 }, { type: "chime", t: 3.05 }];
+window.render = function (t) {
+  animIn(t);
+  const s = easeOutCubic(prog(t, 0, 1.2));
+  $("#sun").style.transform = `translateY(${lerp(500, 0, s)}px) scale(${1 + .03 * Math.sin(t * 2)})`;
+  $("#rays").style.opacity = s;
+  $("#rays").style.transform = `translateY(${lerp(500, 0, s)}px) rotate(${t * 8}deg)`;
+  ["#s1", "#s2", "#s3"].forEach((id, i) => { const p = $(id); p.style.transform = `translateY(${-14 * ((t * 1.2 + i * .33) % 1)}px)`; p.style.opacity = .4 + .6 * Math.abs(Math.sin(t * 2 + i)); });
+  $("#cup").style.rotate = `${2 * Math.sin(t * 1.6)}deg`;
+};
+</script></body></html>

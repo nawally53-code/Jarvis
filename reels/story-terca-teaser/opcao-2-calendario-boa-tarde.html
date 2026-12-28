@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Terça — Opção 2 Calendário</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #k { left: 0; right: 0; top: 280px; text-align: center; font-weight: 900; font-size: 120px; letter-spacing: -0.05em; line-height: 1; }
+  #k2 { left: 0; right: 0; top: 420px; text-align: center; font-weight: 800; font-size: 46px; color: #FFD9D2; letter-spacing: .06em; }
+  #cal { left: 90px; right: 90px; top: 540px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; perspective: 1400px; }
+  .d { position: relative; height: 200px; border-radius: 24px; background: rgba(255,255,255,.14); border: 3px solid rgba(255,255,255,.3); display: grid; place-items: center;
+    font-weight: 900; font-size: 72px; color: rgba(255,255,255,.5); }
+  .d.past { color: rgba(255,255,255,.35); text-decoration: line-through; text-decoration-thickness: 5px; }
+  .d.today { color: transparent; border-color: #FFD45E; overflow: visible; }
+  .d .door { position: absolute; inset: -3px; border-radius: 24px; background: #fff; color: #E3141B; display: grid; place-items: center; font-weight: 900; font-size: 92px;
+    transform-origin: 0 50%; backface-visibility: hidden; box-shadow: 0 0 40px rgba(255,210,90,.7); }
+  .d .inside { position: absolute; inset: 0; display: grid; place-items: center; font-size: 96px; color: #fff; }
+  #reveal { left: 60px; right: 60px; top: 1250px; text-align: center; }
+  #reveal .a { font-weight: 800; font-size: 50px; color: #FFD9D2; }
+  #reveal .b { font-weight: 900; font-size: 104px; letter-spacing: -0.05em; line-height: .95; margin-top: 10px; color: #FFD45E; text-shadow: 0 0 40px rgba(255,210,90,.5); }
+  #reveal .c { font-weight: 800; font-size: 54px; margin-top: 18px; }
+</style></head><body>
+<div id="stage">
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" data-t="0" data-fx="fade">
+  <div id="k" class="abs" data-t=".1" data-fx="pop">Boa tarde!</div>
+  <div id="k2" class="abs" data-t=".4">CONTAGEM PARA O NATAL 🎄</div>
+  <div id="cal" class="abs" data-t=".6"></div>
+  <div id="reveal" class="abs">
+    <div class="a" data-t="2.9">A surpresa de hoje:</div>
+    <div class="b" data-t="3.2" data-fx="pop">Ofertas em<br>smartphones!</div>
+    <div class="c" data-t="3.8">Preparamos condições especiais 🎁</div>
+  </div>
+  <div id="next" class="abs" data-t="4.5" data-fx="pop"><span class="p">Veja no próximo story <i>➜</i></span></div>
+</div>
+<script src="base.js"></script><script src="snow.js"></script>
+<script>
+const DUR = 7;
+for (let d = 1; d <= 12; d++) {
+  const c = document.createElement("div");
+  c.className = "d" + (d < 8 ? " past" : d === 8 ? " today" : "");
+  c.innerHTML = d === 8 ? `<div class="inside">🎁</div><div class="door">8</div>` : d;
+  $("#cal").appendChild(c);
+}
+window.SFX_EVENTS = [{ type: "pop2", t: .15 }, { type: "click", t: 1.6 }, { type: "whoosh", t: 2.0 }, { type: "chime", t: 2.4 }, { type: "pop2", t: 4.55 }];
+window.render = function (t) {
+  animIn(t); snow(t);
+  const today = $(".d.today"), door = today.querySelector(".door");
+  const glow = 1 + 0.06 * Math.max(0, Math.sin(t * 7)) * (t < 2 ? 1 : 0);
+  today.style.transform = `scale(${glow * (1 + .08 * easeOutBack(prog(t, 1.5, 1.8), 2))})`;
+  const o = easeInOut(prog(t, 2.0, 2.5));
+  door.style.transform = `rotateY(${-115 * o}deg)`;
+  door.style.opacity = o > .95 ? 0 : 1;
+  const ins = easeOutBack(prog(t, 2.3, 2.7), 2); today.querySelector(".inside").style.transform = `scale(${lerp(.3, 1.2, ins)})`;
+};
+</script></body></html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Clientes de Natal — Onde tem celebração tem Claro</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .snow { opacity: .35 !important; }
+  /* campaign lockup: Onde tem / (celebração) / tem / Claro */
+  .lock { text-align: center; line-height: 1; color: #fff; }
+  .lock .la { font-weight: 800; font-size: 1em; letter-spacing: -0.01em; }
+  .lock .pill { display: inline-block; margin: .12em 0; padding: .05em .5em .14em; border: .055em solid #FF8A7A; border-radius: 999px; font-weight: 800; font-size: 1.06em;
+    box-shadow: 0 0 .35em rgba(255,110,90,.75), inset 0 0 .22em rgba(255,110,90,.55); background: rgba(150,8,14,.35); }
+  .lock .claro { position: relative; display: inline-block; font-weight: 700; font-size: 1.85em; letter-spacing: -0.02em; padding-right: .55em; margin-top: .02em; }
+  .lock .claro i { position: absolute; background: #fff; border-radius: .05em; }
+  .lock .claro i.v { right: .5em; top: -.08em; width: .085em; height: .3em; }
+  .lock .claro i.d { right: .22em; top: -.02em; width: .085em; height: .32em; transform: rotate(40deg); }
+  .lock .claro i.h { right: 0; top: .5em; width: .32em; height: .085em; }
+  /* one-line version for the footer */
+  .lockline { display: inline-flex; align-items: center; gap: 14px; font-weight: 800; font-size: 40px; color: #fff; white-space: nowrap; }
+  .lockline .pill { padding: 4px 22px 8px; border: 3px solid #FF8A7A; border-radius: 999px; box-shadow: 0 0 14px rgba(255,110,90,.7), inset 0 0 10px rgba(255,110,90,.5); background: rgba(150,8,14,.35); }
+  .lockline .claro { position: relative; font-weight: 700; font-size: 54px; padding-right: 30px; }
+  .lockline .claro i { position: absolute; background: #fff; border-radius: 2px; }
+  .lockline .claro i.v { right: 27px; top: -3px; width: 5px; height: 16px; } .lockline .claro i.d { right: 12px; top: 0; width: 5px; height: 17px; transform: rotate(40deg); } .lockline .claro i.h { right: 0; top: 27px; width: 17px; height: 5px; }
+
+  #hk { left: 50px; right: 50px; top: 620px; text-align: center; z-index: 30; }
+  #hk .t { font-weight: 900; font-size: 126px; letter-spacing: -0.05em; line-height: .95; }
+  #hk .t .w { display: inline-block; margin: 0 .1em; }
+  #hk .t .y { color: #FFD45E; }
+  #hk .t2 { display: inline-block; font-weight: 900; font-size: 88px; letter-spacing: -0.04em; line-height: 1.02; color: #FFD45E; margin-top: 60px; transform-origin: 50% 50%; }
+  #hk .t2 .w { display: inline-block; margin: 0 .1em; }
+  #hk .lock { font-size: 84px; margin-top: 60px; }
+  #foot { left: 0; right: 0; top: 1720px; text-align: center; z-index: 30; }
+  .shot { z-index: 20; border-radius: 32px; overflow: hidden; background: #2a0508; box-shadow: 0 0 0 8px rgba(255,255,255,.95), 0 40px 80px -24px rgba(40,0,0,.7); }
+  .shot .bg { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); object-fit: cover; filter: blur(30px) brightness(.55); }
+  .shot .fg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #end { z-index: 60; }
+  #end .lg { position: absolute; left: 50%; top: 260px; width: 560px; margin-left: -280px; }
+  #end .lock { position: absolute; left: 0; right: 0; top: 520px; font-size: 98px; }
+  #end .a { top: 1150px !important; font-size: 70px !important; }
+  #end .b { top: 1420px !important; font-size: 46px !important; }
+</style></head><body>
+<div id="stage">
+  <div id="snow"></div><div id="bb"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
+  <div id="hk" class="abs">
+    <div class="t"><span class="w">O</span><span class="w">Natal</span><span class="w">já</span><span class="w">chegou</span><span class="w">nas</span><span class="w">nossas</span><span class="w">lojas,</span></div><div class="t2">veja quem já está<br>aproveitando ↓</div>
+  </div>
+  <div id="shots"></div>
+  <div id="foot" class="abs"><span class="lockline">Onde tem <span class="pill">celebração</span> tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></span></div>
+  <div id="end" class="abs"><img class="lg in" src="assets/logo-caldas-mono.png" alt="">
+    <div class="lock in"><div class="la">Onde tem</div><div class="pill">celebração</div><div class="la">tem</div><div class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></div></div>
+    <div class="a in">Aproveite as nossas ofertas e <span>garanta o seu presente de Natal!</span></div>
+    <div class="b in">Venha até uma de nossas lojas</div></div>
+</div>
+<script src="base.js"></script><script src="common.js"></script>
+<script>
+const MODE = new URLSearchParams(location.search).get("mode") || "uma";
+const HOOK = 3.4, START = 3.4;
+// screens: "uma" = one photo per screen; "colagem" = 1 large + 2 small per screen
+const BOX = { big: [90, 280, 900, 1340] };
+let screens = [];
+if (MODE === "uma") screens = PHOTOS.map(src => ({ items: [{ src, box: BOX.big, fit: "contain" }], dur: 1.45 }));
+else {
+  for (let i = 0; i < PHOTOS.length; i += 3) {
+    const L = i % 2 === 0, g = PHOTOS.slice(i, i + 3);
+    const big = L ? [60, 280, 600, 1340] : [420, 280, 600, 1340], sx = L ? 680 : 60;
+    const items = [{ src: g[0], box: big, fit: "cover" }];
+    if (g[1]) items.push({ src: g[1], box: [sx, 280, 340, 655], fit: "cover" });
+    if (g[2]) items.push({ src: g[2], box: [sx, 965, 340, 655], fit: "cover" });
+    screens.push({ items, dur: 2.7 });
+  }
+}
+if (MODE === "grade") {            // 2x2 grid per screen
+  screens = [];
+  const B = [[60, 290, 470, 655], [550, 290, 470, 655], [60, 965, 470, 655], [550, 965, 470, 655]];
+  for (let i = 0; i < PHOTOS.length; i += 4) screens.push({ items: PHOTOS.slice(i, i + 4).map((src, k) => ({ src, box: B[k], fit: "cover" })), dur: 2.6 });
+}
+if (MODE === "leque") {            // three prints fanned out, centre one in front
+  screens = [];
+  for (let i = 0; i < PHOTOS.length; i += 3) {
+    const g = PHOTOS.slice(i, i + 3), items = [];
+    if (g[1]) items.push({ src: g[1], box: [40, 420, 520, 900], fit: "cover", rot: -9, z: 1 });
+    if (g[2]) items.push({ src: g[2], box: [520, 420, 520, 900], fit: "cover", rot: 9, z: 1 });
+    items.push({ src: g[0], box: [230, 330, 620, 1100], fit: "cover", rot: 0, z: 2 });
+    screens.push({ items, dur: 2.6 });
+  }
+}
+if (MODE === "parede") {           // one wall that fills up with every customer
+  const C = 3, W = 300, H = 262, G = 14, X0 = (1080 - (C * W + (C - 1) * G)) / 2, Y0 = 300;
+  screens = [{ items: PHOTOS.map((src, i) => ({ src, box: [X0 + (i % C) * (W + G), Y0 + Math.floor(i / C) * (H + G), W, H], fit: "cover" })), dur: 9.5, stag: .42, small: true }];
+}
+if (MODE === "carrossel") {        // no collage: a sliding filmstrip, centre photo enlarged
+  screens = [{ items: PHOTOS.map(src => ({ src, box: [230, 330, 620, 1100], fit: "cover" })), dur: PHOTOS.length * 1.35 + .4, carousel: true }];
+}
+let acc = START; screens.forEach(s => { s.a = acc; acc += s.dur; s.b = acc; });
+const END = acc, DUR = +(END + 4.2).toFixed(1);
+screens.forEach((s, si) => s.items.forEach((it, k) => {
+  const [x, y, w, h] = it.box, d = document.createElement("div"); d.className = "shot abs"; d.style.zIndex = 20 + si;
+  Object.assign(d.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+  if (it.z) d.style.zIndex = 20 + si * 3 + it.z;
+  if (s.small) d.style.borderRadius = "18px", d.style.boxShadow = "0 0 0 5px rgba(255,255,255,.95), 0 20px 40px -18px rgba(40,0,0,.7)";
+  d.innerHTML = `<img class="bg" src="${it.src}"><img class="fg" src="${it.src}" style="object-fit:${it.fit};object-position:50% 32%">`;
+  $("#shots").appendChild(d); it.el = d; it.fg = d.querySelector(".fg"); it.k = k;
+}));
+baubles($("#bb"), [[70, 150, 80, GOLD], [175, 70, 50, REDB], [1010, 170, 86, GOLD], [905, 80, 56, WHITE]]);
+const sn = makeSnow($("#snow"));
+window.SFX_EVENTS = [{ type: "impact", t: .15 }, { type: "pop2", t: 1.6 }, { type: "whoosh", t: START - .35 }, { type: "impact", t: END }, { type: "neon", t: END + .6 }];
+window.render = function (t) {
+  snowAt(sn, t); swingBaubles(t);
+  // hook
+  { const out = easeInOut(prog(t, HOOK - .4, HOOK)), h = $("#hk"); h.style.visibility = t < HOOK + .05 ? "visible" : "hidden";
+    $$("#hk .w").forEach((w, i) => { const y = easeOutCubic(prog(t, .2 + i * .1, .6 + i * .1)); w.style.opacity = y * (1 - out); w.style.translate = `0 ${lerp(40, 0, y) - 40 * out}px`; });
+    const v = easeOutBack(prog(t, 1.55, 2.0), 1.6), t2 = $("#hk .t2"); t2.style.opacity = clamp(v * 1.4) * (1 - out); t2.style.transform = `translateY(${-40 * out}px) scale(${lerp(.6, 1, v)})`; }
+  // photos
+  screens.forEach((s, si) => {
+    const last = si === screens.length - 1, on = t >= s.a - .4 && t < (last ? END + .3 : s.b + .02);
+    if (s.carousel) {
+      // size each card to its photo's own proportions (nothing cropped), centred on the same axis
+      if (!s.sized) { s.sized = true; s.items.forEach(it => { const r = it.fg.naturalWidth / it.fg.naturalHeight; let h = 1100, w = h * r; if (w > 800) { w = 800; h = w / r; }
+        Object.assign(it.el.style, { width: w + "px", height: h + "px", left: (540 - w / 2) + "px", top: (330 + (1100 - h) / 2) + "px" }); it.fg.style.objectFit = "contain"; }); }
+      const SPc = 1.35, step = 700;
+      const k = (t - s.a) / SPc, base = Math.floor(k), f = k - base, pos = clamp(base + easeInOut(clamp((f - .62) / .38)), 0, s.items.length - 1);
+      const fade = last ? 1 - prog(t, END - .2, END + .2) : 1;
+      s.items.forEach((it, i) => {
+        const dx = (i - pos) * step, dist = Math.abs(i - pos), vis = on && dist < 2.2;
+        it.el.style.visibility = vis ? "visible" : "hidden"; if (!vis) return;
+        const inn = easeOutCubic(prog(t, s.a - .4, s.a + .1));
+        it.el.style.zIndex = 40 - Math.round(dist * 10);
+        it.el.style.opacity = clamp(1.25 - dist * .55) * inn * fade;
+        it.el.style.transform = `translateX(${dx + lerp(500, 0, inn)}px) scale(${1 - Math.min(dist, 1) * .22}) rotate(${clamp(i - pos, -1, 1) * 4}deg)`;
+        it.fg.style.transform = `scale(${1.04 - .04 * Math.min(dist, 1)})`;
+      });
+      return;
+    }
+    s.items.forEach(it => {
+      it.el.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+      const t0 = s.a - .4 + it.k * (s.stag || .12), x = easeOutCubic(prog(t, t0, t0 + .45)), out = last ? prog(t, END - .2, END + .2) : easeInOut(prog(t, s.b - .3, s.b));
+      it.el.style.opacity = clamp(x * 1.5) * (1 - out);
+      const r = it.rot || 0;
+      it.el.style.transform = s.small ? `scale(${lerp(.4, 1, easeOutBack(clamp(x), 1.4)) * (1 - .04 * out)})` : `translateY(${lerp(80, 0, x) - 60 * out}px) rotate(${lerp(r * 1.8, r, x)}deg) scale(${lerp(.96, 1, x)})`;
+      it.fg.style.transform = `scale(${lerp(1, 1.05, prog(t, s.a - .4, s.b))})`;
+    });
+  });
+  $("#foot").style.opacity = easeOutCubic(prog(t, START - .2, START + .3)) * (1 - prog(t, END - .2, END + .1));
+  // closing
+  { const e = easeOutCubic(prog(t, END - .3, END + .1)); $("#end").style.visibility = t >= END - .3 ? "visible" : "hidden"; $("#end").style.opacity = e;
+    $$("#end .in").forEach((el, i) => { const y = easeOutCubic(prog(t, END + .1 + i * .2, END + .6 + i * .2)); el.style.opacity = y; el.style.translate = `0 ${lerp(40, 0, y)}px`; }); }
+  $("#logo").style.opacity = t < END ? 1 : 0;
+};
+</script></body></html>

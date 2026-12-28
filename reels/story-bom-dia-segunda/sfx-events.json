@@ -1,0 +1,21 @@
+{
+ "duration": 8,
+ "events": [
+  {
+   "type": "pop",
+   "t": 1
+  },
+  {
+   "type": "pop",
+   "t": 2.1
+  },
+  {
+   "type": "pop",
+   "t": 3.2
+  },
+  {
+   "type": "chime",
+   "t": 4.55
+  }
+ ]
+}

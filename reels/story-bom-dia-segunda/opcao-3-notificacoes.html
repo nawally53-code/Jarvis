@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story Bom dia — Opção 3 Notificações</title>
+<style>
+  @font-face { font-family: "ID"; font-weight: 600; src: url(assets/fonts/InterDisplay-SemiBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(160deg, #2A0507 0%, #7A0A10 45%, #E3141B 80%, #FF6A3D 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+  #date { left: 0; right: 0; top: 230px; text-align: center; font-weight: 700; font-size: 46px; color: #FFD9D2; }
+  #clock { left: 0; right: 0; top: 280px; text-align: center; font-weight: 800; font-size: 300px; letter-spacing: -0.04em; line-height: 1; }
+  .nt { left: 50px; right: 50px; display: flex; gap: 26px; align-items: flex-start; padding: 30px 32px; border-radius: 44px; background: rgba(255,255,255,.22);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 2px solid rgba(255,255,255,.25); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  .nt .ic { flex: none; width: 96px; height: 96px; border-radius: 24px; background: #fff; display: grid; place-items: center; }
+  .nt .ic img { width: 84px; }
+  .nt .bd { flex: 1; min-width: 0; }
+  .nt .hd { display: flex; justify-content: space-between; font-weight: 700; font-size: 32px; color: #FFE7E1; }
+  .nt .ti { font-weight: 900; font-size: 44px; margin-top: 4px; letter-spacing: -0.02em; }
+  .nt .ms { font-weight: 600; font-size: 38px; margin-top: 4px; line-height: 1.2; color: #FFF3F0; }
+  #end { left: 60px; right: 60px; top: 1640px; text-align: center; font-weight: 900; font-size: 70px; letter-spacing: -0.03em; line-height: 1.05; }
+  #end span { color: #FFD45E; }
+  #bar { left: 50%; bottom: 40px; width: 300px; height: 12px; margin-left: -150px; border-radius: 6px; background: rgba(255,255,255,.8); }
+</style></head><body>
+<div id="stage">
+  <div class="blob" style="left:-200px;top:900px;width:700px;height:700px;background:#FF8A3D;opacity:.5"></div>
+  <div class="blob" style="left:600px;top:1300px;width:600px;height:600px;background:#FFD45E;opacity:.35"></div>
+  <div id="date" class="abs" data-t=".1" data-fx="fade">segunda-feira, 7 de dezembro</div>
+  <div id="clock" class="abs" data-t="0" data-fx="fade">08:00</div>
+  <div class="abs nt" style="top:720px" data-t="1.0" data-fx="pop"><div class="ic"><img src="assets/logo-caldas-branca.png" style="filter:brightness(0) saturate(100%) invert(14%) sepia(97%) saturate(6000%) hue-rotate(354deg)"></div>
+    <div class="bd"><div class="hd"><span>CALDAS CELULARES</span><span>agora</span></div><div class="ti">Bom dia! ☀</div><div class="ms">Uma nova semana começou.</div></div></div>
+  <div class="abs nt" style="top:1000px" data-t="2.1" data-fx="pop"><div class="ic"><img src="assets/logo-caldas-branca.png" style="filter:brightness(0) saturate(100%) invert(14%) sepia(97%) saturate(6000%) hue-rotate(354deg)"></div>
+    <div class="bd"><div class="hd"><span>CALDAS CELULARES</span><span>agora</span></div><div class="ti">Lembrete da semana</div><div class="ms">Novidades de dezembro esperando por você.</div></div></div>
+  <div class="abs nt" style="top:1280px" data-t="3.2" data-fx="pop"><div class="ic"><img src="assets/logo-caldas-branca.png" style="filter:brightness(0) saturate(100%) invert(14%) sepia(97%) saturate(6000%) hue-rotate(354deg)"></div>
+    <div class="bd"><div class="hd"><span>CALDAS CELULARES</span><span>agora</span></div><div class="ti">Portas abertas</div><div class="ms">Venha aproveitar as ofertas especiais de Natal 🎄🎅🏻</div></div></div>
+  <div id="end" class="abs" data-t="4.5">Boa semana! <span>Conte com a gente.</span></div>
+  <div id="bar" class="abs" data-t=".2" data-fx="fade"></div>
+</div>
+<script src="base.js"></script>
+<script>
+const DUR = 8;
+window.SFX_EVENTS = [{ type: "pop", t: 1.0 }, { type: "pop", t: 2.1 }, { type: "pop", t: 3.2 }, { type: "chime", t: 4.55 }];
+window.render = function (t) {
+  animIn(t);
+  $$(".blob").forEach((b, i) => { b.style.transform = `translate(${40 * Math.sin(t * .6 + i * 2)}px, ${30 * Math.cos(t * .5 + i)}px)`; });
+  // notifications drop in from above
+  $$(".nt").forEach(n => { const t0 = +n.dataset.t, x = easeOutBack(prog(t, t0, t0 + .45), 1.4); n.style.transform = `translateY(${lerp(-160, 0, x)}px) scale(${lerp(.9, 1, x)})`; });
+};
+</script></body></html>

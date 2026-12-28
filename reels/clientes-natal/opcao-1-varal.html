@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Clientes de Natal — Opção 1 Varal de fotos</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #tape { left: 0; top: 0; width: 1080px; height: 1920px; z-index: 20; }
+  .rope { position: absolute; left: 0; height: 120px; }
+  .rope svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .pol { position: absolute; width: 440px; padding: 20px 20px 70px; background: #FBFAF7; border-radius: 10px; box-shadow: 0 30px 50px -20px rgba(40,0,0,.7); transform-origin: 50% -30px; }
+  .pol .ph { width: 400px; height: 560px; border-radius: 4px; overflow: hidden; background: #ddd; }
+  .pol .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .pol .cap { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-weight: 800; font-size: 32px; color: #C10F15; }
+  .pin { position: absolute; left: 50%; top: -46px; width: 34px; height: 86px; margin-left: -17px; border-radius: 6px; background: linear-gradient(90deg, #B5803F, #E2B479 50%, #B5803F); box-shadow: 0 6px 10px rgba(0,0,0,.35); }
+  .pin::after { content: ""; position: absolute; left: 6px; right: 6px; top: 34px; height: 8px; border-radius: 4px; background: #8a5a22; }
+</style></head><body>
+<div id="stage">
+  <div id="snow"></div><div id="bb"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
+  <div id="hook" class="abs"><div class="k">🎄 NATAL CLARO</div>
+    <div class="t"><span class="w">O</span><span class="w">Natal</span><span class="w">já</span><span class="w">chegou</span><span class="w">nas</span><span class="w y">nossas</span><span class="w y">lojas!</span></div></div>
+  <div id="tape" class="abs"></div>
+  <div id="end" class="abs"><img class="in" src="assets/logo-caldas-mono.png" alt="">
+    <div class="a in">Aproveite as nossas ofertas e <span>garanta o seu presente de Natal!</span> 🎁</div>
+    <div class="b in">Venha até uma de nossas lojas</div></div>
+</div>
+<script src="base.js"></script><script src="common.js"></script>
+<script>
+// a long clothesline (two ropes) that scrolls sideways; photos are clipped on it with wooden pins
+const ROWS = [{ y: 330 }, { y: 1070 }];
+const COLW = 520, PER = 4.0;                  // screen width per pair of photos, seconds per screen
+const HOOK = 2.6, START = 2.4;
+const COLS = Math.ceil(PHOTOS.length / 2);    // 8 columns (last one with one photo)
+const END = START + (COLS / 2) * PER + .4, DUR = +(END + 3.6).toFixed(1);
+const CAPS = ["Feliz Natal!", "Presente garantido 🎁", "Natal Claro 🎄", "Ho ho ho! 🎅", "Esse é o meu novo!", "Natal conectado ✨"];
+const tape = $("#tape"), W = 300 + COLS * COLW;
+tape.style.width = W + "px";
+ROWS.forEach((r, ri) => {
+  const rope = document.createElement("div"); rope.className = "rope"; rope.style.top = (r.y - 60) + "px"; rope.style.width = W + "px";
+  let d = "M0 20 "; for (let x = 0; x < W; x += COLW) d += `Q ${x + COLW / 2} 90 ${x + COLW} 20 `;
+  const bulbs = Array.from({ length: Math.floor(W / 65) }, (_, i) => { const x = i * 65 + 30, u = (x % COLW) / COLW, y = 20 + 70 * 4 * u * (1 - u);
+    return `<circle class="bulb" cx="${x}" cy="${y + 12}" r="11" fill="${["#FFD45E", "#FFFFFF", "#7CF27C"][i % 3]}"/>`; }).join("");
+  rope.innerHTML = `<svg width="${W}" height="120"><path d="${d}" fill="none" stroke="#2E7D32" stroke-width="8"/>${bulbs}</svg>`;
+  tape.appendChild(rope);
+});
+const pols = PHOTOS.map((src, i) => {
+  const col = Math.floor(i / 2), row = i % 2, x = 300 + col * COLW + (COLW - 440) / 2, y = ROWS[row].y + 18;
+  const p = document.createElement("div"); p.className = "pol"; Object.assign(p.style, { left: x + "px", top: y + "px" });
+  p.innerHTML = `<div class="pin"></div><div class="ph"><img src="${src}"></div><div class="cap">${CAPS[i % CAPS.length]}</div>`;
+  tape.appendChild(p); return { p, col, i };
+});
+baubles($("#bb"), [[70, 200, 90, GOLD], [170, 110, 56, REDB], [1010, 230, 96, GOLD], [910, 120, 60, WHITE]]);
+const sn = makeSnow($("#snow"));
+// scroll: holds on each screen (2 columns), eases between screens
+function scrollAt(t) {
+  const s = (t - START) / PER, k = Math.floor(s), f = s - k;
+  const eased = k + easeInOut(clamp((f - .72) / .28));
+  return clamp(eased, 0, COLS / 2) * 2 * COLW;
+}
+window.SFX_EVENTS = [{ type: "pop2", t: .2 }, ...Array.from({ length: COLS / 2 }, (_, k) => ({ type: "whoosh", t: START + k * PER - .9 })), { type: "chime", t: START + .3 }, { type: "impact", t: END }];
+window.render = function (t) {
+  snowAt(sn, t); swingBaubles(t); hookAndEnd(t, HOOK, END);
+  const enter = easeOutCubic(prog(t, START - .4, START + .6));
+  const sx = t < START ? 0 : scrollAt(t);
+  tape.style.transform = `translateX(${lerp(1080, 0, enter) - 300 + 20 - sx}px)`;
+  tape.style.visibility = t > START - .5 && t < END + .3 ? "visible" : "hidden";
+  const v = (t - START) / PER;
+  pols.forEach(({ p, col, i }) => { const settle = Math.max(0, 1 - Math.abs(v * 2 - col) / 2); p.style.transform = `rotate(${(i % 2 ? -1 : 1) * (2 + 3 * Math.sin(t * 2.2 + i)) * (.4 + .6 * settle)}deg)`; });
+  $$(".bulb").forEach((b, i) => { b.style.opacity = .4 + .6 * (Math.sin(t * 5 + i * 1.7) > 0 ? 1 : .25); });
+  $("#logo").style.opacity = t < END ? 1 : 0;
+};
+</script></body></html>

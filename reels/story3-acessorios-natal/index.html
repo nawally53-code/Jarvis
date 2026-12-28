@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Story 3 — Acessórios DEVIA de Natal</title>
+<style>
+  @font-face { font-family: "ID"; font-weight: 700; src: url(assets/fonts/InterDisplay-Bold.otf); }
+  @font-face { font-family: "ID"; font-weight: 800; src: url(assets/fonts/InterDisplay-ExtraBold.otf); }
+  @font-face { font-family: "ID"; font-weight: 900; src: url(assets/fonts/InterDisplay-Black.otf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: "ID", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(760px 760px at 50% 44%, #F4473F 0%, #D51C1F 45%, #A10E13 75%, #74080C 100%); }
+  .abs { position: absolute; will-change: transform, opacity; }
+  .eb { position: absolute; top: 0; width: 0; z-index: 45; }
+  .eb .s { position: absolute; left: -1.5px; top: 0; width: 3px; background: rgba(255,230,180,.8); }
+  .eb .c { position: absolute; border-radius: 4px; background: linear-gradient(90deg, #9C6410, #FFE9A6, #9C6410); }
+  .eb .o { position: absolute; border-radius: 50%; box-shadow: 0 14px 22px -8px rgba(40,0,0,.6), inset -6px -8px 14px rgba(0,0,0,.18); }
+  #logo { left: 50%; top: 70px; width: 380px; margin-left: -190px; z-index: 31; }
+
+  #intro { left: 60px; right: 60px; top: 700px; text-align: center; z-index: 20; }
+  #intro .a { font-weight: 800; font-size: 58px; color: #FFD9D2; letter-spacing: -0.02em; }
+  #intro .b { font-weight: 900; font-size: 128px; letter-spacing: -0.05em; line-height: .95; margin-top: 16px; }
+  #intro .b span { color: #FFD45E; }
+  #intro .gift { font-size: 160px; line-height: 1; margin-bottom: 30px; }
+
+  .prod { inset: 0; z-index: 10; }
+  .prod .hd { position: absolute; left: 0; right: 0; top: 200px; text-align: center; }
+  .prod .hd small { display: block; font-weight: 800; font-size: 30px; letter-spacing: .3em; color: #FFD9D2; }
+  .prod .hd b { display: block; font-weight: 900; font-size: 92px; letter-spacing: -0.04em; line-height: 1; margin-top: 4px; }
+  .prod .hd b span { color: #FFD45E; }
+  .card { position: absolute; left: 200px; top: 370px; width: 680px; height: 1209px; border-radius: 48px; overflow: hidden; background: #222;
+    box-shadow: 0 0 0 10px #fff, 0 40px 80px -24px rgba(40,0,0,.7); }
+  .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* gift wrap over the card that unwraps */
+  .wrap { position: absolute; left: 190px; top: 360px; width: 700px; height: 1229px; border-radius: 52px; overflow: hidden; }
+  .wrap .p { position: absolute; top: 0; width: 50%; height: 100%;
+    background: repeating-linear-gradient(45deg, #E3141B 0 40px, #C10F15 40px 80px); }
+  .wrap .p.l { left: 0; } .wrap .p.r { right: 0; }
+  .wrap .rv { position: absolute; left: 315px; top: 0; width: 70px; height: 100%; background: #FFD45E; }
+  .wrap .rh { position: absolute; left: 0; top: 580px; width: 100%; height: 70px; background: #FFD45E; }
+  .bow { position: absolute; left: 400px; top: 820px; width: 280px; height: 180px; z-index: 12; }
+  .bow i { position: absolute; top: 0; width: 150px; height: 150px; border: 38px solid #FFD45E; border-radius: 50% 50% 10% 50%; }
+  .bow i:nth-of-type(1) { left: -6px; transform: rotate(-30deg); } .bow i:nth-of-type(2) { right: -6px; transform: rotate(30deg) scaleX(-1); }
+  .bow b { position: absolute; left: 110px; top: 70px; width: 60px; height: 60px; border-radius: 16px; background: #E9A925; }
+  .tag { position: absolute; display: inline-flex; align-items: center; gap: 14px; background: #fff; color: #1a1a1c; font-weight: 800; font-size: 38px; padding: 18px 30px 18px 20px; border-radius: 999px;
+    white-space: nowrap; box-shadow: 0 20px 40px -14px rgba(40,0,0,.6); z-index: 15; }
+  .tag i { width: 22px; height: 22px; border-radius: 50%; background: #E3141B; display: block; flex: none; }
+
+  #end { inset: 0; z-index: 40; background: radial-gradient(760px 760px at 50% 44%, #F4473F 0%, #D51C1F 45%, #A10E13 75%, #74080C 100%); }
+  #end img { position: absolute; left: 50%; top: 420px; width: 640px; margin-left: -320px; }
+  #end .a { position: absolute; left: 50px; right: 50px; top: 720px; text-align: center; font-weight: 900; font-size: 96px; letter-spacing: -0.05em; line-height: .98; }
+  #end .a span { color: #FFD45E; }
+  #end .b { position: absolute; left: 60px; right: 60px; top: 1060px; text-align: center; font-weight: 800; font-size: 54px; line-height: 1.15; }
+  #end .c { position: absolute; left: 60px; right: 60px; top: 1260px; text-align: center; font-weight: 600; font-size: 28px; color: #FFCFC6; }
+</style></head><body>
+<div id="stage">
+  <div id="baubles"></div>
+  <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
+  <div id="intro" class="abs"><div class="gift">🎁</div><div class="a">E para completar o presente…</div><div class="b">Acessórios <span>DEVIA!</span></div></div>
+  <div id="prods"></div>
+  <div id="end" class="abs"><img src="assets/logo-caldas-mono.png" alt="">
+    <div class="a">Presente completo: <span>smartphone + acessório</span> 🎄</div>
+    <div class="b">Venha até uma de nossas lojas e aproveite!</div>
+    <div class="c">Consulte disponibilidade e condições em loja.</div></div>
+</div>
+<script src="base.js"></script>
+<script>
+const CLIPS = "../acessorios-novidades/assets/clips/";
+const FPS = 30;
+const P = [
+  { clip: "a1", frames: 180, brand: "DEVIA", name: 'Sound Lite <span>3</span>', a: 2.2, b: 8.2,
+    tags: [["Caixa de som magnética", "L", 520, .9], ["Gruda no celular", "R", 980, 1.9], ["Som potente e compacto", "L", 1380, 3.0]] },
+  { clip: "b2", frames: 242, brand: "DEVIA", name: 'Ultra <span>Watch</span>', a: 8.2, b: 14.6,
+    tags: [["Frequência cardíaca", "R", 560, 1.0], ["Monitor de sono", "L", 980, 2.6], ["Controle de música", "R", 1380, 4.2]] },
+];
+const END = 14.6, DUR = 18.0;
+const GOLD = "radial-gradient(circle at 32% 28%, #FFF6C9 0%, #FFD45E 25%, #E9A925 60%, #9C6410 100%)";
+const WHITE = "radial-gradient(circle at 32% 28%, #FFFFFF 0%, #F4EEEA 45%, #CFC3BE 100%)";
+const REDB = "radial-gradient(circle at 32% 28%, #FF9A92 0%, #E3141B 45%, #7A070B 100%)";
+[[70, 210, 96, GOLD], [165, 120, 60, REDB], [250, 80, 60, WHITE], [1010, 260, 100, GOLD], [915, 140, 66, WHITE], [830, 70, 50, REDB]].forEach(([x, len, d, bg], i) => {
+  $("#baubles").insertAdjacentHTML("beforeend", `<div class="eb" style="left:${x}px"><i class="s" style="height:${len}px"></i>
+    <i class="c" style="top:${len - 4}px;left:${-d * .17}px;width:${d * .34}px;height:${d * .22}px"></i>
+    <i class="o" style="top:${len + d * .14}px;left:${-d / 2}px;width:${d}px;height:${d}px;background:${bg}"></i></div>`);
+});
+P.forEach(p => {
+  const d = document.createElement("div"); d.className = "prod abs";
+  d.innerHTML = `<div class="hd"><small>${p.brand}</small><b>${p.name}</b></div><div class="card"><img></div>
+    <div class="wrap"><div class="p l"></div><div class="p r"></div><div class="rv"></div><div class="rh"></div></div><div class="bow"><i></i><i></i><b></b></div>` +
+    p.tags.map(([tx, side, y]) => `<div class="tag" style="top:${y}px;${side === "L" ? "left" : "right"}:50px"><i></i>${tx}</div>`).join("");
+  $("#prods").appendChild(d); p.el = d; p.img = d.querySelector(".card img"); p.tagEls = [...d.querySelectorAll(".tag")];
+});
+function showFrame(img, clip, n, max) {
+  n = Math.max(1, Math.min(max, n)); const src = `${CLIPS}${clip}/f${String(n).padStart(4, "0")}.jpg`;
+  if (img.dataset.src === src) return Promise.resolve(); img.dataset.src = src; img.src = src; return img.decode().catch(() => {});
+}
+window.SFX_EVENTS = [{ type: "pop2", t: .2 },
+  ...P.flatMap(p => [{ type: "whoosh", t: p.a - .3 }, { type: "pop", t: p.a + .35 }, { type: "chime", t: p.a + .55 }, ...p.tags.map(tg => ({ type: "pop2", t: p.a + tg[3] }))]),
+  { type: "impact", t: END }];
+window.render = async function (t) {
+  const waits = [];
+  $$(".eb").forEach((e, i) => { e.style.transform = `rotate(${3 * Math.sin(t * 1.6 + i)}deg)`; e.style.transformOrigin = "0 0"; });
+  { const x = easeOutBack(prog(t, .15, .6), 1.4), o = 1 - easeInOut(prog(t, 1.75, 2.15));
+    $("#intro").style.opacity = clamp(x * 1.4) * o; $("#intro").style.transform = `scale(${lerp(.7, 1, x) * (1 + .05 * (1 - o))})`;
+    $("#intro .gift").style.rotate = `${t < 1.6 ? 8 * Math.sin(t * 14) * Math.min(1, t) : 0}deg`; $("#intro").style.visibility = t < 2.2 ? "visible" : "hidden"; }
+  P.forEach((p, i) => {
+    const on = t >= p.a - .4 && t < p.b + .05; p.el.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+    const inn = easeOutCubic(prog(t, p.a - .4, p.a)), out = easeInOut(prog(t, p.b - .35, p.b));
+    p.el.style.opacity = inn * (1 - out); p.el.style.transform = `translateY(${lerp(120, 0, inn) - 120 * out}px)`;
+    waits.push(showFrame(p.img, p.clip, Math.floor(Math.max(0, t - (p.a + .3)) * FPS) + 1, p.frames));
+    // unwrap: bow flies up, paper halves slide out
+    const u = easeInOut(prog(t, p.a + .35, p.a + .9));
+    const bw = p.el.querySelector(".bow"); bw.style.transform = `translateY(${-900 * easeInOut(prog(t, p.a + .3, p.a + .7))}px) rotate(${-30 * u}deg)`;
+    bw.style.opacity = 1 - prog(t, p.a + .55, p.a + .7);
+    p.el.querySelector(".p.l").style.transform = `translateX(${-110 * u}%)`; p.el.querySelector(".p.r").style.transform = `translateX(${110 * u}%)`;
+    ["rv", "rh"].forEach(c => { p.el.querySelector("." + c).style.opacity = 1 - prog(t, p.a + .3, p.a + .45); });
+    p.el.querySelector(".wrap").style.visibility = u < 1 ? "visible" : "hidden";
+    p.tagEls.forEach((el, k) => { const t0 = p.a + p.tags[k][3], x = easeOutBack(prog(t, t0, t0 + .4), 1.5), dx = p.tags[k][1] === "L" ? -500 : 500;
+      el.style.opacity = clamp(x * 1.4); el.style.transform = `translateX(${lerp(dx, 0, x)}px)`; el.querySelector("i").style.transform = `scale(${1 + .15 * Math.sin(t * 8)})`; });
+  });
+  { const x = easeOutCubic(prog(t, END - .3, END + .1)); $("#end").style.visibility = t >= END - .3 ? "visible" : "hidden"; $("#end").style.opacity = x;
+    $$("#end img, #end .a, #end .b, #end .c").forEach((el, i) => { const y = easeOutCubic(prog(t, END + .1 + i * .15, END + .55 + i * .15)); el.style.opacity = y; el.style.translate = `0 ${lerp(40, 0, y)}px`; }); }
+  $("#logo").style.opacity = t < END ? 1 : 0;
+  await Promise.all(waits);
+};
+</script></body></html>
