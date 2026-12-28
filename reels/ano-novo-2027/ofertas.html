@@ -2,39 +2,47 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Story — Ano novo, celular novo</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  @font-face { font-family: "DMS"; font-style: italic; src: url(assets/fonts/dm-serif-display-latin-400-italic.woff2); }
+  @font-face { font-family: "BOD"; font-style: italic; font-weight: 600; src: url(assets/fonts/bodoni-moda-latin-600-italic.woff2); }
   html, body { width: 1080px; height: 1920px; }
   #stage { background: radial-gradient(900px 1100px at 50% 40%, #2B2418 0%, #15110B 50%, #070604 100%); }
   .gold-t { background: linear-gradient(180deg, #FFF6D6 0%, #F3D48A 35%, #D3A14B 70%, #9C6C22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .ln { position: absolute; left: 50%; height: 2px; background: linear-gradient(90deg, rgba(231,199,126,0), #E7C77E 30%, #FFF2CC 50%, #E7C77E 70%, rgba(231,199,126,0)); }
   #yr { left: 0; right: 0; top: 150px; text-align: center; font-weight: 600; font-size: 34px; letter-spacing: .5em; color: #E7C77E; padding-left: .5em; }
   /* hook */
-  #h1 { left: 0; right: 0; top: 560px; text-align: center; font-family: "DMS"; font-style: italic; font-size: 170px; line-height: 1; }
-  #h2 { left: 0; right: 0; top: 760px; text-align: center; font-family: "DMS"; font-style: italic; font-size: 170px; line-height: 1; }
+  #h1 { left: 0; right: 0; top: 560px; text-align: center; font-family: "BOD"; font-style: italic; font-weight: 600; font-size: 150px; line-height: 1; }
+  #h2 { left: 0; right: 0; top: 750px; text-align: center; font-family: "BOD"; font-style: italic; font-weight: 600; font-size: 150px; line-height: 1; }
   #hl { top: 990px; width: 520px; margin-left: -260px; }
   #h3 { left: 0; right: 0; top: 1030px; text-align: center; font-weight: 500; font-size: 48px; color: #F3EADB; }
   #h3 b { color: #E7C77E; font-weight: 700; }
   /* product cards */
   .card { position: absolute; inset: 0; opacity: 0; }
-  .card .ph { position: absolute; left: 50%; top: 330px; height: 820px; max-width: 920px; object-fit: contain; filter: drop-shadow(0 40px 50px rgba(0,0,0,.6)); }
-  .card .glow { position: absolute; left: 140px; top: 360px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(231,190,110,.30), rgba(231,190,110,0) 65%); }
-  .card .br { position: absolute; left: 0; right: 0; top: 1200px; text-align: center; font-weight: 600; font-size: 30px; letter-spacing: .4em; color: #E7C77E; padding-left: .4em; }
-  .card .nm { position: absolute; left: 0; right: 0; top: 1245px; text-align: center; font-weight: 800; font-size: 84px; color: #fff; }
-  .card .pl { position: absolute; left: 0; right: 0; top: 1355px; text-align: center; font-weight: 500; font-size: 34px; color: #D9CDB6; }
-  .card .pr { position: absolute; left: 150px; right: 150px; top: 1430px; padding: 26px 0 30px; text-align: center; border: 2px solid #E7C77E; border-radius: 30px; background: rgba(20,15,8,.55); box-shadow: 0 0 26px rgba(231,190,110,.25); }
+  .card .ph { position: absolute; left: 50%; top: 300px; height: 780px; max-width: 920px; object-fit: contain; filter: drop-shadow(0 40px 50px rgba(0,0,0,.6)); }
+  .card .glow { position: absolute; left: 140px; top: 300px; width: 800px; height: 800px; border-radius: 50%; background: radial-gradient(circle, rgba(231,190,110,.30), rgba(231,190,110,0) 65%); }
+  .card .br { position: absolute; left: 0; right: 0; top: 1140px; text-align: center; font-weight: 600; font-size: 30px; letter-spacing: .4em; color: #E7C77E; padding-left: .4em; }
+  .card .nm { position: absolute; left: 0; right: 0; top: 1182px; text-align: center; font-weight: 800; font-size: 84px; color: #fff; }
+  .card .pl { position: absolute; left: 0; right: 0; top: 1290px; text-align: center; font-weight: 500; font-size: 34px; color: #D9CDB6; }
+  .card .pr { position: absolute; left: 150px; right: 150px; top: 1360px; padding: 26px 0 30px; text-align: center; border: 2px solid #E7C77E; border-radius: 30px; background: rgba(20,15,8,.55); box-shadow: 0 0 26px rgba(231,190,110,.25); }
   .card .pr .x { font-weight: 600; font-size: 40px; color: #F3EADB; }
   .card .pr .v { font-weight: 900; font-size: 104px; line-height: 1.05; }
   .card .pr .s { font-weight: 500; font-size: 30px; color: #D9CDB6; margin-top: 6px; }
-  #dots { left: 0; right: 0; top: 1698px; text-align: center; }
+  .card .bol { position: absolute; left: 0; right: 0; top: 1638px; text-align: center; }
+  .card .bol span { display: inline-block; padding: 8px 26px 10px; border-radius: 999px; background: #E7C77E; color: #1A140A; font-weight: 800; font-size: 30px; }
+  #dots { left: 0; right: 0; top: 1716px; text-align: center; }
   #dots i { display: inline-block; width: 14px; height: 14px; margin: 0 9px; border-radius: 50%; border: 2px solid #E7C77E; }
+  /* boleto */
+  #b1 { left: 0; right: 0; top: 560px; text-align: center; font-weight: 700; font-size: 52px; letter-spacing: .3em; color: #fff; padding-left: .3em; }
+  #b2 { left: 0; right: 0; top: 650px; text-align: center; font-family: "BOD"; font-style: italic; font-weight: 600; font-size: 270px; line-height: 1.1; }
+  #bl { top: 1000px; width: 560px; margin-left: -280px; }
+  #b3 { left: 0; right: 0; top: 1050px; text-align: center; font-weight: 500; font-size: 50px; line-height: 1.3; color: #F3EADB; }
+  #b3 b { color: #E7C77E; font-weight: 700; }
   /* end */
-  #e1 { left: 60px; right: 60px; top: 640px; text-align: center; font-weight: 700; font-size: 70px; line-height: 1.15; color: #fff; }
-  #e2 { left: 0; right: 0; top: 820px; text-align: center; font-family: "DMS"; font-style: italic; font-size: 150px; line-height: 1.1; }
-  #el { top: 1040px; width: 520px; margin-left: -260px; }
-  #e3 { left: 0; right: 0; top: 1100px; text-align: center; }
+  #e1 { left: 60px; right: 60px; top: 730px; text-align: center; font-weight: 700; font-size: 60px; line-height: 1.15; color: #fff; }
+  #e2 { left: 0; right: 0; top: 830px; text-align: center; font-family: "BOD"; font-style: italic; font-weight: 600; font-size: 140px; line-height: 1.1; }
+  #el { top: 1050px; width: 520px; margin-left: -260px; }
+  #e3 { left: 0; right: 0; top: 1110px; text-align: center; }
   #e3 span { display: inline-block; padding: 18px 44px 22px; border-radius: 999px; border: 2px solid #E7C77E; font-weight: 700; font-size: 38px; color: #fff; background: rgba(20,15,8,.5); }
-  #fine { left: 60px; right: 60px; top: 1740px; text-align: center; font-weight: 500; font-size: 24px; color: rgba(243,234,219,.6); }
-  #logo { left: 50%; top: 1790px; width: 320px; margin-left: -160px; }
+  #fine { left: 40px; right: 40px; top: 1752px; white-space: nowrap; font-size: 21px !important; text-align: center; font-weight: 500; font-size: 24px; color: rgba(243,234,219,.6); }
+  #logo { left: 50%; top: 1800px; width: 300px; margin-left: -150px; }
 </style></head><body>
 <div id="stage">
   <div id="bokeh"></div>
@@ -47,34 +55,40 @@
   </div>
   <div id="cards"></div>
   <div id="dots" class="abs"></div>
-  <div id="end" class="abs" style="inset:0">
-    <div id="e1" class="abs">Venha até uma de nossas lojas e garanta o seu</div>
-    <div id="e2" class="abs gold-t">celular novo</div>
-    <i id="el" class="ln"></i>
-    <div id="e3" class="abs"><span>em até 12x sem juros</span></div>
+  <div id="bs" class="abs" style="inset:0">
+    <div id="b1" class="abs">PARCELE NO BOLETO</div>
+    <div id="b2" class="abs gold-t">até 24x</div>
+    <i id="bl" class="ln"></i>
+    <div id="b3" class="abs">ou em até <b>12x sem juros</b><br>no cartão de crédito</div>
   </div>
-  <div id="fine" class="abs">Valores no plano indicado. Consulte condições em loja.</div>
+  <div id="end" class="abs" style="inset:0">
+    <div id="e1" class="abs">Venha até uma de nossas lojas e</div>
+    <div id="e2" class="abs gold-t">garanta o seu!</div>
+    <i id="el" class="ln"></i>
+    <div id="e3" class="abs"><span>24x no boleto · 12x sem juros no cartão</span></div>
+  </div>
+  <div id="fine" class="abs">Valores no plano indicado. Boleto sujeito a análise de crédito. Consulte condições em loja.</div>
   <img id="logo" class="abs" src="assets/logo-caldas-mono.png" alt="">
 </div>
 <script src="base.js"></script><script src="bokeh.js"></script>
 <script>
-window.ready = window.ready.then(() => document.fonts.load('italic 100px "DMS"'));
+window.ready = window.ready.then(() => document.fonts.load('italic 600 100px "BOD"'));
 const P = [
   { img: "iphone15", br: "APPLE", nm: "iPhone 15", pl: "no Claro Multi", x: "162,42", v: "1.949" },
   { img: "a17", br: "SAMSUNG", nm: "Galaxy A17", pl: "128GB · no Claro controle 20GB", x: "116,58", v: "1.399" },
   { img: "g67", br: "MOTOROLA", nm: "Moto G67", pl: "no Claro Multi 200GB", x: "83,25", v: "999" },
   { img: "a07", br: "SAMSUNG", nm: "Galaxy A07 5G", pl: "no Claro Multi 50GB", x: "58,25", v: "699" },
 ];
-const H0 = 3.2, STEP = 2.6, E0 = H0 + P.length * STEP, DUR = E0 + 3.8;
+const H0 = 3.2, STEP = 2.6, B0 = H0 + P.length * STEP, E0 = B0 + 3.2, DUR = E0 + 3.8;
 const bk = makeBokeh($("#bokeh"), 50, 1080, 1920, 11);
 P.forEach((p, i) => {
   const d = document.createElement("div"); d.className = "card";
   d.innerHTML = `<i class="glow"></i><img class="ph" src="assets/phones/${p.img}.png" alt=""><div class="br">${p.br}</div><div class="nm">${p.nm}</div><div class="pl">${p.pl}</div>
-    <div class="pr"><div class="x">12x sem juros de</div><div class="v gold-t">R$ ${p.x}</div><div class="s">ou R$ ${p.v} à vista</div></div>`;
+    <div class="pr"><div class="x">12x sem juros de</div><div class="v gold-t">R$ ${p.x}</div><div class="s">ou R$ ${p.v} à vista</div></div><div class="bol"><span>ou em até 24x no boleto</span></div>`;
   $("#cards").appendChild(d); p.el = d; p.t0 = H0 + i * STEP;
   $("#dots").insertAdjacentHTML("beforeend", "<i></i>");
 });
-window.SFX_EVENTS = [{ type: "chime", t: .5 }, ...P.map(p => ({ type: "whoosh", t: p.t0 - .1 })), { type: "chime", t: E0 + .3 }];
+window.SFX_EVENTS = [{ type: "chime", t: .5 }, ...P.map(p => ({ type: "whoosh", t: p.t0 - .1 })), { type: "impact", t: B0 + .5 }, { type: "chime", t: E0 + .3 }];
 const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
 window.render = async function (t) {
   bokehAt(bk, t);
@@ -88,16 +102,23 @@ window.render = async function (t) {
   const h3 = easeOutCubic(prog(t, 1.7, 2.3)); $("#h3").style.opacity = h3; $("#h3").style.transform = `translateY(${lerp(30, 0, h3)}px)`;
   // cards
   P.forEach((p, i) => {
-    const lt = t - p.t0, inn = easeOutCubic(prog(lt, 0, .55)), out = i < P.length - 1 ? easeInOut(prog(lt, STEP - .15, STEP + .35)) : easeInOut(prog(t, E0 - .3, E0 + .2));
+    const lt = t - p.t0, inn = easeOutCubic(prog(lt, 0, .55)), out = i < P.length - 1 ? easeInOut(prog(lt, STEP - .15, STEP + .35)) : easeInOut(prog(t, B0 - .3, B0 + .2));
     p.el.style.opacity = lt < 0 ? 0 : inn * (1 - out);
     p.el.style.transform = `translateX(${lerp(140, 0, inn) - 140 * out}px)`;
     const ph = p.el.querySelector(".ph"); ph.style.transform = `translateX(-50%) translateY(${lerp(50, 0, easeOutCubic(prog(lt, .05, .8))) + 8 * Math.sin(t * 1.4)}px)`;
     const pr = easeOutBack(prog(lt, .35, .8), 1.4); p.el.querySelector(".pr").style.transform = `scale(${lerp(.85, 1, pr)})`;
   });
-  const onCards = t >= H0 - .1 && t < E0;
+  const onCards = t >= H0 - .1 && t < B0;
   $("#dots").style.opacity = onCards ? 1 : 0;
   const ci = clamp(Math.floor((t - H0) / STEP), 0, P.length - 1);
   $$("#dots i").forEach((d, k) => d.style.background = k === ci ? "#E7C77E" : "transparent");
+  // boleto
+  const bi = easeOutCubic(prog(t, B0, B0 + .5)), bo = easeInOut(prog(t, E0 - .35, E0 + .1));
+  $("#bs").style.opacity = bi * (1 - bo);
+  $("#b1").style.letterSpacing = `${lerp(.6, .3, bi)}em`;
+  const bz = easeOutBack(prog(t, B0 + .3, B0 + .85), 1.6); $("#b2").style.opacity = clamp(bz * 1.5); $("#b2").style.transform = `scale(${lerp(.6, 1, bz)})`;
+  $("#bl").style.transform = `scaleX(${easeOutCubic(prog(t, B0 + .7, B0 + 1.4))})`;
+  const b3 = easeOutCubic(prog(t, B0 + 1.0, B0 + 1.6)); $("#b3").style.opacity = b3; $("#b3").style.transform = `translateY(${lerp(30, 0, b3)}px)`;
   // end
   const e = easeOutCubic(prog(t, E0, E0 + .6));
   $("#end").style.opacity = e;
@@ -105,6 +126,6 @@ window.render = async function (t) {
   wipe($("#e2"), easeInOut(prog(t, E0 + .4, E0 + 1.2)));
   $("#el").style.transform = `scaleX(${easeOutCubic(prog(t, E0 + 1.0, E0 + 1.7))})`;
   $("#e3").style.opacity = easeOutCubic(prog(t, E0 + 1.3, E0 + 1.9));
-  $("#fine").style.opacity = t >= E0 ? e * .9 : (onCards ? .9 : 0);
+  $("#fine").style.opacity = t >= E0 ? e * .9 : ((onCards || t >= B0) ? .9 : 0);
 };
 </script></body></html>
