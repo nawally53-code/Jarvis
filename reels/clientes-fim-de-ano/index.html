@@ -17,6 +17,10 @@
   .card { position: absolute; left: 0; top: 0; overflow: hidden; background: #1a140a; border: 12px solid #FBF6EC; border-radius: 6px; z-index: 20;
     box-shadow: 0 0 0 2px #E7C77E, 0 40px 80px -24px rgba(0,0,0,.8); transform-origin: 50% 50%; }
   .card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  #top { left: 0; right: 0; top: 80px; z-index: 45; }
+  #top .lock { font-size: 60px; text-shadow: 0 0 18px rgba(231,190,110,.25); }
+  #top .lock .pill { border-color: #E7C77E; background: rgba(30,22,10,.6); box-shadow: 0 0 .4em rgba(231,190,110,.55), inset 0 0 .28em rgba(231,190,110,.35); color: #F7E3B0; }
+  #top .ln { top: 270px; width: 440px; margin-left: -220px; }
   #end { inset: 0; z-index: 40; }
   #end .t1 { position: absolute; left: 60px; right: 60px; top: 690px; text-align: center; font-weight: 700; font-size: 60px; line-height: 1.2; color: #fff; }
   #end .bod { position: absolute; left: 0; right: 0; top: 790px; text-align: center; font-size: 140px; }
@@ -29,6 +33,7 @@
 </style></head><body>
 <div id="stage">
   <div id="bokeh"></div>
+  <div id="top" class="abs"><div class="lock"><div>Onde tem</div><div class="pill">celebração</div><div>tem <span class="claro">Claro<i class="v"></i><i class="d"></i><i class="h"></i></span></div></div><i class="ln"></i></div>
   <div id="hook" class="abs"><div class="s1">Fechando 2026 com<br>chave de ouro e de</div><div class="bod gold-t" id="hs">celular novo</div><div class="s3"></div><i class="ln"></i><div class="s2">Confira quem passou pelas<br>nossas lojas ↓</div></div>
   <div id="cards"></div>
   <div id="end" class="abs">
@@ -53,7 +58,7 @@ const START = 4.2, STEP = 1.55, N = ORDER.length;
 const PILE_END = START + N * STEP, END = PILE_END + 1.1, DUR = END + 4.4;   // no collage: the pile goes straight to the closing
 const ROT = [-4, 3.5, -2.5, 4.5, -1.5, 2.5, -3, 3], OFF = [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8], [-22, -14], [18, 10], [-10, 16]];
 const cards = ORDER.map((k, i) => {
-  const r = RATIO[k]; let h = 1060, w = h * r; if (w > 820) { w = 820; h = w / r; }
+  const r = RATIO[k]; let h = 980, w = h * r; if (w > 820) { w = 820; h = w / r; }
   const d = document.createElement("div"); d.className = "card"; d.style.width = w + "px"; d.style.height = h + "px";
   d.innerHTML = `<img src="assets/fotos/cliente-0${k}.jpg">`; $("#cards").appendChild(d); return { el: d, w, h, r };
 });
@@ -68,6 +73,7 @@ window.SFX_EVENTS = [{ type: "chime", t: .9 }, ...ORDER.map((_, i) => ({ type: "
 window.render = async function (t) {
   bokehAt(bk, t);
   $("#logo").style.opacity = easeOutCubic(prog(t, .05, .6));
+  { const a = easeOutCubic(prog(t, .05, .6)); $("#top").style.opacity = a; $("#top").style.transform = `translateY(${lerp(-30, 0, a)}px)`; $("#top .ln").style.transform = `scaleX(${easeOutCubic(prog(t, .3, 1))})`; }
   { const o = 1 - easeInOut(prog(t, START - .5, START - .1)); const h = $("#hook");
     h.style.visibility = t < START ? "visible" : "hidden"; h.style.opacity = o;
     const s = easeOutCubic(prog(t, .2, .7)); $("#hook .s1").style.opacity = s; $("#hook .s1").style.translate = `0 ${lerp(30, 0, s)}px`;
@@ -80,7 +86,7 @@ window.render = async function (t) {
     const t0 = START + i * STEP, land = easeOutCubic(prog(t, t0, t0 + .55));
     const vis = t >= t0 && t < END + .05; c.el.style.visibility = vis ? "visible" : "hidden"; if (!vis) return;
     const later = cards.slice(i + 1).filter((_, j) => t > START + (i + 1 + j) * STEP + .3).length;
-    const px = 540 + OFF[i][0], py = 960 + OFF[i][1], ps = 1 - .06 * Math.min(later, 3);
+    const px = 540 + OFF[i][0], py = 1020 + OFF[i][1], ps = 1 - .06 * Math.min(later, 3);
     let x = px + lerp(i % 2 ? 900 : -900, 0, land), y = py + lerp(-200, 0, land), r = lerp(i % 2 ? 18 : -18, ROT[i], land), s = ps * lerp(1.12, 1, land);
     x = lerp(x, c.gx, g); y = lerp(y, c.gy, g); r = lerp(r, 0, g); s = lerp(s, c.gs, g);
     c.el.style.transform = `translate(${x - c.w / 2}px, ${y - c.h / 2}px) rotate(${r}deg) scale(${s * (1 - .05 * out)})`;
