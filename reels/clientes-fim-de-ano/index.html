@@ -48,17 +48,17 @@ const PIN = '<svg viewBox="0 0 30 40"><path d="M15 0C6.7 0 0 6.7 0 15c0 11 15 25
 ["Goiânia", "Aparecida de Goiânia", "Caldas Novas", "Bela Vista", "Pontalina"].forEach((c, i) => {
   const sp = document.createElement("span"); sp.className = "city"; sp.innerHTML = PIN + c; $("#cities").appendChild(sp); if (i === 1) $("#cities").appendChild(document.createElement("br")); });
 // each salesperson appears once, so any order works; strongest photo first
-const ORDER = [2, 1, 3, 5, 4, 6], RATIO = { 1: .5624, 2: .753, 3: .75, 4: .5843, 5: .5624, 6: .75 };
+const ORDER = [2, 1, 3, 7, 5, 4, 6], RATIO = { 1: .5624, 2: .753, 3: .75, 4: .5843, 5: .5624, 6: .75, 7: .5625 };
 const START = 4.2, STEP = 1.7, N = ORDER.length;
 const PILE_END = START + N * STEP, GRID = PILE_END + .2, END = GRID + 2.6, DUR = END + 4.4;
-const ROT = [-4, 3.5, -2.5, 4.5, -1.5, 2.5], OFF = [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8], [-22, -14]];
+const ROT = [-4, 3.5, -2.5, 4.5, -1.5, 2.5, -3], OFF = [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8], [-22, -14], [18, 10]];
 const cards = ORDER.map((k, i) => {
   const r = RATIO[k]; let h = 1060, w = h * r; if (w > 820) { w = 820; h = w / r; }
   const d = document.createElement("div"); d.className = "card"; d.style.width = w + "px"; d.style.height = h + "px";
   d.innerHTML = `<img src="assets/fotos/cliente-0${k}.jpg">`; $("#cards").appendChild(d); return { el: d, w, h, r };
 });
-// collage: two rows of three, each photo sized by its own ratio (nothing cropped)
-const ROWS = [[0, 1, 2], [3, 4, 5]], RH = [450, 450], RY = [700, 1190], GAP = 26;
+// collage: three on top, four below, each photo sized by its own ratio (nothing cropped)
+const ROWS = [[0, 1, 2], [3, 4, 5, 6]], RH = [420, 375], RY = [690, 1150], GAP = 26;
 ROWS.forEach((row, ri) => {
   const ws = row.map(i => RH[ri] * cards[i].r), tot = ws.reduce((a, b) => a + b, 0) + GAP * (row.length - 1);
   let x = 540 - tot / 2; row.forEach((i, j) => { cards[i].gx = x + ws[j] / 2; cards[i].gy = RY[ri]; cards[i].gs = RH[ri] / cards[i].h; x += ws[j] + GAP; });
