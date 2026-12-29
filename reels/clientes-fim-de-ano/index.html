@@ -50,7 +50,7 @@ const PIN = '<svg viewBox="0 0 30 40"><path d="M15 0C6.7 0 0 6.7 0 15c0 11 15 25
 // each salesperson appears once, so any order works; strongest photo first
 const ORDER = [2, 1, 8, 3, 7, 5, 4, 6], RATIO = { 1: .5624, 2: .753, 3: .75, 4: .5843, 5: .5624, 6: .75, 7: .5625, 8: .5625 };
 const START = 4.2, STEP = 1.55, N = ORDER.length;
-const PILE_END = START + N * STEP, GRID = PILE_END + .2, END = GRID + 2.6, DUR = END + 4.4;
+const PILE_END = START + N * STEP, END = PILE_END + 1.1, DUR = END + 4.4;   // no collage: the pile goes straight to the closing
 const ROT = [-4, 3.5, -2.5, 4.5, -1.5, 2.5, -3, 3], OFF = [[-30, -10], [26, 14], [-18, 22], [30, -6], [0, 8], [-22, -14], [18, 10], [-10, 16]];
 const cards = ORDER.map((k, i) => {
   const r = RATIO[k]; let h = 1060, w = h * r; if (w > 820) { w = 820; h = w / r; }
@@ -64,7 +64,7 @@ ROWS.forEach((row, ri) => {
   let x = 540 - tot / 2; row.forEach((i, j) => { cards[i].gx = x + ws[j] / 2; cards[i].gy = RY[ri]; cards[i].gs = RH[ri] / cards[i].h; x += ws[j] + GAP; });
 });
 const wipe = (el, w) => { el.style.clipPath = `inset(-30% ${lerp(102, -5, w)}% -30% -5%)`; };
-window.SFX_EVENTS = [{ type: "chime", t: .9 }, ...ORDER.map((_, i) => ({ type: "land", t: START + i * STEP + .35 })), { type: "whoosh", t: GRID - .1 }, { type: "chime", t: END + .5 }];
+window.SFX_EVENTS = [{ type: "chime", t: .9 }, ...ORDER.map((_, i) => ({ type: "land", t: START + i * STEP + .35 })), { type: "whoosh", t: END - .4 }, { type: "chime", t: END + .5 }];
 window.render = async function (t) {
   bokehAt(bk, t);
   $("#logo").style.opacity = easeOutCubic(prog(t, .05, .6));
@@ -75,7 +75,7 @@ window.render = async function (t) {
     const c3 = easeOutCubic(prog(t, 1.5, 2.0)); $("#hook .s3").style.opacity = c3; $("#hook .s3").style.translate = `0 ${lerp(24, 0, c3)}px`;
     $("#hook .ln").style.transform = `scaleX(${easeOutCubic(prog(t, 1.9, 2.5))})`;
     const b = easeOutCubic(prog(t, 2.3, 2.8)); $("#hook .s2").style.opacity = b; $("#hook .s2").style.translate = `0 ${lerp(24, 0, b)}px`; }
-  const g = easeInOut(prog(t, GRID, GRID + 1.0)), out = easeInOut(prog(t, END - .4, END));
+  const g = 0, out = easeInOut(prog(t, END - .4, END));
   cards.forEach((c, i) => {
     const t0 = START + i * STEP, land = easeOutCubic(prog(t, t0, t0 + .55));
     const vis = t >= t0 && t < END + .05; c.el.style.visibility = vis ? "visible" : "hidden"; if (!vis) return;
